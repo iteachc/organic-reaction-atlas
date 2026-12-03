@@ -515,10 +515,9 @@ dialog::backdrop{background:#292b24a0}
  --sun:#ffe382; --sun-hover:#ffeb9f; --sun-soft:#fff2cb; --sun-rule:#bb8b2b;
  --on-gold:#594014; --gold-note:#725012;
  --masthead:#392b81; --masthead-deep:#291d67;
- --map-paper:#f3eefb; --map-grid:#67489320; --map-grid-major:#67489330;
- --aliphatic:#e8f5ef; --aliphatic-border:#9cbfbd; --aliphatic-ink:#245958;
- --aromatic:#f0edfc; --aromatic-border:#c5b7eb; --aromatic-ink:#554584;
- --edge:#365b83; --edge-muted:#57758e; --edge-faint:#8097ad; --edge-highlight:#1f579b; --edge-path:#8a5b17;
+ --map-paper:#f3f1f5; --map-grid:#4740550b; --map-grid-major:#47405518;
+ --map-lane:#faf9fc; --map-card:#fffdfa;
+ --edge:#4b526e; --edge-muted:#656d86; --edge-faint:#9096aa; --edge-highlight:#6847ba; --edge-path:#8a5b17;
  --tone-h:#2c64a1; --tint-h:#eeF5ff; --stroke-h:#adcaeb;
  --tone-ar:#6748aa; --tint-ar:#f2edff; --stroke-ar:#cfc0f3;
  --tone-o:#177668; --tint-o:#e8f8f1; --stroke-o:#aed9cb;
@@ -533,10 +532,9 @@ dialog::backdrop{background:#292b24a0}
  --navy:#4b367d; --navy-hover:#6146a0; --heading:#f0e4ff; --sky:#2d2445;
  --sun-soft:#403624; --sun-rule:#cca75c; --on-gold:#ffdf92; --gold-note:#ffda89;
  --masthead:#34245f; --masthead-deep:#261c50;
- --map-paper:#1b1730; --map-grid:#c3adf522; --map-grid-major:#c3adf537;
- --aliphatic:#1c3035; --aliphatic-border:#426b70; --aliphatic-ink:#b6e6df;
- --aromatic:#282b48; --aromatic-border:#63618c; --aromatic-ink:#d9cffc;
- --edge:#9dc0e8; --edge-muted:#89a9cc; --edge-faint:#5f7d9a; --edge-highlight:#a5d8ff; --edge-path:#f2c877;
+ --map-paper:#1a1828; --map-grid:#c0b5d413; --map-grid-major:#c0b5d421;
+ --map-lane:#211e31; --map-card:#2b263d;
+ --edge:#b9c2e2; --edge-muted:#a0a9c9; --edge-faint:#6d7695; --edge-highlight:#d8bbff; --edge-path:#f2c877;
  --tone-h:#99c8ff; --tint-h:#233852; --stroke-h:#5378a1;
  --tone-ar:#c6acfc; --tint-ar:#352d54; --stroke-ar:#756397;
  --tone-o:#89ddc4; --tint-o:#1e3b3d; --stroke-o:#467b75;
@@ -607,7 +605,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 [data-family="b"],[data-family-filter="b"]{--tone:var(--tone-b);--tint:var(--tint-b);--stroke:var(--stroke-b)}
 .graph-node{background:var(--white);border-color:#aabdd2;border-left:4px solid var(--tone);border-top-width:1px}
 .graph-node strong{color:var(--ink);font-size:.86rem}
-.graph-node:hover,.graph-node[aria-pressed=true]{border-color:var(--tone);background:var(--tint);box-shadow:0 0 0 2px var(--tone);padding:4px 6px}
+.graph-node:hover,.graph-node[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent);padding:4px 6px}
 .network-edge-label{font-size:12px;font-weight:650;background:var(--white);border-color:var(--rule);color:var(--ink)}
 .network-edge-label[data-trunk=true]{background:var(--sun-soft);border-color:#b89137;color:var(--midnight)}
 .network-edge-label:hover,.network-edge-label[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--midnight)}
@@ -811,22 +809,35 @@ dialog::backdrop{background:#0e2248a0}
   linear-gradient(var(--map-grid) 1px,transparent 1px),
   linear-gradient(90deg,var(--map-grid) 1px,transparent 1px);
 }
-.lane,.lane.primary {
- color:var(--aliphatic-ink);
- background:var(--aliphatic);
- border-color:var(--aliphatic-border);
+.lane,.lane.primary,.lane.aromatic {
+ color:var(--muted);
+ background:var(--map-lane);
+ border-color:var(--line);
  border-radius:12px;
 }
-.lane.aromatic {
- color:var(--aromatic-ink);
- background:var(--aromatic);
- border-color:var(--aromatic-border);
-}
-.graph-node,.flow-node {
+.flow-node {
  background:var(--tint);
  border-color:var(--stroke);
  border-left-color:var(--tone);
  border-radius:9px;
+}
+.graph-node,.path-overview .flow-node {
+ background:var(--map-card);
+ border-color:var(--line);
+ border-left:3px solid var(--tone);
+ border-radius:9px;
+}
+.graph-node:hover,.graph-node[aria-pressed="true"] {
+ border-color:var(--accent);
+ border-left-color:var(--tone);
+}
+.path-overview { background:var(--map-lane); }
+.path-overview .flow-edge::before,.path-overview .flow-edge::after { border-color:var(--edge-path); }
+.path-overview .flow-edge::after { border-block-color:transparent; }
+.path-overview .flow-edge .reag {
+ color:var(--on-gold);
+ background:var(--sun-soft);
+ border-color:var(--sun-rule);
 }
 .graph-node .formula,
 .scheme-molecule:not(:has(.skeletal)) .formula { color:var(--ink); }
@@ -851,7 +862,93 @@ button.flow-edge:hover .reag { background:var(--accent-soft); border-color:var(-
 .route-carbon,.test-card .pair-verdict.same { color:var(--gold-note); }
 .quick-rule strong { color:var(--on-gold); }
 .route-card,.named-entry,.test-card,.coverage-item,.scheme,.method-card { border-radius:10px; }
-.named-entry { border-top:3px solid var(--stroke-ar); }
+.named-list {
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ align-items:start;
+ gap:14px;
+}
+.named-entry {
+ border-radius:13px;
+ background:var(--white);
+}
+.named-title {
+ gap:4px;
+ padding:15px 16px 10px;
+}
+.named-title h3 { margin:0; min-width:0; }
+.named-title .study-reaction {
+ color:var(--ink);
+ font-size:clamp(1rem,1.5vw,1.18rem);
+ font-weight:720;
+ line-height:1.25;
+}
+.named-title .study-reaction:hover { color:var(--accent); text-decoration:underline; }
+.named-title span { font-size:.81rem; line-height:1.35; }
+.named-scheme { gap:10px; padding:0 16px 15px; }
+.named-scheme .named-equation {
+ display:grid;
+ width:100%;
+ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ align-items:center;
+ gap:8px;
+ padding:10px 11px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ background:var(--sky);
+ color:var(--ink);
+ font-size:.88rem;
+ font-weight:550;
+ line-height:1.55;
+}
+.named-equation:hover { border-color:var(--accent); }
+.named-equation .scheme-direction {
+ display:inline-block;
+ color:var(--accent);
+ font-size:1.1rem;
+ line-height:1;
+}
+.named-scheme .named-reagent {
+ display:grid;
+ grid-template-columns:auto minmax(0,1fr);
+ gap:7px 11px;
+ align-items:baseline;
+ color:var(--ink);
+ font-size:.87rem;
+ font-weight:500;
+ line-height:1.45;
+ margin:0;
+}
+.named-reagent dt {
+ font-size:.74rem;
+ font-weight:700;
+ color:var(--gold-note);
+}
+.named-reagent dd { margin:0; overflow-wrap:anywhere; }
+.named-variants {
+ border-radius:0 0 12px 12px;
+ background:transparent;
+}
+.named-variants summary {
+ padding:9px 16px;
+ font-size:.84rem;
+ font-weight:640;
+}
+.named-variants .named-scheme {
+ margin:0 16px;
+ padding:12px 0 14px;
+ border-color:var(--line);
+}
+@media(max-width:820px) {
+ .named-list { grid-template-columns:minmax(0,1fr); gap:11px; }
+}
+@media(max-width:480px) {
+ .named-scheme .named-equation {
+  grid-template-columns:minmax(0,1fr);
+  justify-items:start;
+  gap:4px;
+ }
+ .named-equation .scheme-direction { transform:rotate(90deg); }
+}
 .test-card { border-top:3px solid var(--stroke-o); }
 .test-card dl div { background:transparent; }
 .test-card dl div:nth-child(2) { background:var(--accent-soft); }
@@ -9335,10 +9432,17 @@ function renderNamedReactions(){
  ui['named-count'].textContent=groups.size+' '+(groups.size===1?'named reaction':'named reactions');
  function namedScheme(r){
   const [from,to]=reactionStructures(r);
-  return `<div class="named-scheme"><button type="button" class="study-reaction formula" data-reaction="${r.id}">${formatStructure(from)} <span class="scheme-direction" aria-label="produces">→</span> ${formatStructure(to)}</button><span class="named-reagent">${reagentLines(r.reagent)}</span></div>`;
+  return `<div class="named-scheme">
+   <button type="button" class="study-reaction named-equation" data-reaction="${r.id}" aria-label="${esc(`${from} produces ${to}. View reaction details.`)}">
+    <span class="formula">${formatStructure(from)}</span>
+    <span class="scheme-direction" aria-hidden="true">→</span>
+    <span class="formula">${formatStructure(to)}</span>
+   </button>
+   <dl class="named-reagent"><dt>Reagents</dt><dd>${reagentLines(r.reagent)}</dd></dl>
+  </div>`;
  }
  ui['named-result'].innerHTML=groups.size?[...groups.values()].map(([first,...variants])=>
-  `<article class="named-entry"><div class="named-title"><button class="study-reaction" type="button" data-reaction="${first.id}">${esc(first.name)}</button><span>${esc(chapters[first.chapter])}</span></div>
+  `<article class="named-entry"><div class="named-title"><h3><button class="study-reaction" type="button" data-reaction="${first.id}">${esc(first.name)}</button></h3><span>${esc(chapters[first.chapter])}</span></div>
   ${namedScheme(first)}${variants.length?`<details class="named-variants"><summary>${variants.length} more ${variants.length===1?'example':'examples'}</summary>${variants.map(namedScheme).join('')}</details>`:''}</article>`
  ).join(''):'<p class="empty">No named reactions match.</p>';
 }

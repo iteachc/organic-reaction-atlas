@@ -1095,6 +1095,17 @@ dialog::backdrop { background:#0c152acf; }
  .network-tools .mobile-map-pan { display:inline-flex; }
  .map:has(.path-overview:not([hidden])) :is(.network-bar,.map-mode) { display:none; }
 }
+.account-trigger { cursor:pointer; border-color:var(--rule); }
+#account-dialog { width:min(420px,calc(100% - 26px)); }
+.account-fields,.account-panel { display:grid; gap:13px; }
+.account-fields[hidden],.account-panel[hidden],
+#account-code-field[hidden],#account-actions[hidden],.account-trigger[hidden] { display:none; }
+.account-buttons { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.account-buttons .more { margin:0; }
+.account-consent { display:flex; gap:8px; align-items:flex-start; padding:10px 0; margin:6px 0; }
+.account-consent input { accent-color:var(--accent); flex:none; margin-top:4px; }
+.account-meta { color:var(--muted); font-size:.83rem; }
+#account-status { min-height:1.5em; color:var(--accent); }
 </style>
 </head>
 <body>
@@ -1104,6 +1115,7 @@ dialog::backdrop { background:#0c152acf; }
   <a class="home-link" href="https://yourcatalyst.in/" aria-label="Home on YourCatalyst"><span class="home-mark" aria-hidden="true">✳</span> Home</a>
   <div class="masthead-actions">
    <a href="#sources">Textbook sources ↗</a>
+   <button class="theme-toggle account-trigger" id="account-open" type="button" hidden>Sign in to sync</button>
    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true"></span> Dark mode</button>
   </div>
  </nav>
@@ -1183,7 +1195,7 @@ dialog::backdrop { background:#0c152acf; }
 <div class="coverage-filters"><label class="search">Search the chapter checklist<input type="search" id="coverage-search" placeholder="e.g. 8.15, Tollens, pyridine, no α-H" autocomplete="off"></label><label class="search">NCERT chapter<select id="coverage-chapter"></select></label></div>
 <div id="coverage-result"></div></div></section>
 <section class="panel" role="tabpanel" id="view-review" aria-labelledby="tab-review" hidden>
-<div class="section-head"><div><h2>Review</h2><p>Your bookmarks and revision notes are saved in this browser.</p></div></div>
+<div class="section-head"><div><h2>Review</h2><p id="account-storage">Your bookmarks and revision notes are saved in this browser.</p></div><button id="account-review" class="more account-trigger" type="button" hidden>Manage sync</button></div>
 <div class="study-panel">
 <div class="review-tools"><div class="study-segment" id="review-filters" role="group" aria-label="Show reactions"><button type="button" data-review-filter="saved" aria-pressed="true">Saved</button><button type="button" data-review-filter="notes" aria-pressed="false">With notes</button></div><p class="reference-count" id="review-count"></p></div>
 <p id="review-status" role="status"></p>
@@ -1197,7 +1209,31 @@ dialog::backdrop { background:#0c152acf; }
 <ul id="source-list"></ul>
 <p>R and R′ denote organic groups, Ar is an aryl group, Ph is C₆H₅ (phenyl) and X is a halogen. H⁺ or H₃O⁺ often denotes an acidic workup. The schemes trace the main organic conversions. Some by-products are omitted. Skeletal diagrams use implicit carbon atoms and attached hydrogens. Biomolecules with several forms may use a Fischer projection or a condensed formula.</p>
 </details>
+<p class="sources"><a class="chapter-link" href="./privacy.html">Privacy and account data</a></p>
 </div>
+<dialog id="account-dialog" aria-labelledby="account-title">
+ <div class="dialog-head"><h2 id="account-title">Sync your Atlas</h2><button id="account-close" type="button" class="close" aria-label="Close account">×</button></div>
+ <div class="dialog-body">
+  <p class="account-meta">Save notes, pictures, and bookmarks to your account to use them on another device.</p>
+  <button id="account-google" class="more" type="button" hidden>Continue with Google</button>
+  <form id="account-auth" class="account-fields" hidden>
+   <label class="search">Email address<input id="account-email" type="email" autocomplete="email" required></label>
+   <label id="account-code-field" class="search" hidden>Sign-in code<input id="account-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" disabled></label>
+   <div class="account-buttons"><button id="account-submit" type="submit" class="primary">Email me a sign-in code</button><button id="account-change-email" type="button" class="more" hidden>Use another email or resend</button></div>
+  </form>
+  <div id="account-session" class="account-panel" hidden>
+   <p id="account-current-email"></p>
+   <div id="account-actions" hidden>
+    <button id="account-import" type="button" class="more">Sync this device’s notes</button>
+    <p class="account-meta">Copies browser entries to your account and keeps any notes or pictures already saved there.</p>
+    <label class="account-consent"><input type="checkbox" id="account-interest"><span>I’m interested in testing new Atlas features and agree to receive testing invites.</span></label>
+   </div>
+   <div class="account-buttons"><button id="account-sign-out" type="button" class="more">Sign out</button><button id="account-retry" type="button" class="more" hidden>Retry syncing</button></div>
+  </div>
+  <p id="account-status" role="status"></p>
+  <p class="account-meta"><a class="chapter-link" href="./privacy.html" target="_blank" rel="noopener">Privacy and account data</a></p>
+ </div>
+</dialog>
 <dialog id="reaction-detail" aria-labelledby="dialog-title">
 <div class="dialog-head"><div><div class="eyebrow">Reaction details</div><h2 id="dialog-title"></h2></div><button type="button" class="close" data-close aria-label="Close reaction details">×</button></div><div class="dialog-body" id="dialog-body"></div>
 </dialog>
@@ -9267,7 +9303,7 @@ function reactionTerms(r){
 }
 const reviewEntries=new Map();
 const reviewKey=r=>JSON.stringify([r.from,r.to,r.name,r.reagent]);
-const hasRevision=entry=>Boolean(entry?.note||entry?.picture);
+const hasRevision=entry=>Boolean(entry?.note||reviewPicture(entry));
 const maxRevisionPictureSize=10*1024*1024;
 const revisionImageUrls=new Set();
 const pendingRevisionDrafts=new Set();
@@ -9275,6 +9311,123 @@ const reviewUpdates=typeof BroadcastChannel==='function'?new BroadcastChannel('a
 let reviewDatabase;
 let reviewUnavailable=false;
 let reviewFilter='saved';
+
+let activeReviewAccount;
+let accountVersion = 0;
+let reviewRevision = 0;
+let reviewRefreshTimer;
+const cloudWrites = new Set();
+
+function reviewPicture(entry){
+ return entry?.picture || entry?.picturePath;
+}
+function revisionStorageUnavailable(){
+ return !activeReviewAccount && reviewUnavailable;
+}
+async function refreshCloudReviews(){
+ const account = activeReviewAccount;
+ const version = reviewRevision;
+ const entries = await account.entries();
+ if(account!==activeReviewAccount) return;
+ if(version!==reviewRevision){
+  scheduleReviewRefresh();
+  return;
+ }
+ const next = new Map(entries.map(entry=>[entry.key,entry]));
+ const keys = new Set([...reviewEntries.keys(),...next.keys()]);
+ let changed = false;
+ for(const key of keys){
+  const before=reviewEntries.get(key), after=next.get(key);
+  if(!before&&!after?.saved&&!hasRevision(after)) continue;
+  if(before&&after&&before.saved===after.saved&&before.note===after.note&&before.picturePath===after.picturePath) continue;
+  applyReviewEntry(key,after);
+  changed=true;
+ }
+ if(changed&&!detail.open) renderReview();
+}
+function scheduleReviewRefresh(){
+ if(!activeReviewAccount) return;
+ clearTimeout(reviewRefreshTimer);
+ reviewRefreshTimer=setTimeout(()=>refreshCloudReviews().catch(()=>{}),250);
+}
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden) scheduleReviewRefresh();
+});
+window.addEventListener('focus',scheduleReviewRefresh);
+
+function rememberCloudWrite(promise){
+ cloudWrites.add(promise);
+ promise.then(()=>cloudWrites.delete(promise),()=>cloudWrites.delete(promise));
+ return promise;
+}
+async function finishReviewDrafts(){
+ await Promise.all(flushRevisionDrafts());
+ await Promise.all([...cloudWrites]);
+}
+function saveToReviewAccount(account,key,patch,fillOnly=false){
+ return rememberCloudWrite(account.patch(key,patch,fillOnly).then(entry=>{
+  if(activeReviewAccount===account){
+   reviewRevision++;
+   applyReviewEntry(key,entry);
+  }
+  return entry;
+ }));
+}
+
+const atlasAccountBridge={
+ async switchAccount(account){
+  const version=++accountVersion;
+  await reviewReady;
+  await finishReviewDrafts().catch(()=>{});
+  if(version!==accountVersion){ account?.dispose(); return; }
+  if(detail.open) detail.close();
+  for(const url of revisionImageUrls) URL.revokeObjectURL(url);
+  revisionImageUrls.clear();
+  ui['dialog-body'].replaceChildren();
+  clearTimeout(reviewRefreshTimer);
+  activeReviewAccount?.dispose();
+  activeReviewAccount=account;
+  reviewRevision++;
+  reviewEntries.clear();
+  ui['review-status'].textContent='';
+  renderReview();
+  if(account) await refreshCloudReviews();
+  else if(!reviewUnavailable){
+   const entries=await readReview();
+   if(version===accountVersion){
+    for(const entry of entries) reviewEntries.set(entry.key,entry);
+    renderReview();
+   }
+  }
+ },
+ scheduleRefresh:scheduleReviewRefresh,
+ finishDrafts:finishReviewDrafts,
+ async importGuest(){
+  const account=activeReviewAccount;
+  if(!account||reviewUnavailable) return 0;
+  const entries=await readReview();
+  const knownReactions=new Set(reactions.map(reviewKey));
+  let copied=0;
+  for(const entry of entries){
+   if(activeReviewAccount!==account) throw Error('Account changed');
+   if(!knownReactions.has(entry.key)) continue;
+   const cloud=reviewEntries.get(entry.key);
+   const patch={};
+   if(entry.saved&&!cloud?.saved) patch.saved=true;
+   if(entry.note&&!cloud?.note) patch.note=entry.note;
+   if(entry.picture&&!reviewPicture(cloud)) patch.picture=entry.picture;
+   if(Object.keys(patch).length){
+    await saveToReviewAccount(account,entry.key,patch,true);
+    copied++;
+   }
+  }
+  renderReview();
+  return copied;
+ },
+ setTesterInterest(value){
+  return activeReviewAccount.setTesterInterest(value);
+ },
+};
 
 function openReviewDatabase(){
  return new Promise((resolve,reject)=>{
@@ -9317,9 +9470,11 @@ function applyReviewEntry(key,entry){
 }
 async function syncReviewEntry(key){
  await reviewReady;
- if(reviewUnavailable||typeof key!=='string') return;
+ if(revisionStorageUnavailable()||activeReviewAccount||typeof key!=='string') return;
  try{
-  applyReviewEntry(key,await readReview(key));
+  const entry=await readReview(key);
+  if(activeReviewAccount) return;
+  applyReviewEntry(key,entry);
   if(!detail.open) renderReview();
  }catch{
   // Keep the last readable version until the next successful storage update.
@@ -9330,8 +9485,10 @@ window.addEventListener('storage',event=>{
  if(event.key==='atlas-review-change'&&event.newValue) syncReviewEntry(JSON.parse(event.newValue).key);
 });
 
-function writeReview(r,patch){
+function writeReview(r,patch,owner=activeReviewAccount){
+ if(owner!==activeReviewAccount) return Promise.reject(Error('Account changed'));
  const key=reviewKey(r);
+ if(activeReviewAccount) return saveToReviewAccount(activeReviewAccount,key,patch);
  return new Promise((resolve,reject)=>{
   const transaction=reviewDatabase.transaction('reactions','readwrite');
   const store=transaction.objectStore('reactions');
@@ -9344,7 +9501,7 @@ function writeReview(r,patch){
    else store.delete(key);
   };
   transaction.oncomplete=()=>{
-   applyReviewEntry(key,entry);
+   if(!activeReviewAccount) applyReviewEntry(key,entry);
    if(reviewUpdates) reviewUpdates.postMessage(key);
    else{
     try{ localStorage.setItem('atlas-review-change',JSON.stringify({key,time:Date.now()})); }catch{}
@@ -9356,7 +9513,7 @@ function writeReview(r,patch){
 }
 function renderReview(){
  const list=ui['review-list'];
- if(reviewUnavailable){
+ if(revisionStorageUnavailable()){
   ui['review-count'].textContent='';
   list.innerHTML='<p class="empty">This browser could not open revision storage.</p>';
   return;
@@ -9373,7 +9530,7 @@ function renderReview(){
   const excerpt=note.length>160?note.slice(0,157)+'…':note;
   return `<article class="review-item">${reactionRecord(r)}
    ${entry.saved?`<button type="button" class="more" data-unsave="${r.id}" aria-label="Remove bookmark for ${esc(r.name)}">Remove bookmark</button>`:''}
-   ${hasRevision(entry)?`<div class="review-note-preview">${esc(excerpt)}${entry.picture?'<small>Picture attached</small>':''}</div>`:''}
+   ${hasRevision(entry)?`<div class="review-note-preview">${esc(excerpt)}${reviewPicture(entry)?'<small>Picture attached</small>':''}</div>`:''}
   </article>`;
  }).join(''):`<p class="empty">${saved?'Open any reaction and select “Save for review” to bookmark it here.':'Open any reaction and use “My notes” to add text or a picture.'}</p>`;
 }
@@ -9436,7 +9593,7 @@ async function connectRevisionEditors(){
  if(!detail.open) return;
  for(const editor of detail.querySelectorAll('[data-revision]:not([data-revision-ready])')){
   editor.dataset.revisionReady='';
-  if(reviewUnavailable){
+  if(revisionStorageUnavailable()){
    editor.querySelector('.revision-status').textContent='This browser could not open revision storage.';
    continue;
   }
@@ -9452,6 +9609,7 @@ function connectRevisionEditor(editor,r){
  const input=editor.querySelector('input');
  const remove=editor.querySelector('[data-remove-picture]');
  const preview=editor.querySelector('img');
+ const owner=activeReviewAccount;
  let entry=reviewEntries.get(reviewKey(r))||{};
  let shownPicture;
  let pictureUrl;
@@ -9467,15 +9625,26 @@ function connectRevisionEditor(editor,r){
   bookmark.setAttribute('aria-pressed',String(Boolean(entry.saved)));
   star.textContent=entry.saved?'★':'☆';
   save.disabled=field.value.trim()===queuedNote;
-  remove.hidden=preview.hidden=!entry.picture;
-  if(entry.picture!==shownPicture){
-   shownPicture=entry.picture;
+  const attached=reviewPicture(entry);
+  remove.hidden=!attached;
+  if(attached!==shownPicture){
+   shownPicture=attached;
    releaseRevisionImage(pictureUrl);
-   pictureUrl=shownPicture?URL.createObjectURL(shownPicture):undefined;
-   if(pictureUrl){
-    revisionImageUrls.add(pictureUrl);
-    preview.src=pictureUrl;
-   }else preview.removeAttribute('src');
+   pictureUrl=undefined;
+   preview.hidden=true;
+   preview.removeAttribute('src');
+   if(attached){
+    const download=typeof attached==='string'?activeReviewAccount.getPicture(attached):Promise.resolve(attached);
+    download.then(blob=>{
+     if(!detail.open||!editor.isConnected||shownPicture!==attached) return;
+     pictureUrl=URL.createObjectURL(blob);
+     revisionImageUrls.add(pictureUrl);
+     preview.src=pictureUrl;
+     preview.hidden=false;
+    }).catch(()=>{
+     if(editor.isConnected&&shownPicture===attached) speak('Could not load the saved picture.');
+    });
+   }
   }
  }
  async function change(makePatch,message){
@@ -9484,7 +9653,7 @@ function connectRevisionEditor(editor,r){
   update();
   speak('Saving…');
   try{
-   entry=await writeReview(r,await makePatch());
+   entry=await writeReview(r,await makePatch(),owner);
    if(detail.open&&editor.isConnected){
     const noteIsDirty=field.value.trim()!==(entry.note||'');
     speak(noteIsDirty?message+' Your note has unsaved changes.':message);
@@ -9505,7 +9674,8 @@ function connectRevisionEditor(editor,r){
   queuedNote=note;
   noteWrites++;
   save.disabled=true;
-  writeReview(r,{note}).then(saved=>{
+  const request=writeReview(r,{note},owner);
+  request.then(saved=>{
    entry=saved;
    if(field.value.trim()===note) speak('Note saved.');
    if(!detail.open) renderReview();
@@ -9516,8 +9686,10 @@ function connectRevisionEditor(editor,r){
    noteWrites--;
    if(editor.isConnected) save.disabled=field.value.trim()===queuedNote;
   });
+  return request;
  }
  field.value=queuedNote;
+ if(owner) field.maxLength=20000;
  field.disabled=false;
  field.addEventListener('input',()=>{
   clearTimeout(noteTimer);
@@ -9567,7 +9739,7 @@ function openReactionDetails(){
  connectRevisionEditors();
 }
 function flushRevisionDrafts(){
- for(const saveDraft of pendingRevisionDrafts) saveDraft();
+ return [...pendingRevisionDrafts].map(saveDraft=>saveDraft());
 }
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden) flushRevisionDrafts();
@@ -10131,7 +10303,17 @@ if(window.matchMedia('(max-width: 850px)').matches) ui['map-directory'].open=fal
 if(compactMap.matches) setPathOverview(true);
 window.addEventListener('hashchange',restoreSharedView);
 restoreSharedView();
+const authParams=new URLSearchParams(location.search);
+if(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'){
+ import('./sync/account.mjs').then(({startAtlasAccount})=>startAtlasAccount(atlasAccountBridge)).catch(()=>{});
+}
+if(!authParams.has('code')&&!authParams.has('error')){
+ const counter=document.createElement('script');
+ counter.dataset.goatcounter='https://thetarocks.goatcounter.com/count';
+ counter.async=true;
+ counter.src='https://gc.zgo.at/count.js';
+ document.head.append(counter);
+}
 </script>
-<script data-goatcounter="https://thetarocks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

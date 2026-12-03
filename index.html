@@ -633,11 +633,11 @@ dialog::backdrop{background:#0e2248a0}
 </section>
 </div>
 <section class="panel" role="tabpanel" id="view-route" aria-labelledby="tab-route" hidden>
-<div class="section-head"><div><h2>Conversions</h2><p>Choose a starting compound and a target. Each step shows its reagent and product.</p></div></div>
+<div class="section-head"><div><h2>Conversions</h2><p>Choose a starting compound and a target to find a short route.</p></div></div>
 <div class="route-inner">
 <form class="route-form" id="route-form"><label>Start with<select id="from"></select></label><button type="button" id="swap" class="swap" aria-label="Swap start and target">⇄</button><label>Convert to<select id="to"></select></label><button class="primary" type="submit">Find route</button></form>
 <div class="presets" id="presets" aria-label="Worked examples"></div><div class="result" id="route-result" aria-live="polite"></div>
-<p class="route-help">Carbon labels compare the product shown with the starting compound. For functional-group templates, check the starting structure and conditions in the step notes.</p>
+<p class="route-help">The finder searches up to <span id="route-step-limit"></span> steps and shows the shortest routes first. Among routes of the same length, it favours fewer recorded carbon changes. Check the step notes for substrate requirements.</p>
 </div></section>
 <section class="panel" role="tabpanel" id="view-named" aria-labelledby="tab-named" hidden>
 <div class="section-head"><div><h2>Named reactions</h2><p>Find a named reaction by name, reagent, or chapter.</p></div><button type="button" class="more comparison-button" data-compare="carbonyl">Compare Clemmensen and Wolff–Kishner</button></div>
@@ -8504,12 +8504,14 @@ function switchView(view, scroll=false, updateURL=true){
  if(updateURL) syncViewURL(view);
  if(scroll) ui['view-'+view].scrollIntoView({block:'start',behavior:'instant'});
 }
+const routeStepLimit=5;
+const routeResultLimit=4;
 function paths(from,to){
  const start=from+'|any';
  const queue=[start];
  const depths=new Map([[start,0]]);
  const previous=new Map();
- let targetDepth=Infinity;
+ let targetDepth=routeStepLimit;
  const targets=[];
  for(let i=0;i<queue.length;i++){
   const key=queue[i];
@@ -8532,22 +8534,23 @@ function paths(from,to){
    if(depths.get(next)===depth) previous.get(next).push({key,reaction});
   }
  }
- const answers=[];
- function collect(key,suffix){
-  if(answers.length===4) return;
-  if(key===start){
-   answers.push(suffix);
-   return;
-  }
-  const steps=previous.get(key);
-  const onSpine=step=>spinePairs.has(pairKey(step.reaction.from,step.reaction.to));
-  for(const step of [...steps].sort((a,b)=>Number(onSpine(b))-Number(onSpine(a)))){
-   collect(step.key,[step.reaction,...suffix]);
-   if(answers.length===4) break;
-  }
+ const byPreference=(a,b)=>a.carbonChanges-b.carbonChanges||b.spineSteps-a.spineSteps;
+ const ranked=new Map([[start,[{steps:[],carbonChanges:0,spineSteps:0}]]]);
+ function bestRoutesTo(key){
+  if(ranked.has(key)) return ranked.get(key);
+  // All predecessors are a step closer to the start. Keep only the best prefixes for this state.
+  const candidates=previous.get(key).flatMap(({key:parent,reaction})=>
+   bestRoutesTo(parent).map(route=>({
+    steps:[...route.steps,reaction],
+    carbonChanges:route.carbonChanges+Number(Boolean(reaction.carbonChange)),
+    spineSteps:route.spineSteps+Number(spinePairs.has(pairKey(reaction.from,reaction.to)))
+   }))
+  );
+  const best=candidates.sort(byPreference).slice(0,routeResultLimit);
+  ranked.set(key,best);
+  return best;
  }
- for(const target of targets) collect(target,[]);
- return answers;
+ return targets.flatMap(bestRoutesTo).sort(byPreference).slice(0,routeResultLimit).map(route=>route.steps);
 }
 function formatStructure(value){
  return chemical(value).replace(/[–+]/g,bond=>bond+'<wbr>');
@@ -8651,7 +8654,7 @@ function renderRoutes(){
  if(!results.length){
   const related=studyClassReactions(from,'from').filter(r=>r.to===to);
   ui['route-result'].innerHTML=related.length?`<div class="route-card"><h3>Applicable class reactions for ${esc(byId[from].name)}</h3><p class="route-help">These entries use general structures for the compound class.</p><div class="reagent-list">${related.map(reactionRecord).join('')}</div></div>`:
-   `<div class="route-card diagram-empty"><span>No compatible route found in the atlas for this pair.</span><button class="more" type="button" data-group="${from}">Explore ${esc(byId[from].name)}</button><button class="more" type="button" data-group="${to}">Explore ${esc(byId[to].name)}</button></div>`;
+   `<div class="route-card diagram-empty"><span>No compatible route found within ${routeStepLimit} steps.</span><button class="more" type="button" data-group="${from}">Explore ${esc(byId[from].name)}</button><button class="more" type="button" data-group="${to}">Explore ${esc(byId[to].name)}</button></div>`;
   return;
  }
  ui['route-result'].innerHTML=results.map((route,i)=>{
@@ -9252,6 +9255,7 @@ document.querySelector('.top a[href="#sources"]').addEventListener('click',()=>u
 ui['cover-scheme'].innerHTML=['benzene','aniline'].map(id=>structureImage(byId[id],byId[id].structure,true)).join('<span>→</span>');
 renderDirectory();
 renderMap();
+ui['route-step-limit'].textContent=routeStepLimit;
 renderRoutes();
 renderIndex();
 initializeStudy();

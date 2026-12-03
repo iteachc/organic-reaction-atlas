@@ -9535,7 +9535,7 @@ document.addEventListener('click',event=>{
  const button=event.target.closest('button');
  if(!button) return;
  const d=button.dataset;
- if(d.view) switchView(d.view,true);
+ if(d.view) switchView(d.view);
  if(d.familyFilter){
   state.family=d.familyFilter; renderDirectory();
   ui.families.querySelector(`[data-family-filter="${d.familyFilter}"]`).focus({preventScroll:true});
@@ -9663,7 +9663,7 @@ for(const tablist of document.querySelectorAll('[role=tablist]')){
  if(here<0) return;
  const next={ArrowLeft:(here+order.length-1)%order.length,ArrowRight:(here+1)%order.length,Home:0,End:order.length-1}[event.key];
  if(next===undefined) return;
- event.preventDefault(); switchView(order[next]); ui['tab-'+order[next]].focus();
+ event.preventDefault(); switchView(order[next]); ui['tab-'+order[next]].focus({preventScroll:true});
  });
 }
 ui['route-form'].addEventListener('submit',event=>{event.preventDefault();renderRoutes();syncViewURL('route');});

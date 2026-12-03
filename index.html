@@ -624,7 +624,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .tabs.view-tabs button[aria-selected=true]{background:var(--navy);color:white;border-color:var(--navy);box-shadow:inset 0 -3px var(--sun)}
 .chapter-nav>strong,.chapter-tabs button span{color:var(--muted)}
 .chapter-tabs button{color:var(--ink)}
-.chapter-tabs button[aria-selected=true]{color:var(--midnight);background:var(--sun-soft);box-shadow:inset 0 -2px var(--sun-rule)}
+.chapter-tabs button[aria-selected=true]{color:var(--on-gold);background:var(--sun-soft);box-shadow:inset 0 -2px var(--sun-rule)}
 .chapter-scroll button,.chapter-source{color:var(--accent);border-color:var(--line)}
 .panel{border-color:var(--rule);border-radius:7px}
 .section-head{background:var(--sky)}
@@ -1156,17 +1156,41 @@ dialog::backdrop { background:#0c152acf; }
 .account-meta { color:var(--muted); font-size:.83rem; }
 #account-status { min-height:1.5em; color:var(--accent); }
 .atlas-footer { display:flex; flex-wrap:wrap; align-items:center; gap:8px 15px; padding:16px 0 28px; border-top:1px solid var(--rule); }
-.atlas-footer .more { margin:0; min-height:44px; }
 .atlas-footer .chapter-link { margin:0; }
+.atlas-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:6px 10px; padding-top:10px; }
+.atlas-actions .more { margin:0; min-height:42px; }
+#account-testing { background:var(--accent-soft); border-color:var(--accent); font-weight:750; }
+#account-testing:hover { background:var(--white); }
 #tour-dialog { width:min(460px,calc(100% - 28px)); }
 #tour-dialog .dialog-head { display:block; }
 #tour-title { margin-block:6px 0; }
-#tour-title:focus { outline:none; }
 #tour-progress { color:var(--accent); margin:0; font-size:.75rem; font-weight:750; }
 #tour-description { color:var(--muted); margin:0 0 18px; line-height:1.6; }
 .tour-buttons { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
 .tour-buttons .more { margin:0; min-height:42px; }
+#tour-start,
 #tour-next { margin-inline-start:auto; }
+.tour-guide {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ align-items:end;
+ gap:12px 20px;
+ margin-bottom:15px;
+ padding:14px clamp(12px,2vw,22px);
+ border:1px solid var(--line);
+ border-inline-start:4px solid var(--accent);
+ border-radius:12px;
+ background:var(--white);
+ scroll-margin-top:calc(var(--atlas-nav-height, 0px) + 7px);
+}
+.tour-guide h2 { font-size:1.16rem; }
+.tour-step-description { color:var(--muted); font-size:.88rem; line-height:1.55; }
+[data-tour-current] { outline:2px solid var(--accent); outline-offset:-2px; }
+@media(max-width:600px) {
+ .atlas-actions { justify-content:space-between; }
+ .tour-guide { grid-template-columns:minmax(0,1fr); gap:8px; }
+}
+@media print { .tour-guide { display:none; } }
 </style>
 </head>
 <body>
@@ -1184,6 +1208,10 @@ dialog::backdrop { background:#0c152acf; }
   <div class="brand"><div><p class="edition">Class 12 · NCERT Chemistry</p><h1 id="title">Organic <em>Reaction Atlas</em></h1></div></div>
   <button class="cover-route" type="button" data-preset="benzene,aniline" aria-label="Open the benzene to aniline conversion"><span class="cover-scheme" id="cover-scheme" aria-hidden="true"></span><strong>Benzene → aniline</strong><span aria-hidden="true">↗</span></button>
  </div>
+ <div class="atlas-actions">
+  <button id="tour-open" type="button" class="more">Take the tour</button>
+  <button id="account-testing" type="button" class="more account-trigger" hidden>Sign up for testing</button>
+ </div>
 </header>
 <main aria-labelledby="title">
 <section class="workspace" aria-label="Reaction explorer">
@@ -1197,6 +1225,18 @@ dialog::backdrop { background:#0c152acf; }
 <button type="button" role="tab" id="tab-coverage" aria-controls="view-coverage" aria-selected="false" data-view="coverage" tabindex="-1">NCERT notes</button>
 <button type="button" role="tab" id="tab-review" aria-controls="view-review" aria-selected="false" data-view="review" tabindex="-1">Review</button>
 </div><div class="chapter-nav"><strong>Chapters</strong><div class="tabs chapter-tabs" role="tablist" aria-label="NCERT chapters" id="chapter-tabs"></div><div class="chapter-scroll" id="chapter-scroll" hidden><button type="button" data-chapter-scroll="-1" aria-controls="chapter-tabs" aria-label="Previous chapters">‹</button><button type="button" data-chapter-scroll="1" aria-controls="chapter-tabs" aria-label="More chapters">More ›</button></div></div><span class="stats" id="stats"></span></div>
+<section id="tour-guide" class="tour-guide" aria-labelledby="tour-step-title" hidden>
+ <div aria-live="polite" aria-atomic="true">
+  <p id="tour-progress"></p>
+  <h2 id="tour-step-title" tabindex="-1"></h2>
+  <p id="tour-step-description" class="tour-step-description"></p>
+ </div>
+ <div class="tour-buttons">
+  <button id="tour-skip" type="button" class="more">Skip tour</button>
+  <button id="tour-back" type="button" class="more" hidden>Back</button>
+  <button id="tour-next" type="button" class="primary">Next tab</button>
+ </div>
+</section>
 <div class="layout" role="tabpanel" id="view-map" aria-labelledby="tab-map">
 <aside class="directory panel" aria-label="Compound directory"><details id="map-directory" open><summary>Compound finder</summary>
 <label class="search">Find a compound<input id="compound-search" type="search" autocomplete="off" placeholder="e.g. amine, nitrile, R–COOH"></label>
@@ -1271,19 +1311,16 @@ dialog::backdrop { background:#0c152acf; }
 <p>R and R′ denote organic groups, Ar is an aryl group, Ph is C₆H₅ (phenyl) and X is a halogen. H⁺ or H₃O⁺ often denotes an acidic workup. The schemes trace the main organic conversions. Some by-products are omitted. Skeletal diagrams use implicit carbon atoms and attached hydrogens. Biomolecules with several forms may use a Fischer projection or a condensed formula.</p>
 </details>
 <footer class="atlas-footer">
- <button id="tour-open" type="button" class="more">Take the tour</button>
- <button id="account-testing" type="button" class="more account-trigger" hidden>Sign up for testing</button>
  <a class="chapter-link" href="./privacy.html">Privacy and account data</a>
 </footer>
 </div>
 <dialog id="tour-dialog" aria-labelledby="tour-title" aria-describedby="tour-description">
- <div class="dialog-head"><p id="tour-progress" hidden></p><h2 id="tour-title" tabindex="-1">Explore the Organic Reaction Atlas</h2></div>
+ <div class="dialog-head"><h2 id="tour-title">Explore the Organic Reaction Atlas</h2></div>
  <div class="dialog-body">
-  <p id="tour-description"></p>
+  <p id="tour-description">Follow a short walkthrough that opens each study tab and NCERT chapter.</p>
   <div class="tour-buttons">
-   <button id="tour-skip" type="button" class="more">Skip tour</button>
-   <button id="tour-back" type="button" class="more" hidden>Back</button>
-   <button id="tour-next" type="button" class="primary" autofocus>Start tour</button>
+   <button id="tour-skip-intro" type="button" class="more">Skip tour</button>
+   <button id="tour-start" type="button" class="primary" autofocus>Start tour</button>
   </div>
  </div>
 </dialog>
@@ -9147,6 +9184,7 @@ function switchView(view, scroll=false, updateURL=true){
  if(start<0||start+chapterTab.offsetWidth>strip.clientWidth) strip.scrollLeft+=start;
  if(updateURL) syncViewURL(view);
  if(scroll) ui['view-'+view].scrollIntoView({block:'start',behavior:'instant'});
+ document.dispatchEvent(new CustomEvent('atlas-view-change',{detail:view}));
 }
 const routeStepLimit=5;
 const routeResultLimit=4;
@@ -10383,62 +10421,92 @@ window.addEventListener('hashchange',restoreSharedView);
 restoreSharedView();
 (() => {
   const dialog = document.querySelector('#tour-dialog');
-  const title = document.querySelector('#tour-title');
-  const description = document.querySelector('#tour-description');
+  const guide = document.querySelector('#tour-guide');
+  const title = document.querySelector('#tour-step-title');
+  const description = document.querySelector('#tour-step-description');
   const progress = document.querySelector('#tour-progress');
   const back = document.querySelector('#tour-back');
   const next = document.querySelector('#tour-next');
   const key = 'atlas-tour-seen';
   const steps = [
-    ['Explore the Organic Reaction Atlas', 'Take a quick tour of the flowchart, conversions and your review list.'],
-    ['Follow the arrows', 'Tap a reagent label or arrow to see the full reaction. Tap a compound to see what it can make and how to make it.'],
-    ['Find a conversion', 'In Conversions, choose your starting compound and product, then tap Find route. Open any step for the reagents and conditions.'],
-    ['Save reactions for revision', 'Open a reaction to bookmark it or add a note or picture. Find your saved work in Review. You can sign in to sync it across devices.'],
+    ['map', 'Tap a reagent label or arrow to open the full reaction. Tap a compound to explore its connections.'],
+    ['route', 'Choose a starting compound and a product, then tap Find route. Open any step to see its reagents and conditions.'],
+    ['named', 'Search by reaction name, reagent or chapter. Open a reaction to see its conditions and examples.'],
+    ['tests', 'Use Compare two compounds to check which tests give different observations.'],
+    ['compounds', 'Choose a compound and switch between Starts with it and Produces it to see reactions in both directions.'],
+    ['index', 'Search by reagent, reaction name or formula. Filter by chapter to narrow the list.'],
+    ['coverage', 'Look up textbook examples, special cases and worked conversions by section.'],
+    ['chapter-6', 'Search this chapter for substitutions, eliminations and reactions of haloarenes.'],
+    ['chapter-7', 'Look up preparations and reactions of alcohols, phenols and ethers.'],
+    ['chapter-8', 'Find carbonyl reactions, identification tests and carboxylic acid conversions.'],
+    ['chapter-9', 'Explore amine preparations and reactions, including diazonium salt conversions.'],
+    ['chapter-10', 'Find carbohydrate and protein reactions, along with the textbook notes.'],
+    ['review', 'Open a reaction to bookmark it or attach a note. Your saved reactions and notes appear here.'],
   ];
   let step = 0;
+  let highlighted;
 
-  function showStep() {
-    const [heading, text] = steps[step];
-    title.textContent = heading;
+  function renderStep(index) {
+    step = index;
+    const [view, text] = steps[step];
+    highlighted?.removeAttribute('data-tour-current');
+    highlighted = document.querySelector('#tab-' + view);
+    highlighted.setAttribute('data-tour-current', '');
+    title.textContent = highlighted.dataset.chapterView
+      ? chapters[highlighted.dataset.chapterView] : highlighted.textContent.trim();
     description.textContent = text;
-    progress.hidden = step === 0;
-    progress.textContent = step ? `Step ${step} of ${steps.length - 1}` : '';
+    progress.textContent = `Step ${step + 1} of ${steps.length}`;
     back.hidden = step === 0;
-    next.textContent = step === 0 ? 'Start tour' : step === steps.length - 1 ? 'Done' : 'Next';
+    next.textContent = step === steps.length - 1 ? 'Done' : 'Next tab';
   }
 
-  function openTour() {
-    step = 0;
-    showStep();
-    dialog.showModal();
+  function goToStep(index, focusHeading = false) {
+    switchView(steps[index][0], false, false);
+    guide.scrollIntoView({block: 'start', behavior: 'instant'});
+    if (focusHeading) title.focus({preventScroll: true});
   }
 
-  document.querySelector('#tour-open').addEventListener('click', openTour);
-  document.querySelector('#tour-skip').addEventListener('click', () => dialog.close());
+  function finishTour() {
+    guide.hidden = true;
+    highlighted.removeAttribute('data-tour-current');
+    syncViewURL(steps[step][0]);
+    highlighted.focus({preventScroll: true});
+  }
+
+  document.addEventListener('atlas-view-change', event => {
+    if (guide.hidden) return;
+    const index = steps.findIndex(([view]) => view === event.detail);
+    if (index !== -1) renderStep(index);
+  });
+  document.querySelector('#tour-open').addEventListener('click', () => {
+    if (guide.hidden) dialog.showModal();
+    else goToStep(step, true);
+  });
+  document.querySelector('#tour-skip-intro').addEventListener('click', () => dialog.close());
+  document.querySelector('#tour-start').addEventListener('click', () => {
+    dialog.close();
+    guide.hidden = false;
+    goToStep(0, true);
+  });
   dialog.addEventListener('close', () => {
-    try { localStorage.setItem(key, '1'); } catch { /* The tour can still be dismissed on this page. */ }
+    try { localStorage.setItem(key, '1'); } catch { /* Browser storage is optional. */ }
   });
-  back.addEventListener('click', () => {
-    step--;
-    showStep();
-    title.focus({preventScroll: true});
+  document.querySelector('#tour-skip').addEventListener('click', finishTour);
+  guide.addEventListener('keydown', event => {
+    if (event.key === 'Escape') finishTour();
   });
+  back.addEventListener('click', () => goToStep(step - 1, step === 1));
   next.addEventListener('click', () => {
-    if (step === steps.length - 1) {
-      dialog.close();
-      return;
-    }
-    step++;
-    showStep();
-    title.focus({preventScroll: true});
+    if (step === steps.length - 1) finishTour();
+    else goToStep(step + 1);
   });
 
   // Keep shared reactions, conversions, and sign-in returns immediately usable.
   const signIn = new URLSearchParams(location.search);
   if (location.protocol === 'file:' || location.hash || signIn.has('code') || signIn.has('error')) return;
   try {
-    if (!localStorage.getItem(key)) openTour();
-  } catch { /* The footer still opens the tour when browser storage is unavailable. */ }
+    if (!localStorage.getItem(key)) dialog.showModal();
+  } catch { /* Take the tour remains available in the header. */ }
 })();
 const authParams=new URLSearchParams(location.search);
 if(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'){

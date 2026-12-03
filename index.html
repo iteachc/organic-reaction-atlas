@@ -1157,17 +1157,21 @@ dialog::backdrop { background:#0c152acf; }
 #account-status { min-height:1.5em; color:var(--accent); }
 .atlas-footer { display:flex; flex-wrap:wrap; align-items:center; gap:8px 15px; padding:16px 0 28px; border-top:1px solid var(--rule); }
 .atlas-footer .chapter-link { margin:0; }
-.atlas-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:6px 10px; padding-top:10px; }
+.atlas-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px 9px; }
 .atlas-actions .more { margin:0; min-height:42px; }
-#account-testing { background:var(--accent-soft); border-color:var(--accent); font-weight:750; }
-#account-testing:hover { background:var(--white); }
+.directory .atlas-actions { margin-bottom:9px; padding-bottom:9px; border-bottom:1px solid var(--line); }
+.directory details:not([open]) > summary { margin-bottom:0; }
+#account-testing { background:var(--sun-soft); color:var(--on-gold); border-color:var(--sun-rule); font-weight:750; }
+#account-testing:hover:not(:disabled) { background:var(--sun); color:var(--midnight); }
 #tour-dialog { width:min(460px,calc(100% - 28px)); }
 #tour-dialog .dialog-head { display:block; }
 #tour-title { margin-block:6px 0; }
 #tour-progress { color:var(--accent); margin:0; font-size:.75rem; font-weight:750; }
 #tour-description { color:var(--muted); margin:0 0 18px; line-height:1.6; }
 .tour-buttons { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.tour-buttons button { -webkit-tap-highlight-color:color-mix(in srgb,var(--accent) 25%,transparent); }
 .tour-buttons .more { margin:0; min-height:42px; }
+.tour-buttons .primary:hover { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); }
 #tour-start,
 #tour-next { margin-inline-start:auto; }
 .tour-guide {
@@ -1186,10 +1190,17 @@ dialog::backdrop { background:#0c152acf; }
 .tour-guide h2 { font-size:1.16rem; }
 .tour-step-description { color:var(--muted); font-size:.88rem; line-height:1.55; }
 [data-tour-current] { outline:2px solid var(--accent); outline-offset:-2px; }
+@media(max-width:850px) {
+ .directory { grid-row:1; }
+ .map { grid-row:2; }
+}
 @media(max-width:600px) {
  .atlas-actions { justify-content:space-between; }
  .tour-guide { grid-template-columns:minmax(0,1fr); gap:8px; }
+ .tour-step-copy { min-block-size:7.5rem; }
+ .chapter-tabs button { max-inline-size:100%; min-height:38px; white-space:normal; line-height:1.15; text-align:start; }
 }
+@media(max-width:355px) { .tour-step-copy { min-block-size:8rem; } }
 @media print { .tour-guide { display:none; } }
 </style>
 </head>
@@ -1208,10 +1219,6 @@ dialog::backdrop { background:#0c152acf; }
   <div class="brand"><div><p class="edition">Class 12 · NCERT Chemistry</p><h1 id="title">Organic <em>Reaction Atlas</em></h1></div></div>
   <button class="cover-route" type="button" data-preset="benzene,aniline" aria-label="Open the benzene to aniline conversion"><span class="cover-scheme" id="cover-scheme" aria-hidden="true"></span><strong>Benzene → aniline</strong><span aria-hidden="true">↗</span></button>
  </div>
- <div class="atlas-actions">
-  <button id="tour-open" type="button" class="more">Take the tour</button>
-  <button id="account-testing" type="button" class="more account-trigger" hidden>Sign up for testing</button>
- </div>
 </header>
 <main aria-labelledby="title">
 <section class="workspace" aria-label="Reaction explorer">
@@ -1226,7 +1233,7 @@ dialog::backdrop { background:#0c152acf; }
 <button type="button" role="tab" id="tab-review" aria-controls="view-review" aria-selected="false" data-view="review" tabindex="-1">Review</button>
 </div><div class="chapter-nav"><strong>Chapters</strong><div class="tabs chapter-tabs" role="tablist" aria-label="NCERT chapters" id="chapter-tabs"></div><div class="chapter-scroll" id="chapter-scroll" hidden><button type="button" data-chapter-scroll="-1" aria-controls="chapter-tabs" aria-label="Previous chapters">‹</button><button type="button" data-chapter-scroll="1" aria-controls="chapter-tabs" aria-label="More chapters">More ›</button></div></div><span class="stats" id="stats"></span></div>
 <section id="tour-guide" class="tour-guide" aria-labelledby="tour-step-title" hidden>
- <div aria-live="polite" aria-atomic="true">
+ <div class="tour-step-copy" aria-live="polite" aria-atomic="true">
   <p id="tour-progress"></p>
   <h2 id="tour-step-title" tabindex="-1"></h2>
   <p id="tour-step-description" class="tour-step-description"></p>
@@ -1238,7 +1245,12 @@ dialog::backdrop { background:#0c152acf; }
  </div>
 </section>
 <div class="layout" role="tabpanel" id="view-map" aria-labelledby="tab-map">
-<aside class="directory panel" aria-label="Compound directory"><details id="map-directory" open><summary>Compound finder</summary>
+<aside id="map-sidebar" class="directory panel" aria-label="Compound directory">
+<div id="atlas-actions" class="atlas-actions">
+ <button id="tour-open" type="button" class="more" aria-haspopup="dialog">Take the tour</button>
+ <button id="account-testing" type="button" class="more account-trigger" aria-haspopup="dialog" hidden disabled>Sign up for testing</button>
+</div>
+<details id="map-directory" open><summary>Compound finder</summary>
 <label class="search">Find a compound<input id="compound-search" type="search" autocomplete="off" placeholder="e.g. amine, nitrile, R–COOH"></label>
 <div class="family-tabs" id="families" aria-label="Compound families"></div>
 <div class="directory-list" id="compound-list"></div></details>
@@ -1310,7 +1322,7 @@ dialog::backdrop { background:#0c152acf; }
 <ul id="source-list"></ul>
 <p>R and R′ denote organic groups, Ar is an aryl group, Ph is C₆H₅ (phenyl) and X is a halogen. H⁺ or H₃O⁺ often denotes an acidic workup. The schemes trace the main organic conversions. Some by-products are omitted. Skeletal diagrams use implicit carbon atoms and attached hydrogens. Biomolecules with several forms may use a Fischer projection or a condensed formula.</p>
 </details>
-<footer class="atlas-footer">
+<footer id="atlas-footer" class="atlas-footer">
  <a class="chapter-link" href="./privacy.html">Privacy and account data</a>
 </footer>
 </div>
@@ -9182,6 +9194,8 @@ function switchView(view, scroll=false, updateURL=true){
  const strip=chapterTab.closest('[role=tablist]');
  const start=chapterTab.getBoundingClientRect().left-strip.getBoundingClientRect().left;
  if(start<0||start+chapterTab.offsetWidth>strip.clientWidth) strip.scrollLeft+=start;
+ const actionHost=ui[view==='map'?'map-sidebar':'atlas-footer'];
+ if(ui['atlas-actions'].parentElement!==actionHost) actionHost.prepend(ui['atlas-actions']);
  if(updateURL) syncViewURL(view);
  if(scroll) ui['view-'+view].scrollIntoView({block:'start',behavior:'instant'});
  document.dispatchEvent(new CustomEvent('atlas-view-change',{detail:view}));
@@ -10462,6 +10476,7 @@ restoreSharedView();
 
   function goToStep(index, focusHeading = false) {
     switchView(steps[index][0], false, false);
+    measureToolbar();
     guide.scrollIntoView({block: 'start', behavior: 'instant'});
     if (focusHeading) title.focus({preventScroll: true});
   }
@@ -10510,7 +10525,10 @@ restoreSharedView();
 })();
 const authParams=new URLSearchParams(location.search);
 if(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'){
- import('./sync/account.mjs?v=tour-1').then(({startAtlasAccount})=>startAtlasAccount(atlasAccountBridge)).catch(()=>{});
+ ui['account-testing'].hidden=false;
+ import('./sync/account.mjs?v=tour-2').then(({startAtlasAccount})=>startAtlasAccount(atlasAccountBridge)).catch(()=>{
+  ui['account-testing'].hidden=true;
+ });
 }
 if(!authParams.has('code')&&!authParams.has('error')){
  const counter=document.createElement('script');

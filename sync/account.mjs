@@ -22,7 +22,10 @@ function takeTestingIntent(isCallback) {
 }
 
 export async function startAtlasAccount(bridge) {
-  if (!config?.enabled || !config.url || !config.publishableKey) return;
+  if (!config?.enabled || !config.url || !config.publishableKey) {
+    document.querySelector('#account-testing').hidden = true;
+    return;
+  }
   const authParams = new URLSearchParams(location.search);
   const signInError = authParams.has('error');
   const {createClient} = await import('./supabase-client.mjs');
@@ -143,6 +146,7 @@ export function connectAccountUI(bridge, service, {signInError = false, returnin
   open.addEventListener('click', () => openAccount());
   ui['account-review'].addEventListener('click', () => openAccount());
   ui['account-testing'].addEventListener('click', () => openAccount(true));
+  ui['account-testing'].disabled = false;
   ui['account-google'].addEventListener('click', () => {
     void action(async () => {
       await bridge.finishDrafts();

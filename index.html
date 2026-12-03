@@ -1155,6 +1155,18 @@ dialog::backdrop { background:#0c152acf; }
 .account-consent input { accent-color:var(--accent); flex:none; margin-top:4px; }
 .account-meta { color:var(--muted); font-size:.83rem; }
 #account-status { min-height:1.5em; color:var(--accent); }
+.atlas-footer { display:flex; flex-wrap:wrap; align-items:center; gap:8px 15px; padding:16px 0 28px; border-top:1px solid var(--rule); }
+.atlas-footer .more { margin:0; min-height:44px; }
+.atlas-footer .chapter-link { margin:0; }
+#tour-dialog { width:min(460px,calc(100% - 28px)); }
+#tour-dialog .dialog-head { display:block; }
+#tour-title { margin-block:6px 0; }
+#tour-title:focus { outline:none; }
+#tour-progress { color:var(--accent); margin:0; font-size:.75rem; font-weight:750; }
+#tour-description { color:var(--muted); margin:0 0 18px; line-height:1.6; }
+.tour-buttons { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.tour-buttons .more { margin:0; min-height:42px; }
+#tour-next { margin-inline-start:auto; }
 </style>
 </head>
 <body>
@@ -1258,12 +1270,27 @@ dialog::backdrop { background:#0c152acf; }
 <ul id="source-list"></ul>
 <p>R and R′ denote organic groups, Ar is an aryl group, Ph is C₆H₅ (phenyl) and X is a halogen. H⁺ or H₃O⁺ often denotes an acidic workup. The schemes trace the main organic conversions. Some by-products are omitted. Skeletal diagrams use implicit carbon atoms and attached hydrogens. Biomolecules with several forms may use a Fischer projection or a condensed formula.</p>
 </details>
-<p class="sources"><a class="chapter-link" href="./privacy.html">Privacy and account data</a></p>
+<footer class="atlas-footer">
+ <button id="tour-open" type="button" class="more">Take the tour</button>
+ <button id="account-testing" type="button" class="more account-trigger" hidden>Sign up for testing</button>
+ <a class="chapter-link" href="./privacy.html">Privacy and account data</a>
+</footer>
 </div>
+<dialog id="tour-dialog" aria-labelledby="tour-title" aria-describedby="tour-description">
+ <div class="dialog-head"><p id="tour-progress" hidden></p><h2 id="tour-title" tabindex="-1">Explore the Organic Reaction Atlas</h2></div>
+ <div class="dialog-body">
+  <p id="tour-description"></p>
+  <div class="tour-buttons">
+   <button id="tour-skip" type="button" class="more">Skip tour</button>
+   <button id="tour-back" type="button" class="more" hidden>Back</button>
+   <button id="tour-next" type="button" class="primary" autofocus>Start tour</button>
+  </div>
+ </div>
+</dialog>
 <dialog id="account-dialog" aria-labelledby="account-title">
  <div class="dialog-head"><h2 id="account-title">Sync your Atlas</h2><button id="account-close" type="button" class="close" aria-label="Close account">×</button></div>
  <div class="dialog-body">
-  <p class="account-meta">Save notes, pictures, and bookmarks to your account to use them on another device.</p>
+  <p class="account-meta" id="account-intro">Save notes, pictures, and bookmarks to your account to use them on another device.</p>
   <button id="account-google" class="more" type="button" hidden>Continue with Google</button>
   <form id="account-auth" class="account-fields" hidden>
    <label class="search">Email address<input id="account-email" type="email" autocomplete="email" required></label>
@@ -1273,8 +1300,10 @@ dialog::backdrop { background:#0c152acf; }
   <div id="account-session" class="account-panel" hidden>
    <p id="account-current-email"></p>
    <div id="account-actions" hidden>
-    <button id="account-import" type="button" class="more">Sync this device’s notes</button>
-    <p class="account-meta">Copies browser entries to your account and keeps any notes or pictures already saved there.</p>
+    <div id="account-import-options">
+     <button id="account-import" type="button" class="more">Sync this device’s notes</button>
+     <p class="account-meta">Copies browser entries to your account and keeps any notes or pictures already saved there.</p>
+    </div>
     <label class="account-consent"><input type="checkbox" id="account-interest"><span>I’m interested in testing new Atlas features and agree to receive testing invites.</span></label>
    </div>
    <div class="account-buttons"><button id="account-sign-out" type="button" class="more">Sign out</button><button id="account-retry" type="button" class="more" hidden>Retry syncing</button></div>
@@ -10352,9 +10381,68 @@ if(window.matchMedia('(max-width: 850px)').matches) ui['map-directory'].open=fal
 if(compactMap.matches) setPathOverview(true);
 window.addEventListener('hashchange',restoreSharedView);
 restoreSharedView();
+(() => {
+  const dialog = document.querySelector('#tour-dialog');
+  const title = document.querySelector('#tour-title');
+  const description = document.querySelector('#tour-description');
+  const progress = document.querySelector('#tour-progress');
+  const back = document.querySelector('#tour-back');
+  const next = document.querySelector('#tour-next');
+  const key = 'atlas-tour-seen';
+  const steps = [
+    ['Explore the Organic Reaction Atlas', 'Take a quick tour of the flowchart, conversions and your review list.'],
+    ['Follow the arrows', 'Tap a reagent label or arrow to see the full reaction. Tap a compound to see what it can make and how to make it.'],
+    ['Find a conversion', 'In Conversions, choose your starting compound and product, then tap Find route. Open any step for the reagents and conditions.'],
+    ['Save reactions for revision', 'Open a reaction to bookmark it or add a note or picture. Find your saved work in Review. You can sign in to sync it across devices.'],
+  ];
+  let step = 0;
+
+  function showStep() {
+    const [heading, text] = steps[step];
+    title.textContent = heading;
+    description.textContent = text;
+    progress.hidden = step === 0;
+    progress.textContent = step ? `Step ${step} of ${steps.length - 1}` : '';
+    back.hidden = step === 0;
+    next.textContent = step === 0 ? 'Start tour' : step === steps.length - 1 ? 'Done' : 'Next';
+  }
+
+  function openTour() {
+    step = 0;
+    showStep();
+    dialog.showModal();
+  }
+
+  document.querySelector('#tour-open').addEventListener('click', openTour);
+  document.querySelector('#tour-skip').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    try { localStorage.setItem(key, '1'); } catch { /* The tour can still be dismissed on this page. */ }
+  });
+  back.addEventListener('click', () => {
+    step--;
+    showStep();
+    title.focus({preventScroll: true});
+  });
+  next.addEventListener('click', () => {
+    if (step === steps.length - 1) {
+      dialog.close();
+      return;
+    }
+    step++;
+    showStep();
+    title.focus({preventScroll: true});
+  });
+
+  // Keep shared reactions, conversions, and sign-in returns immediately usable.
+  const signIn = new URLSearchParams(location.search);
+  if (location.protocol === 'file:' || location.hash || signIn.has('code') || signIn.has('error')) return;
+  try {
+    if (!localStorage.getItem(key)) openTour();
+  } catch { /* The footer still opens the tour when browser storage is unavailable. */ }
+})();
 const authParams=new URLSearchParams(location.search);
 if(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'){
- import('./sync/account.mjs').then(({startAtlasAccount})=>startAtlasAccount(atlasAccountBridge)).catch(()=>{});
+ import('./sync/account.mjs?v=tour-1').then(({startAtlasAccount})=>startAtlasAccount(atlasAccountBridge)).catch(()=>{});
 }
 if(!authParams.has('code')&&!authParams.has('error')){
  const counter=document.createElement('script');

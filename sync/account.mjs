@@ -1,15 +1,37 @@
 import {config} from './config.mjs';
 import {createAtlasService} from './service.mjs';
 
-export async function startAtlasAccount(bridge) {
-  if (!config?.enabled || !config.url || !config.publishableKey) return;
-  const signInError = new URLSearchParams(location.search).has('error');
-  const {createClient} = await import('./supabase-client.mjs');
-  const supabase = createClient(config.url, config.publishableKey, {auth: {flowType: 'pkce'}});
-  connectAccountUI(bridge, createAtlasService(supabase, config.provider), signInError);
+const testingIntentKey = 'atlas-testing-after-sign-in';
+
+function rememberTestingIntent(testing) {
+  try {
+    if (testing) sessionStorage.setItem(testingIntentKey, '1');
+    else sessionStorage.removeItem(testingIntentKey);
+  } catch { /* Sign-in still works when session storage is unavailable. */ }
 }
 
-export function connectAccountUI(bridge, service, signInError = false) {
+function takeTestingIntent(isCallback) {
+  if (!isCallback) return false;
+  try {
+    const testing = sessionStorage.getItem(testingIntentKey) === '1';
+    rememberTestingIntent(false);
+    return testing;
+  } catch {
+    return false;
+  }
+}
+
+export async function startAtlasAccount(bridge) {
+  if (!config?.enabled || !config.url || !config.publishableKey) return;
+  const authParams = new URLSearchParams(location.search);
+  const signInError = authParams.has('error');
+  const {createClient} = await import('./supabase-client.mjs');
+  const returningToTesting = takeTestingIntent(signInError || authParams.has('code'));
+  const supabase = createClient(config.url, config.publishableKey, {auth: {flowType: 'pkce'}});
+  connectAccountUI(bridge, createAtlasService(supabase, config.provider), {signInError, returningToTesting});
+}
+
+export function connectAccountUI(bridge, service, {signInError = false, returningToTesting = false} = {}) {
   const ui = Object.fromEntries([...document.querySelectorAll('[id^="account-"]')].map(el => [el.id, el]));
   const panel = ui['account-dialog'];
   const open = ui['account-open'];
@@ -20,18 +42,28 @@ export function connectAccountUI(bridge, service, signInError = false) {
   const code = ui['account-code'];
   const submit = ui['account-submit'];
   const interest = ui['account-interest'];
+  const accountActions = ui['account-actions'];
   const sync = ui['account-import'];
   const retry = ui['account-retry'];
   const status = ui['account-status'];
   let session;
   let pendingEmail;
   let busy = false;
+  let testing = false;
   let loadVersion = 0;
 
   function update() {
     open.hidden = false;
     open.textContent = session ? 'Account' : 'Sign in to sync';
     if (ui['account-review']) ui['account-review'].hidden = false;
+    ui['account-testing'].hidden = false;
+    ui['account-title'].textContent = testing ? 'Sign up for Atlas testing' : 'Sync your Atlas';
+    const testingIntro = session ? 'Choose whether to receive invitations to test new Atlas features.'
+      : 'Sign in to choose whether to receive testing invitations.';
+    ui['account-intro'].textContent = testing
+      ? testingIntro
+      : 'Save notes, pictures, and bookmarks to your account to use them on another device.';
+    ui['account-import-options'].hidden = testing;
     authForm.hidden = Boolean(session) || service.provider === 'google';
     ui['account-google'].hidden = Boolean(session) || service.provider !== 'google';
     ui['account-google'].disabled = busy;
@@ -46,10 +78,19 @@ export function connectAccountUI(bridge, service, signInError = false) {
     ui['account-change-email'].disabled = busy;
     for (const control of [sync, interest, retry, ui['account-sign-out']]) control.disabled = busy;
   }
-  function openAccount() {
+  function focusTestingOption() {
+    if (testing && panel.open && session && !accountActions.hidden && !busy) {
+      interest.focus({preventScroll: true});
+    }
+  }
+  function openAccount(testingMode = false) {
+    if (testing !== testingMode && !busy && retry.hidden) status.textContent = '';
+    testing = testingMode;
+    update();
     if (!panel.open) panel.showModal();
-    if (!session && service.provider === 'google') ui['account-google'].focus();
-    else if (!session && !pendingEmail) email.focus();
+    if (session) focusTestingOption();
+    else if (service.provider === 'google') ui['account-google'].focus();
+    else if (!pendingEmail) email.focus();
   }
   async function action(callback, errorMessage) {
     if (busy) return;
@@ -75,7 +116,7 @@ export function connectAccountUI(bridge, service, signInError = false) {
       'Saved in this browser. Sign in to sync across devices.';
     interest.checked = false;
     retry.hidden = true;
-    ui['account-actions'].hidden = true;
+    accountActions.hidden = true;
     update();
     if (!user) {
       await bridge.switchAccount(null);
@@ -89,7 +130,7 @@ export function connectAccountUI(bridge, service, signInError = false) {
       if (version !== loadVersion) return;
       interest.checked = await account.hasTesterInterest();
       if (version !== loadVersion) return;
-      ui['account-actions'].hidden = false;
+      accountActions.hidden = false;
       status.textContent = '';
     } catch {
       if (version !== loadVersion) return;
@@ -97,13 +138,21 @@ export function connectAccountUI(bridge, service, signInError = false) {
       status.textContent = 'Could not load your account. Try again.';
     }
     update();
+    focusTestingOption();
   }
-  open.addEventListener('click', openAccount);
-  ui['account-review'].addEventListener('click', openAccount);
+  open.addEventListener('click', () => openAccount());
+  ui['account-review'].addEventListener('click', () => openAccount());
+  ui['account-testing'].addEventListener('click', () => openAccount(true));
   ui['account-google'].addEventListener('click', () => {
     void action(async () => {
       await bridge.finishDrafts();
-      await service.signInWithGoogle();
+      rememberTestingIntent(testing);
+      try {
+        await service.signInWithGoogle();
+      } catch (error) {
+        rememberTestingIntent(false);
+        throw error;
+      }
     }, 'Could not start Google sign-in. Try again.');
   });
   ui['account-close'].addEventListener('click', () => panel.close());
@@ -169,11 +218,11 @@ export function connectAccountUI(bridge, service, signInError = false) {
   });
   service.onSession(user => void loadAccount(user));
   update();
+  if (returningToTesting || signInError) openAccount(returningToTesting);
   if (signInError) {
     const url = new URL(location.href);
     for (const name of ['error', 'error_code', 'error_description']) url.searchParams.delete(name);
     history.replaceState(history.state, '', url);
-    openAccount();
     status.textContent = 'Google sign-in did not finish. You can try again or continue as a guest.';
   }
 }

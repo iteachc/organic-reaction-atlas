@@ -3,10 +3,16 @@
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#faf8f2">
  <title>Privacy and account data · Organic Reaction Atlas</title>
+ <link rel="icon" href="./favicon.ico?v=catalyst-1" type="image/x-icon" sizes="32x32">
+ <link rel="icon" href="./mark.svg?v=catalyst-1" type="image/svg+xml" sizes="any">
+ <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=catalyst-1" sizes="180x180">
+ <script src="./theme.js?v=catalyst-1" data-atlas-theme></script>
  <style>
   :root{color-scheme:light dark;--paper:#f7f7fb;--ink:#231e38;--link:#463295;--border:#ded8ee}
-  @media(prefers-color-scheme:dark){:root{--paper:#171523;--ink:#f6f1ff;--link:#dac3ff;--border:#4c4264}}
+  :root[data-theme="dark"]{color-scheme:dark;--paper:#171523;--ink:#f6f1ff;--link:#dac3ff;--border:#4c4264}
+  @media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--paper:#171523;--ink:#f6f1ff;--link:#dac3ff;--border:#4c4264}}
   body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
   main{box-sizing:border-box;max-width:48rem;margin:0 auto;padding:2rem 1.25rem 3rem}
   h1{font-size:clamp(1.9rem,6vw,2.65rem);line-height:1.13;margin:1.35rem 0 .75rem}

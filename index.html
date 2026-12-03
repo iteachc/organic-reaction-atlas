@@ -1088,6 +1088,13 @@ dialog::backdrop { background:#0c152acf; }
  .revision-bar { display:grid; grid-template-columns:minmax(0,1fr); }
  .revision-bar>.more { justify-self:start; }
 }
+.mobile-map-pan { display:none; }
+@media(max-width:600px) {
+ .network-viewport { overflow:clip; overscroll-behavior:auto; touch-action:pan-y pinch-zoom; }
+ .network-viewport.pan-map { touch-action:none; }
+ .network-tools .mobile-map-pan { display:inline-flex; }
+ .map:has(.path-overview:not([hidden])) :is(.network-bar,.map-mode) { display:none; }
+}
 </style>
 </head>
 <body>
@@ -1125,7 +1132,7 @@ dialog::backdrop { background:#0c152acf; }
 </aside>
 <section class="panel map" aria-labelledby="map-title">
 <div class="section-head"><div><h2 id="map-title">Reaction flowchart</h2><p>Each label applies in the arrow’s direction. Select the arrow to see all methods.</p></div><div class="map-mode" aria-label="Network scope"><button type="button" data-map-mode="core" aria-pressed="true">Core flowchart</button><button type="button" data-map-mode="all" aria-pressed="false">Expanded map</button></div></div>
-<div class="network-bar"><span id="map-count"></span><div class="network-tools" aria-label="Map controls"><button type="button" data-map-action="out" aria-label="Zoom out">−</button><output id="network-zoom">100%</output><button type="button" data-map-action="in" aria-label="Zoom in">+</button><button type="button" data-map-action="fit">Fit map</button></div><details class="map-options"><summary>Map options</summary><div class="map-option-buttons"><button type="button" data-map-action="common" aria-pressed="true">Branch view</button><button type="button" data-map-action="terminals" aria-pressed="false">Show final products</button></div></details></div>
+<div class="network-bar"><span id="map-count"></span><div class="network-tools" aria-label="Map controls"><button type="button" data-map-action="out" aria-label="Zoom out">−</button><output id="network-zoom">100%</output><button type="button" data-map-action="in" aria-label="Zoom in">+</button><button type="button" data-map-action="fit">Fit map</button><button type="button" class="mobile-map-pan" data-map-action="pan" aria-pressed="false" aria-controls="network-viewport">Pan map</button></div><details class="map-options"><summary>Map options</summary><div class="map-option-buttons"><button type="button" data-map-action="common" aria-pressed="true">Branch view</button><button type="button" data-map-action="terminals" aria-pressed="false">Show final products</button></div></details></div>
 <div class="map-jumps" aria-label="Jump to a pathway"><button type="button" data-map-action="path" aria-pressed="false" aria-controls="path-overview">Main pathway only</button><button type="button" data-lane="0">Aliphatic pathways</button><button type="button" data-lane="1">Aromatic pathways</button><button type="button" data-directory>Find a compound</button></div>
 <div id="path-overview" class="path-overview" role="group" aria-label="Main organic conversion pathway" hidden></div>
 <div class="network-viewport" id="network-viewport" tabindex="0" aria-label="Reaction network. Click an arrow label to open reaction details. Drag or use the arrow keys to pan.">
@@ -8614,6 +8621,7 @@ const graph={
 };
 const mapCanvas=ui['network-lines'];
 const viewport=ui['network-viewport'];
+const compactMap=matchMedia('(max-width: 600px)');
 const nodesLayer=ui['network-nodes'];
 const laneLayer=ui['network-lanes'];
 const edgeLabels=ui['network-edge-labels'];
@@ -8819,7 +8827,7 @@ function fitMap(initial=false){
  const left=Math.min(...xs)-nodeWidth/2-26, right=Math.max(...xs)+nodeWidth/2+26;
  const top=Math.min(...ys)-nodeHeight/2-45, bottom=Math.max(...ys)+nodeHeight/2+28;
  const target=Math.min(graph.width/(right-left),graph.height/(bottom-top),1.1);
- graph.zoom=initial&&graph.mode==='core'&&graph.width<600 ? Math.max(.60,target) : target;
+ graph.zoom=initial&&graph.mode==='core'&&graph.width<600 ? Math.max(.75,target) : target;
  graph.x=(graph.width-(left+right)*graph.zoom)/2;
  graph.y=(graph.height-(top+bottom)*graph.zoom)/2;
  if(initial&&graph.mode==='core'&&graph.width<600){
@@ -8927,10 +8935,12 @@ mapCanvas.addEventListener('pointermove',event=>{
  const [x,y]=pointerAt(event);
  if(drag){
   const dx=x-drag.x, dy=y-drag.y;
+  const horizontalOnly=event.pointerType==='touch'&&compactMap.matches&&!viewport.classList.contains('pan-map');
+  if(horizontalOnly&&Math.abs(dy)>Math.abs(dx)) return;
   if(Math.hypot(dx,dy)>5) drag.moved=true;
   if(!drag.moved) return;
   graph.hover=null;
-  graph.x=drag.left+dx; graph.y=drag.top+dy;
+  graph.x=drag.left+dx; graph.y=drag.top+(horizontalOnly?0:dy);
   viewport.classList.add('dragging');
  }else{
   graph.hover=hitLine(x,y)?.id??null;
@@ -8976,8 +8986,7 @@ nodesLayer.addEventListener('focusin',event=>{
   drawGraph();
  }
 });
-new ResizeObserver(entries=>{
- const {width,height}=entries[0].contentRect;
+function resizeReactionMap(width,height){
  if(!width||!height) return;
  const hadSize=graph.width>0&&graph.height>0;
  if(hadSize){
@@ -8990,6 +8999,9 @@ new ResizeObserver(entries=>{
  mapCanvas.height=Math.round(height*scale);
  if(!graph.cameraReady) fitMap(true);
  else drawGraph();
+}
+new ResizeObserver(([entry])=>{
+ resizeReactionMap(entry.contentRect.width,entry.contentRect.height);
 }).observe(viewport);
 
 const atlasToolbar=document.querySelector('.toolbar');
@@ -9114,9 +9126,17 @@ function setPathOverview(active){
  }
  panel.hidden=!active;
  viewport.hidden=active;
+ if(active) setMapPanning(false);
+ else if(!graph.cameraReady) resizeReactionMap(viewport.clientWidth,viewport.clientHeight);
  const toggle=document.querySelector('[data-map-action="path"]');
  toggle.setAttribute('aria-pressed',String(active));
  toggle.textContent=active?'Show full flowchart':'Main pathway only';
+}
+function setMapPanning(active){
+ viewport.classList.toggle('pan-map',active);
+ const control=document.querySelector('[data-map-action="pan"]');
+ control.setAttribute('aria-pressed',String(active));
+ control.textContent=active?'Done panning':'Pan map';
 }
 function schemeMolecule(group,formula){
  return `<div class="scheme-molecule">${structureImage(group,formula,true)}<span class="formula">${formatStructure(formula)}</span><span class="scheme-name">${esc(group.name)}</span></div>`;
@@ -9250,6 +9270,8 @@ const reviewKey=r=>JSON.stringify([r.from,r.to,r.name,r.reagent]);
 const hasRevision=entry=>Boolean(entry?.note||entry?.picture);
 const maxRevisionPictureSize=10*1024*1024;
 const revisionImageUrls=new Set();
+const pendingRevisionDrafts=new Set();
+const reviewUpdates=typeof BroadcastChannel==='function'?new BroadcastChannel('atlas-review-changes'):null;
 let reviewDatabase;
 let reviewUnavailable=false;
 let reviewFilter='saved';
@@ -9263,21 +9285,50 @@ function openReviewDatabase(){
   request.onblocked=()=>reject(new Error('Revision storage is busy.'));
  });
 }
+function readReview(key){
+ return new Promise((resolve,reject)=>{
+  const store=reviewDatabase.transaction('reactions').objectStore('reactions');
+  const request=key===undefined?store.getAll():store.get(key);
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+ });
+}
 async function loadReview(){
  try{
   reviewDatabase=await openReviewDatabase();
-  const entries=await new Promise((resolve,reject)=>{
-   const request=reviewDatabase.transaction('reactions').objectStore('reactions').getAll();
-   request.onsuccess=()=>resolve(request.result);
-   request.onerror=()=>reject(request.error);
-  });
-  for(const entry of entries) reviewEntries.set(entry.key,entry);
+  for(const entry of await readReview()) reviewEntries.set(entry.key,entry);
  }catch{
   reviewUnavailable=true;
  }
  renderReview();
 }
 const reviewReady=loadReview();
+
+function applyReviewEntry(key,entry){
+ if(entry?.saved||hasRevision(entry)) reviewEntries.set(key,entry);
+ else reviewEntries.delete(key);
+ if(detail.open){
+  for(const editor of detail.querySelectorAll('[data-revision-ready]')){
+   if(reviewKey(reactions[Number(editor.dataset.revision)])===key){
+    editor.dispatchEvent(new CustomEvent('review-updated',{detail:entry}));
+   }
+  }
+ }
+}
+async function syncReviewEntry(key){
+ await reviewReady;
+ if(reviewUnavailable||typeof key!=='string') return;
+ try{
+  applyReviewEntry(key,await readReview(key));
+  if(!detail.open) renderReview();
+ }catch{
+  // Keep the last readable version until the next successful storage update.
+ }
+}
+reviewUpdates?.addEventListener('message',event=>syncReviewEntry(event.data));
+window.addEventListener('storage',event=>{
+ if(event.key==='atlas-review-change'&&event.newValue) syncReviewEntry(JSON.parse(event.newValue).key);
+});
 
 function writeReview(r,patch){
  const key=reviewKey(r);
@@ -9293,8 +9344,11 @@ function writeReview(r,patch){
    else store.delete(key);
   };
   transaction.oncomplete=()=>{
-   if(entry.saved||hasRevision(entry)) reviewEntries.set(key,entry);
-   else reviewEntries.delete(key);
+   applyReviewEntry(key,entry);
+   if(reviewUpdates) reviewUpdates.postMessage(key);
+   else{
+    try{ localStorage.setItem('atlas-review-change',JSON.stringify({key,time:Date.now()})); }catch{}
+   }
    resolve(entry);
   };
   transaction.onabort=()=>reject(transaction.error);
@@ -9360,7 +9414,7 @@ function revisionMarkup(r,open=false){
     <summary>My notes</summary>
     <div class="revision-editor">
      <label>Revision note<textarea rows="3" placeholder="Add a reminder for this reaction" disabled></textarea></label>
-     <div class="revision-actions"><button type="button" class="more" data-save-note disabled>Save note</button></div>
+     <div class="revision-actions"><button type="button" class="more" data-save-note disabled>Save note</button><span class="revision-attachment">Changes save automatically.</span></div>
      <label class="revision-attachment">Attach a picture · up to 10 MB<input type="file" accept="image/*" disabled></label>
      <div class="revision-picture-actions">
       <button type="button" class="more" data-remove-picture hidden>Remove picture</button>
@@ -9402,6 +9456,9 @@ function connectRevisionEditor(editor,r){
  let shownPicture;
  let pictureUrl;
  let busy=false;
+ let noteTimer;
+ let queuedNote=entry.note||'';
+ let noteWrites=0;
  const speak=message=>{
   if(status.textContent!==message) status.textContent=message;
  };
@@ -9409,7 +9466,7 @@ function connectRevisionEditor(editor,r){
   bookmark.disabled=input.disabled=remove.disabled=busy;
   bookmark.setAttribute('aria-pressed',String(Boolean(entry.saved)));
   star.textContent=entry.saved?'★':'☆';
-  save.disabled=busy||field.value.trim()===(entry.note||'');
+  save.disabled=field.value.trim()===queuedNote;
   remove.hidden=preview.hidden=!entry.picture;
   if(entry.picture!==shownPicture){
    shownPicture=entry.picture;
@@ -9439,13 +9496,43 @@ function connectRevisionEditor(editor,r){
    if(detail.open&&editor.isConnected) update();
   }
  }
- field.value=entry.note||'';
+ function saveDraft(){
+  clearTimeout(noteTimer);
+  noteTimer=undefined;
+  pendingRevisionDrafts.delete(saveDraft);
+  const note=field.value.trim();
+  if(note===queuedNote) return;
+  queuedNote=note;
+  noteWrites++;
+  save.disabled=true;
+  writeReview(r,{note}).then(saved=>{
+   entry=saved;
+   if(field.value.trim()===note) speak('Note saved.');
+   if(!detail.open) renderReview();
+  }).catch(()=>{
+   if(queuedNote===note) queuedNote=entry.note||'';
+   speak('Could not save your note. Use Save note to retry.');
+  }).finally(()=>{
+   noteWrites--;
+   if(editor.isConnected) save.disabled=field.value.trim()===queuedNote;
+  });
+ }
+ field.value=queuedNote;
  field.disabled=false;
  field.addEventListener('input',()=>{
-  save.disabled=busy||field.value.trim()===(entry.note||'');
-  if(!busy) speak(save.disabled?'':'Unsaved note');
+  clearTimeout(noteTimer);
+  pendingRevisionDrafts.add(saveDraft);
+  noteTimer=setTimeout(saveDraft,350);
+  save.disabled=field.value.trim()===queuedNote;
+  if(!save.disabled) speak('Saving note…');
  });
- save.addEventListener('click',()=>change(()=>({note:field.value.trim()}),'Note saved.'));
+ save.addEventListener('click',saveDraft);
+ editor.addEventListener('review-updated',event=>{
+  const canReplaceDraft=noteTimer===undefined&&!noteWrites&&field.value.trim()===(entry.note||'');
+  entry=event.detail||{};
+  if(canReplaceDraft) field.value=queuedNote=entry.note||'';
+  update();
+ });
  bookmark.addEventListener('click',()=>{
   const saved=!entry.saved;
   change(()=>({saved}),saved?'Saved to Review.':'Bookmark removed.');
@@ -9479,7 +9566,15 @@ function openReactionDetails(){
  detail.querySelector('[data-close]').focus();
  connectRevisionEditors();
 }
+function flushRevisionDrafts(){
+ for(const saveDraft of pendingRevisionDrafts) saveDraft();
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden) flushRevisionDrafts();
+});
+window.addEventListener('pagehide',flushRevisionDrafts);
 function closeReactionDetails(){
+ flushRevisionDrafts();
  for(const url of revisionImageUrls) URL.revokeObjectURL(url);
  revisionImageUrls.clear();
  if(dialogAnchor?.closest('#review-list')){
@@ -9937,10 +10032,11 @@ document.addEventListener('click',event=>{
  if(d.mapAction==='in') setZoom(graph.zoom*1.25);
  if(d.mapAction==='out') setZoom(graph.zoom/1.25);
  if(d.mapAction==='fit') fitMap();
+ if(d.mapAction==='pan') setMapPanning(!viewport.classList.contains('pan-map'));
  if(d.lane!==undefined){
   setPathOverview(false);
   const lane=lanes[Number(d.lane)];
-  graph.zoom=Math.min(1,Math.max(.6,graph.width/(lane.w+20)));
+  graph.zoom=Math.min(1,Math.max(compactMap.matches?.75:.6,graph.width/(lane.w+20)));
   graph.x=Math.max(12,(graph.width-lane.w*graph.zoom)/2)-lane.x*graph.zoom;
   graph.y=(graph.height-lane.h*graph.zoom)/2-lane.y*graph.zoom;
   drawGraph();
@@ -10032,6 +10128,7 @@ initializeStudy();
 initializeReferenceTabs();
 renderCoverage();
 if(window.matchMedia('(max-width: 850px)').matches) ui['map-directory'].open=false;
+if(compactMap.matches) setPathOverview(true);
 window.addEventListener('hashchange',restoreSharedView);
 restoreSharedView();
 </script>

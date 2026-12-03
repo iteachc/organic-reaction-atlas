@@ -309,6 +309,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .brand h1{font:500 clamp(1.72rem,4vw,2.7rem)/1.1 var(--display);letter-spacing:-.048em}
 .brand p{font-size:.77rem;color:var(--muted);font-weight:500;margin-top:7px}
 .top a{padding-bottom:3px;color:#684336;font-size:.8rem;text-decoration:underline}
+.top-links{display:flex;align-items:center;gap:12px}
+.top a.home-link{padding:4px 9px;border:1px solid var(--rule);border-radius:4px;text-decoration:none}
+.top a.home-link:hover{background:#f1e9df}
+@media(max-width:460px){.top-links{flex-direction:column;align-items:flex-end;gap:5px}}
 .workspace{margin-top:0}
 .toolbar{margin-bottom:21px;background:var(--paper);border-color:var(--rule)}
 .tabs.view-tabs{gap:clamp(8px,1.55vw,24px);padding:3px 0 0}
@@ -457,7 +461,7 @@ dialog::backdrop{background:#292b24a0}
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand"><div><h1 id="title">Organic Reaction Atlas</h1><p>Class 12 · NCERT Chemistry</p></div></div><a href="#sources">Textbook sources ↗</a></header>
+<header class="top"><div class="brand"><div><h1 id="title">Organic Reaction Atlas</h1><p>Class 12 · NCERT Chemistry</p></div></div><div class="top-links"><a class="home-link" href="https://yourcatalyst.in/" aria-label="Home on YourCatalyst">Home</a><a href="#sources">Textbook sources ↗</a></div></header>
 <main aria-labelledby="title">
 <section class="workspace" aria-label="Reaction explorer">
 <div class="toolbar"><div class="tabs view-tabs" role="tablist" aria-label="Study view">
@@ -8953,7 +8957,7 @@ ui['reaction-search'].addEventListener('input',()=>{state.page=0;renderIndex();}
 for(const filter of [ui.chapter,ui['reaction-type']]) filter.addEventListener('change',()=>{state.page=0;renderIndex();});
 detail.addEventListener('click',event=>{if(event.target===detail) detail.close();});
 detail.addEventListener('close',()=>dialogAnchor?.focus({preventScroll:true}));
-document.querySelector('.top a').addEventListener('click',()=>ui.sources.open=true);
+document.querySelector('.top a[href="#sources"]').addEventListener('click',()=>ui.sources.open=true);
 renderDirectory();
 renderMap();
 renderRoutes();

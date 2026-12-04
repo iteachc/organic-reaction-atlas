@@ -1205,7 +1205,7 @@ dialog::backdrop { background:#0c152acf; }
 .quiz-exams { display: flex; flex-wrap: wrap; gap: .45rem; }
 .quiz-exams button { min-height: 42px; padding: .45rem .85rem; background: var(--white); color: var(--ink); border: 1px solid var(--rule, var(--line)); border-radius: 8px; font-weight: 750; }
 .quiz-exams button[aria-pressed=true] { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: inset 0 -3px var(--sun); }
-.quiz-modes { width: fit-content; }
+.quiz-modes { width: fit-content; max-width: 100%; flex-wrap: wrap; }
 .quiz-modes button, .quiz-actions button { min-height: 44px; }
 .quiz-settings { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: .75rem; align-items: end; }
 .quiz-meta { font-size: .84rem; color: var(--muted); }
@@ -1251,7 +1251,18 @@ dialog::backdrop { background:#0c152acf; }
 .quiz-coverage-table :is(th, td) { padding: .3rem .4rem; border-bottom: 1px solid var(--line); text-align: start; }
 .quiz-missed { margin: .7rem 0 0; padding-left: 1.25rem; }
 .quiz-missed li { margin-block: .25rem; }
+#quiz-missed h3 { margin-bottom: .3rem; }
+#quiz-missed-list:empty, #quiz-missed .quiz-actions:not(:has(button:not([hidden]))) { display: none; }
+.quiz-history-list { display: grid; gap: .45rem; list-style: none; padding: 0; margin: .7rem 0; }
+.quiz-history-list li { display: flex; gap: .6rem; align-items: center; justify-content: space-between; background: var(--sky); border: 1px solid var(--line); border-radius: 8px; padding: .5rem .7rem; overflow-wrap: anywhere; }
+.quiz-history-list small { color: var(--muted); font-weight: 500; display: block; }
+.quiz-history-list details { min-width: 0; }
+.quiz-history-list p { white-space: pre-wrap; margin-top: .35rem; }
+.quiz-history-list .more { min-height: 40px; margin: 0; }
 @media (max-width: 560px) {
+ .quiz-exams, .quiz-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; }
+ .quiz-modes { width: 100%; }
+ .quiz-exams button, .quiz-modes button { min-width: 0; padding-inline: .35rem; white-space: normal; line-height: 1.2; }
  .quiz-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
  .quiz-settings .primary { grid-column: 1 / -1; justify-self: start; }
  .quiz-scheme { gap: .25rem; padding: .55rem; }
@@ -1345,6 +1356,7 @@ dialog::backdrop { background:#0c152acf; }
  </div>
  <div class="study-segment quiz-modes" role="group" aria-label="Quiz view">
   <button type="button" data-quiz-mode="practice" aria-controls="quiz-practice" aria-pressed="true">Practice</button>
+  <button type="button" id="quiz-missed-tab" data-quiz-mode="missed" aria-controls="quiz-missed" aria-pressed="false">Missed questions</button>
   <button type="button" data-quiz-mode="guide" aria-controls="quiz-guide" aria-pressed="false">Edge-case guide</button>
  </div>
  <section id="quiz-practice" aria-label="Practice rounds">
@@ -1355,6 +1367,18 @@ dialog::backdrop { background:#0c152acf; }
   </form>
   <p id="quiz-pool" class="quiz-meta" role="status"></p>
   <div id="quiz-round" hidden></div>
+ </section>
+ <section id="quiz-missed" aria-labelledby="quiz-missed-heading" hidden>
+  <h3 id="quiz-missed-heading">Missed questions</h3>
+  <p id="quiz-history-summary" class="quiz-meta" role="status"></p>
+  <p id="quiz-storage-note" class="quiz-meta">Progress is saved in this browser.</p>
+  <div class="quiz-actions"><button type="button" class="primary" id="quiz-retry-saved" hidden>Retry missed questions</button></div>
+  <p id="quiz-missed-empty" class="empty"></p>
+  <ul id="quiz-missed-list" class="quiz-history-list"></ul>
+  <details class="quiz-sources" id="quiz-history">
+   <summary id="quiz-history-title">Attempt history</summary>
+   <ul id="quiz-history-list" class="quiz-history-list"></ul>
+  </details>
  </section>
  <section id="quiz-guide" aria-label="Reaction edge cases" hidden>
   <div class="quiz-guide-filters">
@@ -9409,7 +9433,12 @@ function reactionScheme(r){
 let workedRoute;
 function syncViewURL(view){
  let hash=view==='map'?'':'#'+view;
- if(view==='quiz'&&ui['view-quiz'].dataset.exam!=='jee') hash+='?exam='+ui['view-quiz'].dataset.exam;
+ if(view==='quiz'){
+  const quiz=ui['view-quiz'].dataset, params=new URLSearchParams();
+  if(quiz.exam!=='jee') params.set('exam',quiz.exam);
+  if(quiz.quizMode==='missed') params.set('view','missed');
+  if(params.size) hash+='?'+params.toString();
+ }
  if(view==='route'){
   const query=new URLSearchParams({from:ui.from.value,to:ui.to.value});
   if(workedRoute) query.set('exercise',workedRoute.ref);
@@ -9437,8 +9466,8 @@ function restoreSharedView(){
   renderRoutes();
  }
  if(view==='quiz'){
-  const exam=new URLSearchParams(search).get('exam') || 'jee';
-  document.dispatchEvent(new CustomEvent('atlas-quiz-restore',{detail:exam}));
+  const params=new URLSearchParams(search);
+  document.dispatchEvent(new CustomEvent('atlas-quiz-restore',{detail:{exam:params.get('exam'),view:params.get('view')}}));
  }
  if(!view||ui['tab-'+view]) switchView(view||'map',false,false);
 }
@@ -10535,12 +10564,75 @@ renderCoverage();
   const mode = ui['quiz-mode'];
   const pool = ui['quiz-pool'];
   const quizTitle = id => quizData.topics[id];
+  const questionById = new Map(quizData.questions.map(question => [question.id, question]));
+  const storagePrefix = 'atlas-quiz-v1:';
+  const attemptKey = id => storagePrefix + 'attempt:' + id;
+  const roundKey = exam => storagePrefix + 'round:' + exam;
   const sessions = new Map();
+  const attempts = new Map();
   let exam;
+  let view = 'practice';
   let questions = [];
   let position = 0;
   let results = [];
   let review = false;
+  let pending = null;
+
+  function readSaved(key) {
+    try {
+      return JSON.parse(localStorage.getItem(key));
+    } catch {
+      return null;
+    }
+  }
+
+  function save(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      ui['quiz-storage-note'].textContent = 'Browser storage is unavailable. Progress will last while this page is open.';
+    }
+  }
+
+  function loadAttempt(id) {
+    const entry = readSaved(attemptKey(id));
+    return entry && typeof entry.answer === 'string' && typeof entry.correct === 'boolean'
+      && Number.isInteger(entry.count) && entry.count > 0 && Number.isFinite(entry.updatedAt)
+      && (entry.lastMiss === null || typeof entry.lastMiss === 'string') ? entry : null;
+  }
+
+  function saveRound() {
+    save(roundKey(exam), {
+      ids: questions.map(question => question.id), position, review, pending,
+      results: results.map(({answer, correct}) => ({answer, correct})),
+      topic: topic.value, mode: mode.value
+    });
+  }
+
+  function loadRound() {
+    const saved = readSaved(roundKey(exam));
+    if (!Array.isArray(saved?.ids) || !Array.isArray(saved.results)) return;
+    const deck = saved.ids.map(id => questionById.get(id));
+    if (!deck.length || deck.some(question => question?.exam !== exam)) return;
+    if (!Number.isInteger(saved.position) || saved.position < 0 || saved.position > deck.length
+      || saved.results.length < saved.position || saved.results.length > Math.min(deck.length, saved.position + 1)
+      || saved.results.some(result => typeof result?.answer !== 'string' || typeof result.correct !== 'boolean')) return;
+    return {...saved, questions: deck, results: saved.results.map((result, index) => ({...result, question: deck[index]}))};
+  }
+
+  function grade(question, answer, correct) {
+    results.push({question, answer, correct});
+    pending = null;
+    saveRound();
+    const previous = loadAttempt(question.id) || attempts.get(question.id);
+    const entry = {
+      answer, correct, count: (previous?.count ?? 0) + 1, updatedAt: Date.now(),
+      lastMiss: correct ? previous?.lastMiss ?? null : answer
+    };
+    attempts.set(question.id, entry);
+    save(attemptKey(question.id), entry);
+    renderHistory();
+  }
 
   function available() {
     return quizData.questions.filter(question => {
@@ -10565,7 +10657,9 @@ renderCoverage();
     position = 0;
     results = [];
     review = isReview;
+    pending = null;
     round.hidden = false;
+    saveRound();
     renderQuestion();
   }
 
@@ -10602,7 +10696,7 @@ renderCoverage();
     return `<div class="quiz-references">${links.join('')}</div>`;
   }
 
-  function renderQuestion() {
+  function renderQuestion(moveFocus = true) {
     const question = questions[position];
     const source = quizData.references[question.id];
     let response;
@@ -10625,19 +10719,38 @@ renderCoverage();
     const form = round.querySelector('#quiz-answer');
     form.addEventListener('submit', event => {
       event.preventDefault();
-      const data = new FormData(form);
-      if (!data.has('answer') || results.length > position) return;
-      const correct = Number(data.get('answer')) === question.answer;
-      const next = round.querySelector('#quiz-next');
-      function record(mark) {
-        results.push({question, correct: mark});
-        next.hidden = false;
+      const value = new FormData(form).get('answer')?.trim();
+      if (!value || results[position] || pending !== null) return;
+      const answer = question.options.length ? question.options[Number(value)] : value;
+      if (answer === undefined) return;
+      if (question.written) {
+        pending = answer;
+        saveRound();
+      } else {
+        grade(question, answer, Number(value) === question.answer);
       }
-      const solution = question.options.length ? question.options[question.answer] : String(question.answer);
+      renderFeedback(question, answer, results[position]?.correct, true);
+    });
+    round.querySelector('#quiz-next').addEventListener('click', () => {
+      position++;
+      saveRound();
+      if (position === questions.length) renderResults();
+      else renderQuestion();
+    });
+    const savedAnswer = results[position]?.answer ?? pending;
+    if (savedAnswer !== null) renderFeedback(question, savedAnswer, results[position]?.correct);
+    if (moveFocus) focusQuestion();
+  }
+
+  function renderFeedback(question, answer, correct, moveFocus = false) {
+    const form = round.querySelector('#quiz-answer');
+    const feedback = round.querySelector('#quiz-feedback');
+    const next = round.querySelector('#quiz-next');
+    if (question.options.length) {
       for (const input of form.querySelectorAll('input')) {
-        input.disabled = true;
-        if (input.type !== 'radio') continue;
         const label = input.closest('label');
+        input.checked = question.options[Number(input.value)] === answer;
+        input.disabled = true;
         if (Number(input.value) === question.answer) {
           label.dataset.quizCorrect = '';
           label.lastElementChild.insertAdjacentHTML('beforeend', '<small class="quiz-answer-mark">Correct answer</small>');
@@ -10645,36 +10758,37 @@ renderCoverage();
           label.lastElementChild.insertAdjacentHTML('beforeend', '<small class="quiz-answer-mark">Your answer</small>');
         }
       }
-      form.querySelector('.quiz-actions').hidden = true;
-      const feedback = round.querySelector('#quiz-feedback');
-      feedback.innerHTML = `<h4 class="quiz-prompt" tabindex="-1">${question.written ? 'Model answer' : correct ? 'Correct' : 'Answer'}</h4><p class="quiz-solution">${chemical(solution)}</p>
-        <p>${chemical(question.explanation)}</p>${question.edge ? `<p class="quiz-exception"><strong>Watch for</strong> ${chemical(question.edge)}</p>` : ''}${referenceLinks(question)}${question.reaction === undefined ? '' : `<div class="quiz-actions"><button type="button" class="more" data-reaction="${question.reaction}">Open reaction in Atlas</button></div>`}`;
-      feedback.hidden = false;
-      if (question.written) {
-        form.elements.answer.readOnly = true;
-        feedback.insertAdjacentHTML('beforeend', '<div class="quiz-actions" id="quiz-self-check"><button class="more" type="button" value="yes">I got it</button><button class="more" type="button" value="no">Review this one</button></div>');
-        const selfCheck = feedback.querySelector('#quiz-self-check');
-        selfCheck.addEventListener('click', check => {
-          const button = check.target.closest('button');
-          if (!button) return;
-          record(button.value === 'yes');
-          selfCheck.hidden = true;
-          next.focus();
-        });
-      } else {
-        record(correct);
-      }
-      feedback.querySelector('h4').focus();
-    });
-    round.querySelector('#quiz-next').addEventListener('click', () => {
-      position++;
-      if (position === questions.length) renderResults();
-      else renderQuestion();
-    });
-    focusQuestion();
+    } else {
+      form.elements.answer.value = answer;
+      form.elements.answer.readOnly = true;
+    }
+    form.querySelector('.quiz-actions').hidden = true;
+    const solution = question.options.length ? question.options[question.answer] : String(question.answer);
+    feedback.innerHTML = `<h4 class="quiz-prompt" tabindex="-1">${question.written ? 'Model answer' : correct ? 'Correct' : 'Answer'}</h4><p class="quiz-solution">${chemical(solution)}</p>
+      <p>${chemical(question.explanation)}</p>${question.edge ? `<p class="quiz-exception"><strong>Watch for</strong> ${chemical(question.edge)}</p>` : ''}${referenceLinks(question)}${question.reaction === undefined ? '' : `<div class="quiz-actions"><button type="button" class="more" data-reaction="${question.reaction}">Open reaction in Atlas</button></div>`}`;
+    feedback.hidden = false;
+    next.hidden = correct === undefined;
+    if (question.written && correct === undefined) {
+      feedback.insertAdjacentHTML('beforeend', '<div class="quiz-actions" id="quiz-self-check"><button class="more" type="button" value="yes">I got it</button><button class="more" type="button" value="no">Review this one</button></div>');
+      const selfCheck = feedback.querySelector('#quiz-self-check');
+      selfCheck.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button || results[position]) return;
+        grade(question, answer, button.value === 'yes');
+        selfCheck.hidden = true;
+        next.hidden = false;
+        next.focus();
+      });
+    }
+    if (moveFocus) feedback.querySelector('h4').focus();
   }
 
-  function renderResults() {
+  function reviewQuestions(selected) {
+    showMode('practice', true);
+    start(selected, true);
+  }
+
+  function renderResults(moveFocus = true) {
     const missed = results.filter(result => !result.correct).map(result => result.question);
     round.innerHTML = `<article class="quiz-card">
       <h3 class="quiz-prompt" tabindex="-1">${questions.length - missed.length} of ${questions.length} correct</h3>
@@ -10683,13 +10797,40 @@ renderCoverage();
     </article>`;
     round.querySelector('#quiz-retry')?.addEventListener('click', () => start(shuffle(missed), true));
     round.querySelector('#quiz-again').addEventListener('click', () => ui['quiz-settings'].requestSubmit());
-    focusQuestion();
+    if (moveFocus) focusQuestion();
   }
 
   function updatePool() {
     const total = available().length;
     pool.textContent = total ? `${total} available · ${Math.min(total, 10)} per round` : 'No questions match these filters.';
     ui['quiz-start'].disabled = !total;
+  }
+
+  function examAttempts() {
+    return [...attempts].filter(([id]) => questionById.get(id).exam === exam)
+      .sort(([, a], [, b]) => b.updatedAt - a.updatedAt);
+  }
+
+  function renderHistory() {
+    const history = examAttempts();
+    const missed = history.filter(([, entry]) => !entry.correct);
+    ui['quiz-missed-tab'].textContent = missed.length ? `Missed questions (${missed.length})` : 'Missed questions';
+    ui['quiz-history-summary'].textContent = `${history.length} attempted · ${missed.length} to retry`;
+    ui['quiz-history-title'].textContent = `Attempt history (${history.length})`;
+    ui['quiz-retry-saved'].hidden = !missed.length;
+    ui['quiz-history'].hidden = !history.length;
+    ui['quiz-missed-list'].innerHTML = missed.length ? missed.map(([id]) => `<li>
+      <div><strong>${esc(questionById.get(id).title)}</strong><small>${esc(quizTitle(questionById.get(id).topic))}</small></div>
+      <button type="button" class="more" data-quiz-retry="${esc(id)}" aria-label="Retry ${esc(questionById.get(id).title)}">Retry</button>
+    </li>`).join('') : '';
+    ui['quiz-missed-empty'].hidden = Boolean(missed.length);
+    ui['quiz-missed-empty'].textContent = history.length ? 'You’ve cleared your missed questions.' : 'Questions you miss will appear here.';
+    ui['quiz-history-list'].innerHTML = history.map(([id, entry]) => `<li>
+      <details><summary>${esc(questionById.get(id).title)} <small>${entry.correct ? (entry.lastMiss !== null ? 'Corrected' : 'Correct') : 'To retry'} · ${entry.count} ${entry.count === 1 ? 'attempt' : 'attempts'}</small></summary>
+      <p><strong>Latest answer</strong> ${chemical(entry.answer)}</p>
+      ${entry.correct && entry.lastMiss !== null ? `<p><strong>Last missed answer</strong> ${chemical(entry.lastMiss)}</p>` : ''}
+      </details>
+    </li>`).join('');
   }
 
   function renderGuide() {
@@ -10704,12 +10845,15 @@ renderCoverage();
       <button type="button" class="more" data-quiz-question="${esc(question.id)}">Practise this reaction</button></details>`).join('') : '<p class="empty">No exceptions match that search.</p>';
   }
 
-  function showMode(view) {
+  function showMode(next, updateURL = false) {
+    view = next;
+    ui['view-quiz'].dataset.quizMode = view;
     for (const button of ui['view-quiz'].querySelectorAll('[data-quiz-mode]')) {
       const name = button.dataset.quizMode;
       button.setAttribute('aria-pressed', String(name === view));
       ui['quiz-' + name].hidden = name !== view;
     }
+    if (updateURL) syncViewURL('quiz');
   }
 
   function renderSources() {
@@ -10727,14 +10871,16 @@ renderCoverage();
   function selectExam(next) {
     if (!Object.hasOwn(quizData.exams, next)) next = 'jee';
     if (next === exam) return;
-    if (exam) sessions.set(exam, {questions, position, results, review, nodes: [...round.childNodes],
+    if (exam) sessions.set(exam, {questions, position, results, review, pending, nodes: [...round.childNodes],
       topic: topic.value, mode: mode.value});
     exam = next;
-    const saved = sessions.get(exam);
+    const saved = sessions.get(exam) || loadRound();
     questions = saved?.questions ?? [];
     position = saved?.position ?? 0;
     results = saved?.results ?? [];
     review = saved?.review ?? false;
+    pending = typeof saved?.pending === 'string' && questions[position]?.written
+      && !results[position] ? saved.pending : null;
     round.replaceChildren(...(saved?.nodes ?? []));
     round.hidden = !questions.length;
     ui['view-quiz'].dataset.exam = exam;
@@ -10750,8 +10896,13 @@ renderCoverage();
     topic.value = saved?.topic ?? '';
     mode.querySelector('[value="extension"]').hidden = exam !== 'jee';
     mode.value = saved?.mode ?? 'all';
-    showMode('practice');
+    if (questions.length && !saved?.nodes) {
+      if (position === questions.length) renderResults(false);
+      else renderQuestion(false);
+    }
+    showMode(view === 'missed' ? 'missed' : 'practice');
     updatePool();
+    renderHistory();
     renderGuide();
     renderSources();
   }
@@ -10760,7 +10911,13 @@ renderCoverage();
     event.preventDefault();
     start(shuffle(available()).slice(0, 10));
   });
-  for (const select of [topic, mode]) select.addEventListener('change', updatePool);
+  for (const select of [topic, mode]) select.addEventListener('change', () => {
+    updatePool();
+    if (questions.length) saveRound();
+  });
+  ui['quiz-retry-saved'].addEventListener('click', () => reviewQuestions(
+    examAttempts().filter(([, entry]) => !entry.correct).slice(0, 10).map(([id]) => questionById.get(id))
+  ));
   ui['quiz-guide-search'].addEventListener('input', renderGuide);
   ui['quiz-guide-topic'].addEventListener('change', renderGuide);
   ui['view-quiz'].addEventListener('click', event => {
@@ -10770,14 +10927,34 @@ renderCoverage();
       syncViewURL('quiz');
     }
     const toggle = event.target.closest('[data-quiz-mode]');
-    if (toggle) showMode(toggle.dataset.quizMode);
+    if (toggle) showMode(toggle.dataset.quizMode, true);
+    const retry = event.target.closest('[data-quiz-retry]');
+    if (retry) reviewQuestions([questionById.get(retry.dataset.quizRetry)]);
     const example = event.target.closest('[data-quiz-question]');
     if (example) {
-      showMode('practice');
-      start([quizData.questions.find(question => question.id === example.dataset.quizQuestion)]);
+      showMode('practice', true);
+      start([questionById.get(example.dataset.quizQuestion)]);
     }
   });
-  document.addEventListener('atlas-quiz-restore', event => selectExam(event.detail));
+  function refreshAttempts() {
+    for (const id of questionById.keys()) {
+      const saved = loadAttempt(id);
+      if (saved) attempts.set(id, saved);
+      else attempts.delete(id);
+    }
+  }
+
+  window.addEventListener('storage', event => {
+    if (event.key === null || event.key.startsWith(storagePrefix + 'attempt:')) {
+      refreshAttempts();
+      renderHistory();
+    }
+  });
+  document.addEventListener('atlas-quiz-restore', event => {
+    selectExam(event.detail.exam);
+    showMode(event.detail.view === 'missed' ? 'missed' : 'practice');
+  });
+  refreshAttempts();
   selectExam('jee');
 })();
 if(window.matchMedia('(max-width: 850px)').matches) ui['map-directory'].open=false;
@@ -10796,7 +10973,7 @@ restoreSharedView();
   const steps = [
     ['map', 'Tap a reagent label or arrow to open the full reaction. Tap a compound to explore its connections.'],
     ['route', 'Choose a starting compound and a product, then tap Find route. Open any step to see its reagents and conditions.'],
-    ['quiz', 'Try a JEE Main-style conversion round or open the edge-case guide to review reaction exceptions.'],
+    ['quiz', 'Choose an exam and practise conversions. Open Missed questions to retry earlier mistakes.'],
     ['named', 'Search by reaction name, reagent or chapter. Open a reaction to see its conditions and examples.'],
     ['tests', 'Use Compare two compounds to check which tests give different observations.'],
     ['compounds', 'Choose a compound and switch between Starts with it and Produces it to see reactions in both directions.'],

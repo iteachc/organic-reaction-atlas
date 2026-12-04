@@ -1,5 +1,5 @@
 import {config} from './config.mjs';
-import {createAtlasService} from './service.mjs';
+import {createAtlasService} from './service.mjs?v=quiz-sync-1';
 
 const testingIntentKey = 'atlas-testing-after-sign-in';
 
@@ -65,7 +65,7 @@ export function connectAccountUI(bridge, service, {signInError = false, returnin
       : 'Sign in to choose whether to receive testing invitations.';
     ui['account-intro'].textContent = testing
       ? testingIntro
-      : 'Save notes, pictures, and bookmarks to your account to use them on another device.';
+      : 'Sync your notes, bookmarks, pictures, and quiz progress across devices.';
     ui['account-import-options'].hidden = testing;
     authForm.hidden = Boolean(session) || service.provider === 'google';
     ui['account-google'].hidden = Boolean(session) || service.provider !== 'google';
@@ -126,7 +126,7 @@ export function connectAccountUI(bridge, service, {signInError = false, returnin
       status.textContent = '';
       return;
     }
-    const account = service.account(user, () => bridge.scheduleRefresh());
+    const account = service.account(user, () => bridge.scheduleRefresh(), () => bridge.scheduleQuizRefresh());
     status.textContent = 'Loading your account…';
     try {
       await bridge.switchAccount(account);

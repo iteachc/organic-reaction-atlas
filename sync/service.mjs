@@ -31,15 +31,45 @@ export function createAtlasService(supabase, provider = 'google') {
     async signOut() {
       result(await supabase.auth.signOut({scope: 'local'}));
     },
-    account(user, refresh) {
+    account(user, refresh, refreshQuiz) {
       const id = user.id;
       const pictures = supabase.storage.from(pictureBucket);
-      const channel = supabase.channel('atlas-reviews-' + id);
+      const channel = supabase.channel('atlas-study-' + id + '-' + crypto.randomUUID());
       channel.on('postgres_changes', {
         event: '*', schema: 'public', table: 'atlas_reviews', filter: 'user_id=eq.' + id,
-      }, refresh).subscribe();
+      }, refresh);
+      for (const table of ['atlas_quiz_attempts', 'atlas_quiz_rounds']) {
+        channel.on('postgres_changes', {event: '*', schema: 'public', table, filter: 'user_id=eq.' + id}, refreshQuiz);
+      }
+      channel.subscribe();
       return {
+        id,
         dispose() { void supabase.removeChannel(channel); },
+        async quizProgress() {
+          const rows = result(await supabase.rpc('atlas_quiz_progress'));
+          return rows.map(row => ({
+            id: row.question_id, answer: row.answer, correct: row.correct, count: Number(row.count),
+            lastMiss: row.last_miss, updatedAt: Date.parse(row.updated_at), version: row.version,
+          }));
+        },
+        async saveQuizAttempts(attempts) {
+          if (!attempts.length) return;
+          result(await supabase.from('atlas_quiz_attempts').upsert(attempts.map(entry => ({
+            user_id: id, event_id: entry.version, question_id: entry.id, answer: entry.answer,
+            correct: entry.correct, attempt_count: entry.count, last_miss: entry.lastMiss,
+            answered_at: new Date(entry.updatedAt).toISOString(),
+          })), {onConflict: 'user_id,event_id', ignoreDuplicates: true}));
+        },
+        async quizRounds() {
+          const rows = result(await supabase.from('atlas_quiz_rounds')
+            .select('exam,state,edited_at,version').eq('user_id', id));
+          return rows.map(row => ({exam: row.exam, state: row.state, updatedAt: Date.parse(row.edited_at), version: row.version}));
+        },
+        async saveQuizRound(exam, {state, updatedAt, version}) {
+          result(await supabase.rpc('atlas_save_quiz_round', {
+            viewer: id, exam_key: exam, round_state: state, edited: new Date(updatedAt).toISOString(), edit_version: version,
+          }));
+        },
         async entries() {
           const rows = result(await supabase.from('atlas_reviews')
             .select('reaction_key,saved,note,picture_path').eq('user_id', id));

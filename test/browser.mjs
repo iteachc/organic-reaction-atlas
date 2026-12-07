@@ -125,6 +125,32 @@ try {
   assert.equal(await phone.evaluate("document.querySelector('#tab-chapter-8').getAttribute('aria-selected')"), 'true');
   assert(await phone.evaluate('document.documentElement.scrollWidth <= innerWidth'));
 
+  await phone.click('#tab-chapter-12');
+  assert.equal(await phone.evaluate("location.hash"), '#chapter-12');
+  assert.match(await phone.text('#view-chapter-12 .chapter-number'), /Class 11 · Chapter 8/);
+  await phone.set('#chapter-12-search', 'Dumas');
+  assert.match(await phone.text('#chapter-12-notes'), /Dumas and Kjeldahl/);
+  await phone.click('#tab-chapter-13');
+  assert.match(await phone.text('#view-chapter-13 .chapter-number'), /Class 11 · Chapter 9/);
+  await phone.click('.hydrocarbon-flowchart summary');
+  await phone.click('.hydrocarbon-flowchart [data-reaction="393"]');
+  assert.match(await phone.text('#dialog-title'), /Cyclotrimerisation of ethyne/);
+  assert.equal(await phone.evaluate("document.querySelector('#dialog-body a.chapter-link').getAttribute('href')"),
+    'https://ncert.nic.in/textbook/pdf/kech203.pdf#page=24');
+  await phone.click('#reaction-detail [data-close]');
+  await phone.set('#chapter-13-search', 'wurtz');
+  await phone.click('#chapter-13-reactions [data-reaction="23"]');
+  assert.equal(await phone.evaluate("document.querySelector('#dialog-body a.chapter-link').getAttribute('href')"),
+    'https://ncert.nic.in/textbook/pdf/kech203.pdf#page=7');
+  await phone.click('#reaction-detail [data-close]');
+  await phone.set('#chapter-13-search', 'Problem 9.14');
+  await phone.click('#chapter-13-notes [data-worked-route]');
+  assert.match(await phone.text('#route-result'), /Problem 9.14 · 10 steps/);
+  assert.match(await phone.text('#route-result'), /Ethanoic acid.*Ethyne.*Benzene/s);
+  await phone.navigate(base + '?reload=hydrocarbons#chapter-13');
+  assert.equal(await phone.evaluate("document.querySelector('#tab-chapter-13').getAttribute('aria-selected')"), 'true');
+  assert(await phone.evaluate('document.documentElement.scrollWidth <= innerWidth'));
+
   assert.deepEqual(desktop.errors, []);
   assert.deepEqual(phone.errors, []);
   useAccountFixture = true;
@@ -167,7 +193,7 @@ try {
   assert.match(await signedInPhone.text('#quiz-feedback'), /Correct/);
   assert.deepEqual(signedInPhone.errors, []);
   assert.deepEqual(signedInDesktop.errors, []);
-  console.log('Chromium passed conversion, saved-note, quiz-retry, shared-link, mobile dark-mode, and two-browser account-sync checks.');
+  console.log('Chromium passed the Class 11 chapter, textbook route, conversion, saved-note, quiz-retry, shared-link, mobile dark-mode, and account-sync checks.');
 } finally {
   server.close();
   await browser?.close();

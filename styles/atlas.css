@@ -1096,3 +1096,8 @@ dialog::backdrop { background:#0c152acf; }
 }
 @media(max-width:355px) { .tour-step-copy { min-block-size:8rem; } }
 @media print { .tour-guide { display:none; } }
+
+.hydrocarbon-flowchart { margin-block-end: 16px; }
+.hydrocarbon-flowchart .route-result { display: grid; gap: 12px; padding: 10px; }
+.hydrocarbon-flowchart .flow { padding-block: 5px; }
+#class11-chapter-tabs button { min-height: 35px; white-space: nowrap; }

@@ -4010,5 +4010,762 @@ export const reactions = [
     "exclude": false,
     "carbonChange": 1,
     "page": 10
+  },
+  {
+    "id": 355,
+    "chapter": 12,
+    "from": "bromoethane",
+    "to": "ethanethiol",
+    "name": "Nucleophilic substitution by hydrosulphide",
+    "reagent": "HS⁻",
+    "note": "The hydrosulphide ion replaces Br at a primary carbon. Bromide leaves. This illustrates substitution in Exercise 8.14.",
+    "exclude": false,
+    "page": 38
+  },
+  {
+    "id": 356,
+    "chapter": 12,
+    "from": "methylpropene",
+    "to": "tertbutylchloride",
+    "name": "Electrophilic addition of HCl",
+    "reagent": "HCl",
+    "note": "Protonation gives the tertiary carbocation. Chloride then bonds to that carbon. This illustrates addition in Exercise 8.14.",
+    "exclude": false,
+    "page": 38
+  },
+  {
+    "id": 357,
+    "chapter": 12,
+    "from": "bromoethane",
+    "to": "ethene",
+    "name": "β-Elimination · bromoethane",
+    "reagent": "Alcoholic KOH, heat",
+    "note": "Removing Br and a β-hydrogen makes C=C. This is the elimination example in Exercise 8.14. The solvent distinguishes it from aqueous-base substitution.",
+    "exclude": false,
+    "page": 38,
+    "produces": "terminal"
+  },
+  {
+    "id": 358,
+    "chapter": 13,
+    "from": "halo",
+    "to": "alkane",
+    "name": "Reduction of an alkyl halide",
+    "reagent": "Zn, dilute HCl",
+    "note": "The halogen is replaced by hydrogen. NCERT excludes alkyl fluorides for this method.",
+    "exclude": false,
+    "page": 6
+  },
+  {
+    "id": 359,
+    "chapter": 13,
+    "from": "methylchloride",
+    "to": "methane",
+    "name": "Reduction of chloromethane",
+    "reagent": "Zn, dilute HCl",
+    "note": "The one-carbon skeleton is preserved.",
+    "exclude": false,
+    "page": 6
+  },
+  {
+    "id": 360,
+    "chapter": 13,
+    "from": "bromoethane",
+    "to": "butane",
+    "name": "Wurtz reaction · bromoethane",
+    "reagent": "Na, dry ether",
+    "note": "Two ethyl groups couple to form straight-chain butane. Mixed haloalkanes give a mixture.",
+    "exclude": false,
+    "page": 7,
+    "carbonChange": 2,
+    "scheme": [
+      "2 CH3–CH2–Br",
+      ""
+    ]
+  },
+  {
+    "id": 361,
+    "chapter": 13,
+    "from": "alkene",
+    "to": "alkane",
+    "name": "Catalytic hydrogenation of an alkene",
+    "reagent": "H2, Ni, Pt or Pd",
+    "note": "Hydrogen adds across C=C and the carbon skeleton is retained.",
+    "exclude": false,
+    "page": 6
+  },
+  {
+    "id": 362,
+    "chapter": 13,
+    "from": "alkyne",
+    "to": "alkane",
+    "name": "Complete hydrogenation of an alkyne",
+    "reagent": "Excess H2, Ni, Pt or Pd",
+    "note": "Two equivalents of H2 reduce a triple bond fully. An alkene forms on the way to the alkane.",
+    "exclude": false,
+    "page": 6
+  },
+  {
+    "id": 363,
+    "chapter": 13,
+    "from": "ethene",
+    "to": "ethane",
+    "name": "Hydrogenation of ethene",
+    "reagent": "H2, Ni, Pt or Pd",
+    "note": "The double bond is reduced to a single bond.",
+    "exclude": false,
+    "page": 6
+  },
+  {
+    "id": 364,
+    "chapter": 13,
+    "from": "propene",
+    "to": "propane",
+    "name": "Hydrogenation of propene",
+    "reagent": "H2, Ni, Pt or Pd",
+    "note": "Hydrogenation retains the three-carbon chain.",
+    "exclude": false,
+    "page": 6
+  },
+  {
+    "id": 365,
+    "chapter": 13,
+    "from": "ethyne",
+    "to": "ethane",
+    "name": "Complete hydrogenation of ethyne",
+    "reagent": "Excess H2, Ni, Pt or Pd",
+    "note": "Ethyne adds two equivalents of H2 to form ethane.",
+    "exclude": false,
+    "page": 23
+  },
+  {
+    "id": 366,
+    "chapter": 13,
+    "from": "propyne",
+    "to": "propane",
+    "name": "Complete hydrogenation of propyne",
+    "reagent": "Excess H2, Ni, Pt or Pd",
+    "note": "The three-carbon chain is retained in the final alkane.",
+    "exclude": false,
+    "page": 23
+  },
+  {
+    "id": 367,
+    "chapter": 13,
+    "from": "alkyne",
+    "to": "alkene",
+    "name": "Lindlar reduction",
+    "reagent": "H2, Lindlar catalyst",
+    "note": "Partial hydrogenation gives the cis alkene when cis/trans geometry is possible. Product geometry depends on the substrate.",
+    "exclude": false,
+    "page": 15
+  },
+  {
+    "id": 368,
+    "chapter": 13,
+    "from": "alkyne",
+    "to": "alkene",
+    "name": "Dissolving-metal reduction",
+    "reagent": "Na, liquid NH3",
+    "note": "Internal alkynes give trans alkenes where geometrical isomerism is possible.",
+    "exclude": false,
+    "page": 15
+  },
+  {
+    "id": 369,
+    "chapter": 13,
+    "from": "but2yne",
+    "to": "cisbut2ene",
+    "name": "Lindlar reduction · but-2-yne",
+    "reagent": "H2, Lindlar catalyst",
+    "note": "Both net additions are on the same face. Stop at cis-but-2-ene.",
+    "exclude": false,
+    "page": 15
+  },
+  {
+    "id": 370,
+    "chapter": 13,
+    "from": "but2yne",
+    "to": "transbut2ene",
+    "name": "Dissolving-metal reduction · but-2-yne",
+    "reagent": "Na, liquid NH3",
+    "note": "The net anti addition gives trans-but-2-ene.",
+    "exclude": false,
+    "page": 15
+  },
+  {
+    "id": 371,
+    "chapter": 13,
+    "from": "ethyne",
+    "to": "ethene",
+    "name": "Partial hydrogenation of ethyne",
+    "reagent": "H2, Lindlar catalyst",
+    "note": "Partial reduction stops at ethene. Ethene has no cis/trans isomers.",
+    "exclude": false,
+    "page": 15,
+    "produces": "terminal"
+  },
+  {
+    "id": 372,
+    "chapter": 13,
+    "from": "propyne",
+    "to": "propene",
+    "name": "Partial hydrogenation of propyne",
+    "reagent": "H2, Lindlar catalyst",
+    "note": "Partial reduction stops at propene. Propene has no cis/trans isomers.",
+    "exclude": false,
+    "page": 15,
+    "produces": "terminal"
+  },
+  {
+    "id": 373,
+    "chapter": 13,
+    "from": "di",
+    "to": "alkene",
+    "name": "Zinc dehalogenation",
+    "reagent": "Zn",
+    "note": "Remove one halogen from each of two neighbouring carbons to form C=C. The positions of those halogens determine the double bond.",
+    "exclude": false,
+    "page": 16,
+    "produces": "unknown"
+  },
+  {
+    "id": 374,
+    "chapter": 13,
+    "from": "di",
+    "to": "alkyne",
+    "name": "Double dehydrohalogenation",
+    "reagent": "1. Alcoholic KOH  2. NaNH2, then water if needed",
+    "note": "NCERT shows an alkenyl halide intermediate. The second elimination needs the stronger base, and a terminal product may be present first as an alkynide.",
+    "exclude": false,
+    "page": 22
+  },
+  {
+    "id": 375,
+    "chapter": 13,
+    "from": "calciumcarbide",
+    "to": "ethyne",
+    "name": "Hydrolysis of calcium carbide",
+    "reagent": "H2O",
+    "note": "Water gives ethyne and calcium hydroxide.",
+    "exclude": false,
+    "page": 22
+  },
+  {
+    "id": 376,
+    "chapter": 13,
+    "from": "ethyne",
+    "to": "ethynide",
+    "name": "Terminal alkyne deprotonation · ethyne",
+    "reagent": "NaNH2",
+    "note": "Removing one terminal H gives monosodium ethynide. The textbook also illustrates removal with sodium metal.",
+    "exclude": false,
+    "page": 22
+  },
+  {
+    "id": 377,
+    "chapter": 13,
+    "from": "propyne",
+    "to": "sodiumpropynide",
+    "name": "Terminal alkyne deprotonation · propyne",
+    "reagent": "NaNH2",
+    "note": "Only the hydrogen directly bonded to the triple-bond carbon is removed. Sodium propynide forms.",
+    "exclude": false,
+    "page": 22,
+    "scheme": [
+      "",
+      "CH3–C≡C⁻ Na⁺"
+    ]
+  },
+  {
+    "id": 378,
+    "chapter": 13,
+    "from": "alkyne",
+    "to": "tetrahaloalkane",
+    "name": "Halogen addition to an alkyne",
+    "reagent": "Excess Br2 or Cl2",
+    "note": "Two equivalents can add across the triple bond. With limited halogen, addition can stop at a dihaloalkene.",
+    "exclude": false,
+    "page": 23
+  },
+  {
+    "id": 379,
+    "chapter": 13,
+    "from": "alkyne",
+    "to": "gemdihalide",
+    "name": "Hydrogen halide addition to an alkyne",
+    "reagent": "Excess HX",
+    "note": "Two equivalents of HX give a geminal dihalide. The generic product here shows ordinary ionic addition to a terminal alkyne.",
+    "exclude": true,
+    "page": 23,
+    "scheme": [
+      "R–C≡CH",
+      ""
+    ]
+  },
+  {
+    "id": 380,
+    "chapter": 13,
+    "from": "ethyne",
+    "to": "ethynedibromide",
+    "name": "Hydrogen bromide addition · ethyne",
+    "reagent": "2 equivalents HBr",
+    "note": "First addition gives bromoethene. The second places both bromines on one carbon.",
+    "exclude": false,
+    "page": 23
+  },
+  {
+    "id": 381,
+    "chapter": 13,
+    "from": "propyne",
+    "to": "acetone",
+    "name": "Hydration of propyne",
+    "reagent": "HgSO4, dilute H2SO4, 333 K",
+    "note": "Markovnikov hydration gives an enol that tautomerises to propanone.",
+    "exclude": false,
+    "page": 23
+  },
+  {
+    "id": 382,
+    "chapter": 13,
+    "from": "alkene",
+    "to": "alkylhydrogensulfate",
+    "name": "Addition of sulphuric acid",
+    "reagent": "Cold concentrated H2SO4",
+    "note": "Electrophilic addition gives an alkyl hydrogen sulphate. An unsymmetrical alkene follows Markovnikov orientation under these conditions.",
+    "exclude": false,
+    "page": 18
+  },
+  {
+    "id": 383,
+    "chapter": 13,
+    "from": "ethene",
+    "to": "ethylhydrogensulfate",
+    "name": "Addition of sulphuric acid · ethene",
+    "reagent": "Cold concentrated H2SO4",
+    "note": "Ethene gives ethyl hydrogen sulphate, which hydrolyses to ethanol.",
+    "exclude": false,
+    "page": 18
+  },
+  {
+    "id": 384,
+    "chapter": 13,
+    "from": "ethylhydrogensulfate",
+    "to": "etoh",
+    "name": "Hydrolysis of ethyl hydrogen sulphate",
+    "reagent": "H2O, heat",
+    "note": "Hydrolysis gives ethanol and regenerates sulphuric acid.",
+    "exclude": false,
+    "page": 19
+  },
+  {
+    "id": 385,
+    "chapter": 13,
+    "from": "alkene",
+    "to": "vicdiol",
+    "name": "Baeyer oxidation",
+    "reagent": "Cold dilute alkaline KMnO4",
+    "note": "Syn addition of two OH groups gives a vicinal diol. The purple permanganate colour is discharged.",
+    "exclude": false,
+    "page": 19
+  },
+  {
+    "id": 386,
+    "chapter": 13,
+    "from": "ethene",
+    "to": "glycol",
+    "name": "Baeyer oxidation · ethene",
+    "reagent": "Cold dilute alkaline KMnO4",
+    "note": "Ethene forms ethane-1,2-diol.",
+    "exclude": false,
+    "page": 19
+  },
+  {
+    "id": 387,
+    "chapter": 13,
+    "from": "cisbut2ene",
+    "to": "acetaldehyde",
+    "name": "Reductive ozonolysis · cis-but-2-ene",
+    "reagent": "1. O3  2. Zn / H2O",
+    "note": "Splitting the central double bond gives two ethanal molecules. The geometry is lost when the double bond is cleaved.",
+    "exclude": false,
+    "page": 19,
+    "carbonChange": -2,
+    "scheme": [
+      "",
+      "2 CH3–C(=O)–H"
+    ]
+  },
+  {
+    "id": 388,
+    "chapter": 13,
+    "from": "transbut2ene",
+    "to": "acetaldehyde",
+    "name": "Reductive ozonolysis · trans-but-2-ene",
+    "reagent": "1. O3  2. Zn / H2O",
+    "note": "Splitting the central double bond gives two ethanal molecules. The cis isomer gives the same fragments.",
+    "exclude": false,
+    "page": 19,
+    "carbonChange": -2,
+    "scheme": [
+      "",
+      "2 CH3–C(=O)–H"
+    ]
+  },
+  {
+    "id": 389,
+    "chapter": 13,
+    "from": "cisbut2ene",
+    "to": "acetic",
+    "name": "Oxidative cleavage · cis-but-2-ene",
+    "reagent": "Acidified KMnO4",
+    "note": "Each double-bond carbon bears a hydrogen. Oxidative cleavage gives two molecules of ethanoic acid.",
+    "exclude": false,
+    "page": 19,
+    "carbonChange": -2,
+    "scheme": [
+      "",
+      "2 CH3–C(=O)–OH"
+    ]
+  },
+  {
+    "id": 390,
+    "chapter": 13,
+    "from": "ethene",
+    "to": "polyethene",
+    "name": "Addition polymerisation · ethene",
+    "reagent": "Suitable initiator or catalyst",
+    "note": "The double bonds of many ethene molecules form the polyethene backbone. NCERT illustrates the high-pressure process.",
+    "exclude": true,
+    "page": 19,
+    "scheme": [
+      "n CH2=CH2",
+      ""
+    ]
+  },
+  {
+    "id": 391,
+    "chapter": 13,
+    "from": "propene",
+    "to": "polypropene",
+    "name": "Addition polymerisation · propene",
+    "reagent": "Suitable polymerisation catalyst",
+    "note": "Many propene molecules form a chain with a methyl group on every other carbon of the backbone.",
+    "exclude": true,
+    "page": 20,
+    "scheme": [
+      "n CH2=CH–CH3",
+      ""
+    ]
+  },
+  {
+    "id": 392,
+    "chapter": 13,
+    "from": "ethyne",
+    "to": "polyacetylene",
+    "name": "Linear polymerisation · ethyne",
+    "reagent": "Suitable polymerisation conditions",
+    "note": "Coupling many ethyne molecules leaves alternating single and double bonds along the polymer chain.",
+    "exclude": true,
+    "page": 23,
+    "scheme": [
+      "n H–C≡C–H",
+      ""
+    ]
+  },
+  {
+    "id": 393,
+    "chapter": 13,
+    "from": "ethyne",
+    "to": "benzene",
+    "name": "Cyclotrimerisation of ethyne",
+    "reagent": "Red-hot iron tube, 873 K",
+    "note": "Three ethyne molecules form the six-carbon benzene ring.",
+    "exclude": false,
+    "page": 24,
+    "carbonChange": 4,
+    "scheme": [
+      "3 H–C≡C–H",
+      ""
+    ]
+  },
+  {
+    "id": 394,
+    "chapter": 13,
+    "from": "acetic",
+    "to": "sodiumacetate",
+    "name": "Formation of sodium ethanoate",
+    "reagent": "Aqueous NaOH",
+    "note": "Neutralisation gives the sodium salt used for soda-lime decarboxylation or Kolbe electrolysis.",
+    "exclude": false,
+    "page": 7
+  },
+  {
+    "id": 395,
+    "chapter": 13,
+    "from": "sodiumacetate",
+    "to": "methane",
+    "name": "Soda-lime decarboxylation · sodium ethanoate",
+    "reagent": "NaOH / CaO, heat",
+    "note": "The carboxylate carbon is lost and the remaining methyl group becomes methane.",
+    "exclude": false,
+    "page": 7,
+    "carbonChange": -1
+  },
+  {
+    "id": 396,
+    "chapter": 13,
+    "from": "sodiumacetate",
+    "to": "ethane",
+    "name": "Kolbe electrolysis · sodium ethanoate",
+    "reagent": "Electrolysis of aqueous sodium ethanoate",
+    "note": "Two acetate groups lose CO2 at the anode and the two methyl radicals couple to make ethane.",
+    "exclude": false,
+    "page": 7,
+    "scheme": [
+      "2 CH3–C(=O)–O⁻ Na⁺",
+      ""
+    ]
+  },
+  {
+    "id": 397,
+    "chapter": 13,
+    "from": "benzo",
+    "to": "sodiumbenzoate",
+    "name": "Formation of sodium benzoate",
+    "reagent": "Aqueous NaOH",
+    "note": "Neutralisation gives sodium benzoate and prepares it for soda-lime decarboxylation.",
+    "exclude": false,
+    "page": 27
+  },
+  {
+    "id": 398,
+    "chapter": 13,
+    "from": "sodiumbenzoate",
+    "to": "benzene",
+    "name": "Soda-lime decarboxylation · sodium benzoate",
+    "reagent": "NaOH / CaO, heat",
+    "note": "The carboxylate group is replaced by hydrogen while the aromatic ring remains.",
+    "exclude": false,
+    "page": 27,
+    "carbonChange": -1
+  },
+  {
+    "id": 399,
+    "chapter": 13,
+    "from": "methane",
+    "to": "methanol",
+    "name": "Controlled oxidation of methane · methanol",
+    "reagent": "O2, Cu, 523 K, 100 atm",
+    "note": "NCERT gives this example for controlled catalytic oxidation of an alkane under specific conditions.",
+    "exclude": true,
+    "page": 10
+  },
+  {
+    "id": 400,
+    "chapter": 13,
+    "from": "methane",
+    "to": "formaldehyde",
+    "name": "Controlled oxidation of methane · methanal",
+    "reagent": "O2, molybdenum oxide, heat",
+    "note": "This textbook example gives methanal and water under catalyst-specific conditions.",
+    "exclude": true,
+    "page": 10
+  },
+  {
+    "id": 401,
+    "chapter": 13,
+    "from": "ethane",
+    "to": "acetic",
+    "name": "Controlled oxidation of ethane",
+    "reagent": "O2, manganese acetate, heat",
+    "note": "Controlled oxidation under the stated catalytic conditions gives ethanoic acid.",
+    "exclude": true,
+    "page": 10
+  },
+  {
+    "id": 402,
+    "chapter": 13,
+    "from": "isobutane",
+    "to": "tertbutanol",
+    "name": "Oxidation at a tertiary C–H",
+    "reagent": "KMnO4",
+    "note": "NCERT illustrates oxidation of the tertiary C–H in 2-methylpropane to form 2-methylpropan-2-ol.",
+    "exclude": true,
+    "page": 10
+  },
+  {
+    "id": 403,
+    "chapter": 13,
+    "from": "butane",
+    "to": "isobutane",
+    "name": "Alkane isomerisation",
+    "reagent": "Anhydrous AlCl3, HCl, heat",
+    "note": "Straight-chain butane isomerises to branched 2-methylpropane. The carbon count stays the same.",
+    "exclude": false,
+    "page": 10
+  },
+  {
+    "id": 404,
+    "chapter": 13,
+    "from": "hexane",
+    "to": "benzene",
+    "name": "Aromatisation of hexane",
+    "reagent": "Metal oxide on Al2O3, 773 K, 10–20 atm",
+    "note": "Cyclisation and loss of H2 give benzene from a six-carbon straight chain. NCERT lists oxides of vanadium, molybdenum or chromium.",
+    "exclude": false,
+    "page": 10
+  },
+  {
+    "id": 405,
+    "chapter": 13,
+    "from": "methane",
+    "to": "syngas",
+    "name": "Steam reforming of methane",
+    "reagent": "Steam, Ni, 1273 K",
+    "note": "Methane reacts with steam to give CO and H2. This industrial reaction is listed for reference.",
+    "exclude": true,
+    "page": 10
+  },
+  {
+    "id": 406,
+    "chapter": 13,
+    "from": "benzene",
+    "to": "toluene",
+    "name": "Friedel–Crafts methylation",
+    "reagent": "CH3Cl, anhydrous AlCl3",
+    "note": "Electrophilic ring substitution introduces a methyl group. Further alkylation is possible.",
+    "exclude": false,
+    "page": 28,
+    "carbonChange": 1
+  },
+  {
+    "id": 407,
+    "chapter": 13,
+    "from": "benzene",
+    "to": "ethylbenzene",
+    "name": "Friedel–Crafts ethylation",
+    "reagent": "CH3CH2Cl, anhydrous AlCl3",
+    "note": "Electrophilic ring substitution introduces an ethyl group. Further alkylation is possible.",
+    "exclude": false,
+    "page": 28,
+    "carbonChange": 2
+  },
+  {
+    "id": 408,
+    "chapter": 13,
+    "from": "benzene",
+    "to": "cumene",
+    "name": "Friedel–Crafts alkylation · rearrangement",
+    "reagent": "1-Chloropropane, anhydrous AlCl3",
+    "note": "NCERT uses the formation of isopropylbenzene to illustrate rearrangement during Friedel–Crafts alkylation.",
+    "exclude": true,
+    "page": 28,
+    "carbonChange": 3
+  },
+  {
+    "id": 409,
+    "chapter": 13,
+    "from": "benzene",
+    "to": "hexachlorobenzene",
+    "name": "Exhaustive ring chlorination",
+    "reagent": "Excess Cl2, anhydrous AlCl3",
+    "note": "All six ring hydrogens are replaced in the textbook example. Compare this aromatic product with photochemical chlorine addition.",
+    "exclude": true,
+    "page": 29
+  },
+  {
+    "id": 410,
+    "chapter": 13,
+    "from": "benzene",
+    "to": "hexachlorocyclohexane",
+    "name": "Photochemical addition of chlorine to benzene",
+    "reagent": "Cl2, light",
+    "note": "Three equivalents add across the ring and aromaticity is lost. The product is hexachlorocyclohexane (BHC).",
+    "exclude": true,
+    "page": 30
+  },
+  {
+    "id": 411,
+    "chapter": 13,
+    "from": "benzene",
+    "to": "cyclohexane",
+    "name": "Hydrogenation of benzene",
+    "reagent": "H2, Ni, high temperature and pressure",
+    "note": "Complete addition of three equivalents of H2 gives cyclohexane.",
+    "exclude": false,
+    "page": 30
+  },
+  {
+    "id": 412,
+    "chapter": 13,
+    "from": "methylchloride",
+    "to": "ethane",
+    "name": "Wurtz reaction · chloromethane",
+    "reagent": "Na, dry ether",
+    "note": "Two chloromethane molecules couple to make ethane.",
+    "exclude": false,
+    "page": 24,
+    "carbonChange": 1,
+    "scheme": [
+      "2 CH3–Cl",
+      ""
+    ]
+  },
+  {
+    "id": 413,
+    "chapter": 13,
+    "from": "ethane",
+    "to": "chloroethane",
+    "name": "Free-radical chlorination · ethane",
+    "reagent": "Cl2, light",
+    "note": "Replace one H with Cl. Isolate the monochlorination product for the next step because further chlorination can occur.",
+    "exclude": false,
+    "page": 24
+  },
+  {
+    "id": 414,
+    "chapter": 13,
+    "from": "chloroethane",
+    "to": "ethene",
+    "name": "β-Elimination · chloroethane",
+    "reagent": "Alcoholic KOH, heat",
+    "note": "Loss of HCl produces ethene.",
+    "exclude": false,
+    "page": 24,
+    "produces": "terminal"
+  },
+  {
+    "id": 415,
+    "chapter": 13,
+    "from": "ethene",
+    "to": "dibromoethane12",
+    "name": "Bromine addition · ethene",
+    "reagent": "Br2",
+    "note": "Addition across the double bond gives the vicinal dibromide.",
+    "exclude": false,
+    "page": 24
+  },
+  {
+    "id": 416,
+    "chapter": 13,
+    "from": "dibromoethane12",
+    "to": "bromoethene",
+    "name": "First dehydrohalogenation · dibromoethane",
+    "reagent": "Alcoholic KOH, heat",
+    "note": "Loss of one HBr produces the vinylic bromide shown in Problem 9.14.",
+    "exclude": false,
+    "page": 24
+  },
+  {
+    "id": 417,
+    "chapter": 13,
+    "from": "bromoethene",
+    "to": "ethyne",
+    "name": "Second dehydrohalogenation · bromoethene",
+    "reagent": "NaNH2, then H2O",
+    "note": "The stronger base removes HBr from the vinylic bromide. Water restores neutral ethyne if ethynide forms.",
+    "exclude": false,
+    "page": 24
   }
 ];

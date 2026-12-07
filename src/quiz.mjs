@@ -2,7 +2,7 @@ import {chapterUrl} from '../data/curriculum.mjs';
 import {quizData} from '../data/quiz.mjs';
 import {chemical, esc, formatStructure, norm} from './format.mjs';
 
-export function initializeQuiz({ui, byId, atlasToolbar, structureImage, reactionSource, syncViewURL}) {
+export function initializeQuiz({ui, byId, atlasToolbar, structureImage, syncViewURL}) {
   const round = ui['quiz-round'];
   const topic = ui['quiz-topic'];
   const mode = ui['quiz-mode'];
@@ -287,7 +287,7 @@ export function initializeQuiz({ui, byId, atlasToolbar, structureImage, reaction
     if (source?.paper) links.push(`<a href="${esc(source.paper)}" target="_blank" rel="noopener noreferrer">NTA paper ↗</a>`);
     if (question.chapter) {
       const [chapter, page] = question.chapter.split('#');
-      const url = chapter === '13' ? reactionSource({class11: true}) : chapterUrl(Number(chapter));
+      const url = chapterUrl(Number(chapter));
       links.push(`<a href="${url}${page ? `#page=${page}` : ''}" target="_blank" rel="noopener noreferrer">NCERT background · ${chapter === '13' ? 'Hydrocarbons' : 'Ch. ' + chapter} ↗</a>`);
     }
     return `<div class="quiz-references">${links.join('')}</div>`;

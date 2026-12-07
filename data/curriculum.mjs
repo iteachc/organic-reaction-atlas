@@ -1,13 +1,42 @@
+import {class11Notes, sharedHydrocarbonPages} from './ncert-class11.mjs';
+
 export const chapters = {
   6: 'Haloalkanes and Haloarenes',
   7: 'Alcohols, Phenols and Ethers',
   8: 'Aldehydes, Ketones and Carboxylic Acids',
   9: 'Amines',
-  10: 'Biomolecules'
+  10: 'Biomolecules',
+  12: 'Organic Chemistry – Some Basic Principles and Techniques',
+  13: 'Hydrocarbons'
 };
-export const chapterUrl = chapter => 'https://ncert.nic.in/textbook/pdf/lech20' + (chapter - 5) + '.pdf';
+// Use distinct Atlas IDs because both books have chapters numbered 8 and 9.
+export const class11ChapterIds = [12, 13];
+export const class12ChapterIds = [6, 7, 8, 9, 10];
+
+export function chapterUrl(chapter) {
+  const code = chapter === 12 ? 'kech202' : chapter === 13 ? 'kech203' : 'lech20' + (chapter - 5);
+  return 'https://ncert.nic.in/textbook/pdf/' + code + '.pdf';
+}
+
+export function chapterLabel(chapter) {
+  return class11ChapterIds.includes(chapter) ? 'Class 11 · ' + chapters[chapter] : chapters[chapter];
+}
+
+export function reactionIsInChapter(reaction, chapter) {
+  return reaction.chapter === chapter ||
+    (chapter === 13 && (reaction.class11 || Object.hasOwn(sharedHydrocarbonPages, reaction.id)));
+}
+
+export function reactionCitation(reaction, selectedChapter) {
+  const chapter = reaction.class11 || (selectedChapter === 13 && reactionIsInChapter(reaction, 13))
+    ? 13 : reaction.chapter;
+  const page = chapter === 13 && reaction.chapter !== 13
+    ? sharedHydrocarbonPages[reaction.id] : reaction.page;
+  return {chapter, url: chapterUrl(chapter) + (page ? '#page=' + page : '')};
+}
 
 export const coverageNotes = [
+  ...class11Notes,
   {
     "chapter": 6,
     "page": 6,

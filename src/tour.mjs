@@ -18,6 +18,8 @@ export function initializeTour({switchView, measureToolbar, syncViewURL}) {
     ['compounds', 'Choose a compound and switch between Starts with it and Produces it to see reactions in both directions.'],
     ['index', 'Search by reagent, reaction name or formula. Filter by chapter to narrow the list.'],
     ['coverage', 'Look up textbook examples, special cases and worked conversions by section.'],
+    ['chapter-12', 'Review organic nomenclature, electron movement, purification and analysis in Class 11.'],
+    ['chapter-13', 'Review alkane, alkene, alkyne and aromatic reactions in Class 11.'],
     ['chapter-6', 'Search this chapter for substitutions, eliminations and reactions of haloarenes.'],
     ['chapter-7', 'Look up preparations and reactions of alcohols, phenols and ethers.'],
     ['chapter-8', 'Find carbonyl reactions, identification tests and carboxylic acid conversions.'],

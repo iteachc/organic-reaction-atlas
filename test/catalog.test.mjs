@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {compounds} from '../data/compounds.mjs';
 import {reactions} from '../data/reactions.mjs';
-import {chapters, chapterUrl, coverageNotes, routeExamples} from '../data/curriculum.mjs';
+import {chapters, chapterUrl, class12ChapterIds, coverageNotes, reactionCitation, reactionIsInChapter, routeExamples} from '../data/curriculum.mjs';
 import {quizData} from '../data/quiz.mjs';
 import {skeletalArt} from '../data/skeletal-art.mjs';
 import {isCompatibleRoute} from '../src/conversions.mjs';
@@ -24,8 +24,23 @@ test('reaction references, chapter links, and bookmark keys are valid', () => {
   }
   assert.deepEqual([...new Set(reactions.flatMap(({from, to}) => [from, to]))].sort(),
     [...compoundIds].sort());
-  for (const chapter of Object.keys(chapters)) {
+  for (const chapter of class12ChapterIds) {
     assert.equal(chapterUrl(chapter), `https://ncert.nic.in/textbook/pdf/lech20${chapter - 5}.pdf`);
+  }
+});
+
+test('Class 11 chapters have separate sources and shared reactions', () => {
+  assert.equal(chapterUrl(12), 'https://ncert.nic.in/textbook/pdf/kech202.pdf');
+  assert.equal(chapterUrl(13), 'https://ncert.nic.in/textbook/pdf/kech203.pdf');
+  assert(reactionIsInChapter(reactions[23], 6));
+  assert(reactionIsInChapter(reactions[23], 13));
+  assert.deepEqual(reactionCitation(reactions[23], 13), {chapter: 13, url: chapterUrl(13) + '#page=7'});
+  assert.equal(reactionCitation(reactions[349]).url, chapterUrl(13) + '#page=28');
+  for (const [chapter, pages] of [[12, 39], [13, 33]]) {
+    const chapterNotes = coverageNotes.filter(note => note.chapter === chapter);
+    assert(chapterNotes.length && chapterNotes.every(note => note.page >= 1 && note.page <= pages));
+    const chapterReactions = reactions.filter(reaction => reaction.chapter === chapter);
+    assert(chapterReactions.length && chapterReactions.every(reaction => reaction.page >= 1 && reaction.page <= pages));
   }
 });
 
@@ -40,6 +55,16 @@ test('curated examples keep the same compound between adjacent steps', () => {
   }
   assert.deepEqual(routeExamples['ket/croton'].map(id => reactions[id].to),
     ['diacetone_alcohol', 'mesityl_oxide']);
+});
+
+test('NCERT Problem 9.14 follows the textbook intermediates to benzene', () => {
+  const example = coverageNotes.find(note => note.ref.includes('Problem 9.14'));
+  const {steps} = example.points.find(point => point.steps);
+  const route = steps.map(id => reactions[id]);
+  assert.equal(route[0].from, 'acetic');
+  assert.deepEqual(route.map(reaction => reaction.to), ['sodiumacetate', 'methane', 'methylchloride', 'ethane',
+    'chloroethane', 'ethene', 'dibromoethane12', 'bromoethene', 'ethyne', 'benzene']);
+  assert(isCompatibleRoute(route));
 });
 
 test('quiz IDs, answers, sources and linked reactions are valid', () => {

@@ -1,6 +1,6 @@
 # Organic Reaction Atlas
 
-An interactive reaction map, conversion finder, and quiz bank for Class 12 NCERT organic chemistry. The quizzes have separate CBSE, JEE Main, and BITSAT sections.
+An interactive reaction map, conversion finder, and quiz bank for Class 11 and 12 NCERT organic chemistry. The quizzes have separate CBSE, JEE Main, and BITSAT sections.
 
 [Open the Atlas](https://thetarocks.github.io/organic-reaction-atlas/)
 
@@ -24,7 +24,7 @@ GitHub Actions runs the checks on pull requests and before publishing changes fr
 | Tabs, layout, or page text | `index.html` |
 | Shared styles and quiz styles | `styles/` |
 | Compound names, structures, and reactions | `data/compounds.mjs` and `data/reactions.mjs` |
-| NCERT references and worked routes | `data/curriculum.mjs` |
+| NCERT references and worked routes | `data/curriculum.mjs` and `data/ncert-class11.mjs` |
 | Questions, explanations, and source links | `data/quiz.mjs` |
 | Flowchart positions or short arrow labels | `src/map-layout.mjs` |
 | Conversion search | `src/conversions.mjs` |

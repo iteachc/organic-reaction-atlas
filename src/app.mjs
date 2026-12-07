@@ -1,6 +1,6 @@
 import {compounds} from '../data/compounds.mjs';
 import {reactions} from '../data/reactions.mjs';
-import {chapters, chapterUrl, coverageNotes, routeExamples} from '../data/curriculum.mjs';
+import {chapters, chapterUrl, chapterLabel, class11ChapterIds, class12ChapterIds, coverageNotes, reactionCitation, reactionIsInChapter, routeExamples} from '../data/curriculum.mjs';
 import {skeletalArt} from '../data/skeletal-art.mjs';
 import {chemical, esc, formatStructure, matches, norm} from './format.mjs';
 import {nodeWidth, nodeHeight, lanes, branchPorts, commonLabels, pairKey, mainPath, spinePairs, coreIds, graphNodes} from './map-layout.mjs';
@@ -54,7 +54,7 @@ const namedReactionAliases = [
  [/wolff.kishner/i,'wolf kishner'],
  [/balz.schiemann/i,'balz schiemann schieman'],
  [/friedel.crafts/i,'friedel craft'],
- [/wurtz|fittig|finkelstein|swarts|sandmeyer|williamson|dow|cumene process|rosenmund|stephen|gabriel|aldol|tollens|fehling|iodoform|carbylamine|hinsberg|kharasch|grignard|fischer esterification|schiff|lucas/i,''],
+ [/lindlar|wurtz|fittig|finkelstein|swarts|sandmeyer|williamson|dow|cumene process|rosenmund|stephen|gabriel|aldol|tollens|fehling|iodoform|carbylamine|hinsberg|kharasch|grignard|fischer esterification|schiff|lucas/i,''],
  [/^2,4-DNPH test/i,'brady brady reagent 2 4 dnp 2 4 dnph'],
 ];
 const namedTags = new Map();
@@ -68,8 +68,12 @@ ui.to.innerHTML=ordered.filter(group=>productIds.has(group.id)).map(routeOption)
 ui.from.value='benzaldehyde'; ui.to.value='acetophenone';
 ui.stats.innerHTML = `<b>${reactions.length}</b> reaction entries · <b>${compounds.length}</b> compound entries`;
 ui.presets.innerHTML = presets.map(([a,b,label])=>`<button class="preset" type="button" data-preset="${a},${b}">${esc(label)}</button>`).join('');
-ui.chapter.innerHTML = '<option value="">All chapters</option>'+Object.entries(chapters).map(([id,name])=>`<option value="${id}">${esc(name)}</option>`).join('');
-ui['source-list'].innerHTML = Object.entries(chapters).map(([id,name])=>`<li><a href="${chapterUrl(id)}" target="_blank" rel="noopener">${esc(name)}</a></li>`).join('');
+const chapterOrder = [...class11ChapterIds, ...class12ChapterIds];
+const chapterOptions = ids => ids.map(id=>`<option value="${id}">${esc(chapters[id])}</option>`).join('');
+ui.chapter.innerHTML = '<option value="">All chapters</option>' +
+ `<optgroup label="Class 11">${chapterOptions(class11ChapterIds)}</optgroup>` +
+ `<optgroup label="Class 12">${chapterOptions(class12ChapterIds)}</optgroup>`;
+ui['source-list'].innerHTML = chapterOrder.map(id=>`<li><a href="${chapterUrl(id)}" target="_blank" rel="noopener">${esc(chapterLabel(id))}</a></li>`).join('');
 function renderDirectory(){
  ui.families.innerHTML = [['all','All'], ...Object.entries(family).map(([id,labels])=>[id,labels[1]])].map(([id,label])=>`<button type="button" data-family-filter="${id}" aria-pressed="${id===state.family}">${esc(label)}</button>`).join('');
  const list = browseOrder.filter(group=>(graph.showFinalProducts||hasOnward(group.id))&&(state.family==='all'||group.family===state.family)&&matches(ui['compound-search'].value,terms(group)));
@@ -676,7 +680,7 @@ function renderIndex(){
  const query=ui['reaction-search'].value;
  const chapter=ui.chapter.value;
  const namedOnly=ui['reaction-type'].value==='named';
- const list=reactions.filter(r=>(!chapter||String(r.chapter)===chapter)
+ const list=reactions.filter(r=>(!chapter||reactionIsInChapter(r,Number(chapter)))
   &&(!namedOnly||namedTags.has(r.id))
   &&matches(query,reactionTerms(r)));
  if(namedOnly) list.sort((a,b)=>a.name.localeCompare(b.name));
@@ -686,12 +690,9 @@ function renderIndex(){
  ui['page-nav'].innerHTML=total>1?`<button type="button" class="more" data-page="-1" ${state.page===0?'disabled':''}>← Previous</button><span>Page ${state.page+1} of ${total}</span><button type="button" class="more" data-page="1" ${state.page+1===total?'disabled':''}>Next →</button>`:'';
 }
 const schemeKey='<p class="scheme-key">Ph = phenyl (C₆H₅) · Ar = aryl · R = organic group · X = halogen. Schemes follow the main organic products.</p>';
-function reactionSource(r){
- if(r.class11) return 'https://sathee.iitk.ac.in/sathee-icar/student-corner/ncert-books/class-11/nb-che-11/chemistry-11-chapter-13-hydrocarbons/';
- return chapterUrl(r.chapter)+(r.page?'#page='+r.page:'');
-}
-function reactionChapter(r){
- return `<a class="chapter-link" href="${reactionSource(r)}" target="_blank" rel="noopener">NCERT · ${esc(r.class11?'Class XI Hydrocarbons':chapters[r.chapter])} ↗</a>`;
+function reactionChapter(reaction, selectedChapter){
+ const {chapter,url}=reactionCitation(reaction,selectedChapter);
+ return `<a class="chapter-link" href="${url}" target="_blank" rel="noopener">NCERT · ${esc(chapterLabel(chapter))} ↗</a>`;
 }
 const quickRules=[
  {title:'Markovnikov rule', note:'Halogenation, addition and halogen exchange', reaction:/^(?:Hydrohalogenation|Markovnikov hydration|Acid-catalysed hydration)$/,
@@ -749,10 +750,10 @@ function closeReactionDetails(){
  }
 }
 
-function showReaction(r, anchor){
+function showReaction(r, anchor, selectedChapter){
  dialogAnchor=anchor;
  ui['dialog-title'].textContent=r.name;
- ui['dialog-body'].innerHTML=`${reactionScheme(r)}${reactionQuickRules(r)}<p>${chemical(r.note)}</p>${reactionChapter(r)}<button type="button" class="more show-on-map" data-show-reaction="${r.id}">Show line on map</button>${revisionMarkup(r,true)}${schemeKey}`;
+ ui['dialog-body'].innerHTML=`${reactionScheme(r)}${reactionQuickRules(r)}<p>${chemical(r.note)}</p>${reactionChapter(r, selectedChapter)}<button type="button" class="more show-on-map" data-show-reaction="${r.id}">Show line on map</button>${revisionMarkup(r,true)}${schemeKey}`;
  openReactionDetails();
 }
 function showConnection(link,anchor){
@@ -950,21 +951,34 @@ function updateChapterScroll(){
  back.disabled=strip.scrollLeft<=1;
  next.disabled=strip.scrollLeft>=max-1;
 }
+function hydrocarbonFlowchart(){
+ const paths=[[371,363],[393],[369],[370]];
+ return `<details class="coverage-unit hydrocarbon-flowchart"><summary>Hydrocarbon flowchart</summary>
+  <div class="route-result">${paths.map(ids=>{
+   const route=ids.map(id=>reactions[id]);
+   return `<div class="flow">${flowNode(byId[route[0].from],true,route[0].requires)}${route.map(r=>flowEdge(r)+flowNode(byId[r.to],true,r.produces)).join('')}</div>`;
+  }).join('')}</div></details>`;
+}
 function initializeChapterTabs(){
- const labels={6:'Haloalkanes & haloarenes',7:'Alcohols, phenols & ethers',8:'Carbonyls & acids',9:'Amines',10:'Biomolecules'};
- ui['chapter-tabs'].innerHTML=Object.entries(chapters).map(([number,title],i)=>
-  `<button type="button" role="tab" id="tab-chapter-${number}" aria-controls="view-chapter-${number}" aria-label="Chapter ${number} · ${esc(title)}" aria-selected="false" tabindex="${i===0?0:-1}" data-view="chapter-${number}" data-chapter-view="${number}"><span>${number}</span>${esc(labels[number])}</button>`
+ const labels={6:'Haloalkanes & haloarenes',7:'Alcohols, phenols & ethers',8:'Carbonyls & acids',9:'Amines',10:'Biomolecules',12:'Organic basics',13:'Hydrocarbons'};
+ const bookNumber=chapter=>chapter===12?8:chapter===13?9:chapter;
+ const chapterCaption=chapter=>`Class ${class11ChapterIds.includes(chapter)?11:12} · Chapter ${bookNumber(chapter)}`;
+ const tabButtons=ids=>ids.map((number,i)=>
+  `<button type="button" role="tab" id="tab-chapter-${number}" aria-controls="view-chapter-${number}" aria-label="${chapterCaption(number)} · ${esc(chapters[number])}" aria-selected="false" tabindex="${i===0?0:-1}" data-view="chapter-${number}" data-chapter-view="${number}"><span>${bookNumber(number)}</span>${esc(labels[number])}</button>`
  ).join('');
- ui['chapter-panels'].innerHTML=Object.entries(chapters).map(([number,title])=>
-  `<section class="panel chapter-panel" role="tabpanel" id="view-chapter-${number}" aria-labelledby="tab-chapter-${number}" hidden>
-   <div class="section-head"><div><p class="chapter-number">Chapter ${number}</p><h2>${esc(title)}</h2></div><a class="chapter-source" href="${chapterUrl(number)}" target="_blank" rel="noopener">Open NCERT chapter ↗</a></div>
+ ui['class11-chapter-tabs'].innerHTML=tabButtons(class11ChapterIds);
+ ui['chapter-tabs'].innerHTML=tabButtons(class12ChapterIds);
+ ui['chapter-panels'].innerHTML=chapterOrder.map(number=>
+  `<section class="panel chapter-panel" role="tabpanel" id="view-chapter-${number}" aria-labelledby="tab-chapter-${number}" data-source-chapter="${number}" hidden>
+   <div class="section-head"><div><p class="chapter-number">${chapterCaption(number)}</p><h2>${esc(chapters[number])}</h2></div><a class="chapter-source" href="${chapterUrl(number)}" target="_blank" rel="noopener">Open NCERT chapter ↗</a></div>
    <div class="study-panel"><label class="search chapter-search">Search this chapter<input type="search" id="chapter-${number}-search" placeholder="Compound, reaction, reagent, or topic" autocomplete="off"></label>
    <div id="chapter-${number}-rules" aria-live="polite"></div>
-   <details class="coverage-unit chapter-notes"><summary id="chapter-${number}-notes-label">Chapter notes and special cases</summary><div class="coverage-cards" id="chapter-${number}-notes"></div></details>
+   ${number===13?hydrocarbonFlowchart():''}
+   <details class="coverage-unit chapter-notes" ${number===12?'open':''}><summary id="chapter-${number}-notes-label">Chapter notes and special cases</summary><div class="coverage-cards" id="chapter-${number}-notes"></div></details>
    <h3 class="chapter-reaction-title">Reactions</h3><p class="reference-count" id="chapter-${number}-count" aria-live="polite"></p><div class="reagent-list" id="chapter-${number}-reactions"></div><div class="chapter-more" id="chapter-${number}-more"></div></div>
   </section>`
  ).join('');
- for(const element of document.querySelectorAll('#chapter-tabs [id], #chapter-panels [id]')){
+ for(const element of document.querySelectorAll('#class11-chapter-tabs [id], #chapter-tabs [id], #chapter-panels [id]')){
   ui[element.id]=element;
  }
  for(const number of Object.keys(chapters)){
@@ -979,7 +993,7 @@ function initializeChapterTabs(){
 }
 function renderChapter(chapter){
  const value=ui[`chapter-${chapter}-search`].value;
- const chapterReactions=reactions.filter(r=>r.chapter===chapter);
+ const chapterReactions=reactions.filter(r=>reactionIsInChapter(r,chapter));
  const rows=chapterReactions.filter(r=>matches(value,reactionTerms(r)));
  const notes=coverageNotes.filter(note=>note.chapter===chapter&&matchesCoverage(value,note));
  const featuredRules=norm(value).length>=3?quickRules.filter(rule=>
@@ -994,17 +1008,17 @@ function renderChapter(chapter){
 
  const label=ui[`chapter-${chapter}-notes-label`];
  label.textContent=`Chapter notes and special cases · ${notes.length}`;
- if(value.trim()&&notes.length&&(!rows.length||notes.some(note=>note.ref==='Ex. 7.19'))) label.parentElement.open=true;
+ if(value.trim()&&notes.length&&(class11ChapterIds.includes(chapter)||!rows.length||notes.some(note=>note.ref==='Ex. 7.19'))) label.parentElement.open=true;
  ui[`chapter-${chapter}-notes`].innerHTML=notes.length?notes.map(note=>coverageCard(note,featuredRules)).join(''):'<p class="empty">No chapter notes match your search.</p>';
 }
 function renderCoverage(){
  const q=ui['coverage-search'].value;
  const chapter=ui['coverage-chapter'].value;
  const rows=coverageNotes.filter(note=>(!chapter||String(note.chapter)===chapter)&&matchesCoverage(q,note));
- ui['coverage-result'].innerHTML=rows.length?Object.entries(chapters).map(([n,name])=>{
-  const notes=rows.filter(note=>note.chapter===Number(n));
+ ui['coverage-result'].innerHTML=rows.length?chapterOrder.map(n=>{
+  const notes=rows.filter(note=>note.chapter===n);
   if(!notes.length) return '';
-  return `<details class="coverage-unit" ${q||chapter?'open':''}><summary>${esc(name)} · ${notes.length} topics</summary><div class="coverage-cards">${notes.map(note=>coverageCard(note)).join('')}</div></details>`;
+  return `<details class="coverage-unit" ${q||chapter?'open':''}><summary>${esc(chapterLabel(n))} · ${notes.length} topics</summary><div class="coverage-cards">${notes.map(note=>coverageCard(note)).join('')}</div></details>`;
  }).join(''):'<p class="empty">No checklist topics match this search.</p>';
 }
 function showReductionComparison(anchor){
@@ -1020,7 +1034,7 @@ function renderNamedReactions(){
  const chapter=ui['named-chapter'].value;
  const testsOnly=/^(Lucas reaction|Tollens|Fehling|Hinsberg|2,4-DNPH test|Iodoform test)/i;
  const results=reactions.filter(r=>namedTags.has(r.id)&&!testsOnly.test(r.name)
-  &&(!chapter||String(r.chapter)===chapter)
+  &&(!chapter||reactionIsInChapter(r,Number(chapter)))
   &&matches(query,reactionTerms(r)))
   .sort((a,b)=>a.name.localeCompare(b.name));
  const groups=new Map();
@@ -1042,7 +1056,7 @@ function renderNamedReactions(){
   </div>`;
  }
  ui['named-result'].innerHTML=groups.size?[...groups.values()].map(([first,...variants])=>
-  `<article class="named-entry"><div class="named-title"><h3><button class="study-reaction" type="button" data-reaction="${first.id}">${esc(first.name)}</button></h3><span>${esc(chapters[first.chapter])}</span></div>
+  `<article class="named-entry"><div class="named-title"><h3><button class="study-reaction" type="button" data-reaction="${first.id}">${esc(first.name)}</button></h3><span>${esc(chapterLabel(first.class11?13:first.chapter))}</span></div>
   ${namedScheme(first)}${variants.length?`<details class="named-variants"><summary>${variants.length} more ${variants.length===1?'example':'examples'}</summary>${variants.map(namedScheme).join('')}</details>`:''}</article>`
  ).join(''):'<p class="empty">No named reactions match.</p>';
 }
@@ -1058,9 +1072,11 @@ const identificationTests=[
  ['Amines','Hinsberg test','Classify primary, secondary and tertiary amines','Benzenesulphonyl chloride, then check in alkali and dilute acid','Primary gives a sulphonamide soluble in alkali; secondary gives an insoluble sulphonamide.','Tertiary amine forms no sulphonamide and dissolves in dilute acid as an amine salt.','Hinsberg test'],
  ['Amines','Nitrous acid test','Compare primary aliphatic and aromatic amines','NaNO2 and dilute HCl; keep aromatic diazotisation cold','Primary aliphatic amine liberates N2 and commonly gives alcohol. A primary aromatic amine forms a diazonium salt at 273–278 K.','The aliphatic diazonium intermediate is unstable; product mixtures are possible.','Diazotisation'],
  ['Unsaturation','Bromine decolourisation','Detect alkene unsaturation in the illustrated reaction','Br2 in CCl4','Bromine colour disappears as the vicinal dibromide forms.','Use the observation with context, since other reactions can also decolourise bromine.','Halogen addition'],
+ ['Unsaturation','Baeyer’s test','Screen for an oxidisable double bond','Cold dilute alkaline KMnO4','The purple colour disappears. An alkene forms a vicinal diol.','Other oxidisable groups can also decolourise permanganate.','Baeyer oxidation'],
  ['Carbohydrates','Reducing-sugar tests','Distinguish reducing and non-reducing sugars','Tollens’ or Fehling’s reagent','Glucose, fructose, maltose and lactose are reducing sugars.','Sucrose is non-reducing before hydrolysis.','Sucrose hydrolysis']
 ];
 const identificationPairs=[
+ ['Ethane','Ethene',['Baeyer’s test','Purple colour persists.','Purple colour disappears as a vicinal diol forms.']],
  ['Propanal','Propanone (acetone)',['Tollens’ test','Silver mirror.','No silver mirror.']],
  ['Acetophenone','Benzophenone',['Iodoform test','Yellow CHI3 precipitate.','No yellow precipitate.']],
  ['Phenol','Benzoic acid',['Sodium hydrogencarbonate test','No effervescence.','Effervescence from CO2.']],
@@ -1148,7 +1164,12 @@ document.addEventListener('click',event=>{
   const origin=button.closest('.directory')?'directory':button.closest('#view-map')&&!overview?'map':'other';
   switchView('map'); focusCompound(d.group,origin);
  }
- if(d.reaction) showReaction(reactions[Number(d.reaction)],button);
+ if(d.reaction){
+  const panel=button.closest('[data-source-chapter]');
+  const selectedChapter=panel?.dataset.sourceChapter ??
+   (button.closest('#view-index')?ui.chapter.value:button.closest('#view-named')?ui['named-chapter'].value:'');
+  showReaction(reactions[Number(d.reaction)],button,Number(selectedChapter));
+ }
  if(d.study) openStudy(d.study,d.compound);
  if(d.studyMode){
   setStudyMode(d.studyMode);
@@ -1288,7 +1309,7 @@ renderIndex();
 initializeStudy();
 initializeReferenceTabs();
 renderCoverage();
-const quizAccountBridge = initializeQuiz({ui, byId, atlasToolbar, structureImage, reactionSource, syncViewURL});
+const quizAccountBridge = initializeQuiz({ui, byId, atlasToolbar, structureImage, syncViewURL});
 if(window.matchMedia('(max-width: 850px)').matches) ui['map-directory'].open=false;
 if(compactMap.matches) setPathOverview(true);
 window.addEventListener('hashchange',restoreSharedView);

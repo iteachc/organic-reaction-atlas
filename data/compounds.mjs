@@ -818,7 +818,7 @@ export const compounds = [
     "id": "hexane",
     "name": "n-Hexane",
     "formula": "CH3(CH2)4CH3",
-    "family": "b",
+    "family": "h",
     "structure": "CH3–(CH2)4–CH3"
   },
   {
@@ -1499,5 +1499,262 @@ export const compounds = [
     "family": "c",
     "alias": "acetone cyanohydrin",
     "structure": "(CH3)2C(OH)–C≡N"
+  },
+  {
+    "id": "ethanethiol",
+    "name": "Ethanethiol",
+    "formula": "C2H6S",
+    "family": "o",
+    "alias": "ethyl mercaptan",
+    "structure": "CH3–CH2–SH"
+  },
+  {
+    "id": "methylpropene",
+    "name": "2-Methylpropene",
+    "formula": "C4H8",
+    "family": "h",
+    "alias": "isobutene",
+    "structure": "CH2=C(CH3)2"
+  },
+  {
+    "id": "tertbutylchloride",
+    "name": "2-Chloro-2-methylpropane",
+    "formula": "C4H9Cl",
+    "family": "h",
+    "alias": "tert-butyl chloride",
+    "structure": "(CH3)3C–Cl"
+  },
+  {
+    "id": "ethane",
+    "name": "Ethane",
+    "formula": "C2H6",
+    "family": "h",
+    "structure": "CH3–CH3"
+  },
+  {
+    "id": "propane",
+    "name": "Propane",
+    "formula": "C3H8",
+    "family": "h",
+    "structure": "CH3–CH2–CH3"
+  },
+  {
+    "id": "butane",
+    "name": "Butane",
+    "formula": "C4H10",
+    "family": "h",
+    "alias": "n-butane",
+    "structure": "CH3–CH2–CH2–CH3"
+  },
+  {
+    "id": "isobutane",
+    "name": "2-Methylpropane",
+    "formula": "C4H10",
+    "family": "h",
+    "alias": "isobutane",
+    "structure": "CH3–CH(CH3)–CH3"
+  },
+  {
+    "id": "tertbutanol",
+    "name": "2-Methylpropan-2-ol",
+    "formula": "C4H10O",
+    "family": "o",
+    "alias": "tert-butanol",
+    "structure": "(CH3)3C–OH"
+  },
+  {
+    "id": "propyne",
+    "name": "Propyne",
+    "formula": "C3H4",
+    "family": "h",
+    "alias": "methylacetylene",
+    "structure": "CH3–C≡C–H"
+  },
+  {
+    "id": "but2yne",
+    "name": "But-2-yne",
+    "formula": "C4H6",
+    "family": "h",
+    "alias": "2-butyne",
+    "structure": "CH3–C≡C–CH3"
+  },
+  {
+    "id": "cisbut2ene",
+    "name": "cis-But-2-ene",
+    "formula": "C4H8",
+    "family": "h",
+    "alias": "(Z)-but-2-ene",
+    "structure": "cis-CH3–CH=CH–CH3"
+  },
+  {
+    "id": "transbut2ene",
+    "name": "trans-But-2-ene",
+    "formula": "C4H8",
+    "family": "h",
+    "alias": "(E)-but-2-ene",
+    "structure": "trans-CH3–CH=CH–CH3"
+  },
+  {
+    "id": "glycol",
+    "name": "Ethane-1,2-diol",
+    "formula": "C2H6O2",
+    "family": "o",
+    "alias": "ethylene glycol",
+    "structure": "HO–CH2–CH2–OH"
+  },
+  {
+    "id": "vicdiol",
+    "name": "Vicinal diol",
+    "formula": "–C(OH)–C(OH)–",
+    "family": "o",
+    "alias": "vicinal glycol",
+    "structure": "R–CH(OH)–CH(OH)–R′"
+  },
+  {
+    "id": "alkylhydrogensulfate",
+    "name": "Alkyl hydrogen sulphate",
+    "formula": "R–OSO3H",
+    "family": "o",
+    "alias": "alkyl hydrogen sulfate",
+    "structure": "R–O–S(=O)2–OH"
+  },
+  {
+    "id": "sodiumacetate",
+    "name": "Sodium ethanoate",
+    "formula": "C2H3NaO2",
+    "family": "c",
+    "alias": "sodium acetate",
+    "structure": "CH3–C(=O)–O⁻ Na⁺"
+  },
+  {
+    "id": "sodiumbenzoate",
+    "name": "Sodium benzoate",
+    "formula": "C7H5NaO2",
+    "family": "ar",
+    "structure": "Ph–C(=O)–O⁻ Na⁺"
+  },
+  {
+    "id": "calciumcarbide",
+    "name": "Calcium carbide",
+    "formula": "CaC2",
+    "family": "h",
+    "structure": "CaC2"
+  },
+  {
+    "id": "ethynide",
+    "name": "Sodium ethynide",
+    "formula": "C2HNa",
+    "family": "h",
+    "alias": "monosodium acetylide",
+    "structure": "H–C≡C⁻ Na⁺"
+  },
+  {
+    "id": "sodiumpropynide",
+    "name": "Sodium propynide",
+    "formula": "C3H3Na",
+    "family": "h",
+    "alias": "sodium acetylide salt",
+    "structure": "CH3–C≡C⁻ Na⁺"
+  },
+  {
+    "id": "gemdihalide",
+    "name": "gem-Dihaloalkane",
+    "formula": "–CX2–",
+    "family": "h",
+    "alias": "geminal dihalide",
+    "structure": "R–C(X)2–CH3"
+  },
+  {
+    "id": "ethynedibromide",
+    "name": "1,1-Dibromoethane",
+    "formula": "C2H4Br2",
+    "family": "h",
+    "alias": "gem-dibromoethane",
+    "structure": "CH3–CHBr2"
+  },
+  {
+    "id": "hexachlorocyclohexane",
+    "name": "Hexachlorocyclohexane",
+    "formula": "C6H6Cl6",
+    "family": "h",
+    "alias": "BHC benzene hexachloride HCH",
+    "structure": "C6H6Cl6"
+  },
+  {
+    "id": "hexachlorobenzene",
+    "name": "Hexachlorobenzene",
+    "formula": "C6Cl6",
+    "family": "ar",
+    "structure": "C6Cl6"
+  },
+  {
+    "id": "cyclohexane",
+    "name": "Cyclohexane",
+    "formula": "C6H12",
+    "family": "h",
+    "structure": "C6H12"
+  },
+  {
+    "id": "polyethene",
+    "name": "Polyethene",
+    "formula": "[C2H4]n",
+    "family": "h",
+    "alias": "polyethylene",
+    "structure": "[–CH2–CH2–]n"
+  },
+  {
+    "id": "polypropene",
+    "name": "Polypropene",
+    "formula": "[C3H6]n",
+    "family": "h",
+    "alias": "polypropylene",
+    "structure": "[–CH2–CH(CH3)–]n"
+  },
+  {
+    "id": "polyacetylene",
+    "name": "Polyacetylene",
+    "formula": "[C2H2]n",
+    "family": "h",
+    "alias": "polyethyne",
+    "structure": "[–CH=CH–]n"
+  },
+  {
+    "id": "tetrahaloalkane",
+    "name": "Tetrahaloalkane",
+    "formula": "–CX2–CX2–",
+    "family": "h",
+    "structure": "R–C(X)2–C(X)2–R′"
+  },
+  {
+    "id": "ethylhydrogensulfate",
+    "name": "Ethyl hydrogen sulphate",
+    "formula": "C2H6O4S",
+    "family": "o",
+    "alias": "ethyl hydrogen sulfate",
+    "structure": "CH3–CH2–O–S(=O)2–OH"
+  },
+  {
+    "id": "chloroethane",
+    "name": "Chloroethane",
+    "formula": "C2H5Cl",
+    "family": "h",
+    "alias": "ethyl chloride",
+    "structure": "CH3–CH2–Cl"
+  },
+  {
+    "id": "dibromoethane12",
+    "name": "1,2-Dibromoethane",
+    "formula": "C2H4Br2",
+    "family": "h",
+    "alias": "ethylene dibromide",
+    "structure": "Br–CH2–CH2–Br"
+  },
+  {
+    "id": "bromoethene",
+    "name": "Bromoethene",
+    "formula": "C2H3Br",
+    "family": "h",
+    "alias": "vinyl bromide",
+    "structure": "CH2=CH–Br"
   }
 ];

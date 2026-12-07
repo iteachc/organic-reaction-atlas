@@ -117,7 +117,7 @@ try {
   assert.match(await desktop.text(aldolCard + ' .mechanism-text'), /enolate/);
   assert.match(await desktop.text(aldolCard + ' small'), /NCERT.*OpenStax/);
   await desktop.click('#view-mechanisms a[href="./mechanisms/"]');
-  await desktop.waitFor("location.pathname.endsWith('/mechanisms/')");
+  await desktop.waitFor("location.pathname.endsWith('/mechanisms/') && document.readyState === 'complete' && document.querySelector('main #aldol')");
   assert.equal(await desktop.evaluate('document.querySelectorAll("main article").length'), mechanisms.filter(({approved}) => approved).length);
   assert.match(await desktop.text('main #aldol'), /enolate/);
   await desktop.click('.guide-action');

@@ -2,6 +2,7 @@ import {compounds} from '../data/compounds.mjs';
 import {reactions} from '../data/reactions.mjs';
 import {chapters, chapterUrl, chapterLabel, class11ChapterIds, class12ChapterIds, coverageNotes, reactionCitation, reactionIsInChapter, routeExamples} from '../data/curriculum.mjs';
 import {skeletalArt} from '../data/skeletal-art.mjs';
+import {mechanismMarkup} from './mechanisms.mjs';
 import {chemical, esc, formatStructure, matches, norm} from './format.mjs';
 import {nodeWidth, nodeHeight, lanes, branchPorts, commonLabels, pairKey, mainPath, spinePairs, coreIds, graphNodes} from './map-layout.mjs';
 import {findRoutes, routeStepLimit} from './conversions.mjs';
@@ -753,7 +754,7 @@ function closeReactionDetails(){
 function showReaction(r, anchor, selectedChapter){
  dialogAnchor=anchor;
  ui['dialog-title'].textContent=r.name;
- ui['dialog-body'].innerHTML=`${reactionScheme(r)}${reactionQuickRules(r)}<p>${chemical(r.note)}</p>${reactionChapter(r, selectedChapter)}<button type="button" class="more show-on-map" data-show-reaction="${r.id}">Show line on map</button>${revisionMarkup(r,true)}${schemeKey}`;
+ ui['dialog-body'].innerHTML=`${reactionScheme(r)}${reactionQuickRules(r)}<p>${chemical(r.note)}</p>${mechanismMarkup(r)}${reactionChapter(r, selectedChapter)}<button type="button" class="more show-on-map" data-show-reaction="${r.id}">Show line on map</button>${revisionMarkup(r,true)}${schemeKey}`;
  openReactionDetails();
 }
 function showConnection(link,anchor){
@@ -765,7 +766,7 @@ function showConnection(link,anchor){
  const directions=link.both ? [[link.from,link.to],[link.to,link.from]]:[[link.from,link.to]];
  ui['dialog-body'].innerHTML=directions.map(([from,to])=>{
   const methods=link.methods.filter(reaction=>reaction.from===from);
- return `<section class="method-section"><h3>${esc(byId[from].name)} → ${esc(byId[to].name)}</h3>${methods.map(r=>`<article class="method-card"><h4>${esc(r.name)}</h4>${reactionScheme(r)}${reactionQuickRules(r)}<p>${chemical(r.note)}</p>${reactionChapter(r)}${revisionMarkup(r)}</article>`).join('')}</section>`;
+ return `<section class="method-section"><h3>${esc(byId[from].name)} → ${esc(byId[to].name)}</h3>${methods.map(r=>`<article class="method-card"><h4>${esc(r.name)}</h4>${reactionScheme(r)}${reactionQuickRules(r)}<p>${chemical(r.note)}</p>${mechanismMarkup(r)}${reactionChapter(r)}${revisionMarkup(r)}</article>`).join('')}</section>`;
  }).join('')+schemeKey;
  openReactionDetails();
 }
@@ -1025,7 +1026,7 @@ function showReductionComparison(anchor){
  dialogAnchor=anchor;
  const methods=reactions.filter(r=>r.from==='ket'&&r.to==='alkane'&&/Clemmensen|Wolff/.test(r.name));
  ui['dialog-title'].textContent='Clemmensen vs. Wolff–Kishner';
- ui['dialog-body'].innerHTML=`<p>Both replace C=O with two hydrogen atoms. A ketone gives a –CH₂– unit. For an aldehyde, the terminal –CHO becomes –CH₃.</p>${methods.map(r=>`<article class="method-card"><h4>${esc(r.name)} · ${r.name.startsWith('Clemmensen')?'acidic':'basic'} medium</h4>${reactionScheme(r)}<p>${chemical(r.note)}</p>${reactionChapter(r)}${revisionMarkup(r)}</article>`).join('')}${schemeKey}`;
+ ui['dialog-body'].innerHTML=`<p>Both replace C=O with two hydrogen atoms. A ketone gives a –CH₂– unit. For an aldehyde, the terminal –CHO becomes –CH₃.</p>${methods.map(r=>`<article class="method-card"><h4>${esc(r.name)} · ${r.name.startsWith('Clemmensen')?'acidic':'basic'} medium</h4>${reactionScheme(r)}<p>${chemical(r.note)}</p>${mechanismMarkup(r)}${reactionChapter(r)}${revisionMarkup(r)}</article>`).join('')}${schemeKey}`;
  openReactionDetails();
 }
 

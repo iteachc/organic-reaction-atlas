@@ -1101,3 +1101,14 @@ dialog::backdrop { background:#0c152acf; }
 .hydrocarbon-flowchart .route-result { display: grid; gap: 12px; padding: 10px; }
 .hydrocarbon-flowchart .flow { padding-block: 5px; }
 #class11-chapter-tabs button { min-height: 35px; white-space: nowrap; }
+
+/* Mechanism cards in the reaction details. */
+.mechanism-card { margin:11px 0; border:1px solid var(--rule); border-radius:10px; background:var(--white); }
+.mechanism-card > summary { padding:11px 13px; cursor:pointer; font-weight:700; color:var(--heading); }
+.mechanism-card img { display:block; width:100%; max-width:520px; height:auto; margin:0 auto; }
+.mechanism-card img.mechanism-dark, :root[data-theme="dark"] .mechanism-card img.mechanism-light { display:none; }
+:root[data-theme="dark"] .mechanism-card img.mechanism-dark { display:block; }
+.mechanism-draft { margin-left:6px; padding:2px 8px; border-radius:99px; background:var(--sun-soft); color:var(--on-gold); font-size:.72rem; }
+.mechanism-text { padding:9px 13px; font-size:.88rem; }
+.mechanism-text summary { cursor:pointer; }
+.mechanism-card small { display:block; padding:0 13px 11px; color:var(--muted); }

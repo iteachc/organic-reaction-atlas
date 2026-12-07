@@ -87,6 +87,13 @@ try {
   assert.equal(await desktop.evaluate("document.querySelectorAll('#dialog-body .scheme img.skeletal').length"), 2);
   await desktop.click('#reaction-detail [data-close]');
 
+  assert.equal(await desktop.evaluate("document.querySelectorAll('.mechanism-draft').length"), 0);
+  await desktop.navigate(base + '?mechanisms=preview#route?from=halo&to=alkene');
+  await desktop.click('#route-result .flow-edge');
+  await desktop.click('[data-mechanism="e2"] > summary');
+  await desktop.waitFor("[...document.querySelectorAll('[data-mechanism=e2] img')].some(img => img.naturalWidth > 0)");
+  await desktop.click('#reaction-detail [data-close]');
+
   await desktop.navigate(base + '?reload=map#map');
   await desktop.waitFor("document.querySelector('.network-edge-label:not([hidden])') && !document.querySelector('#account-testing').disabled");
   await desktop.click('.network-edge-label:not([hidden])');

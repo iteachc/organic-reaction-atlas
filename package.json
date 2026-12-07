@@ -1,0 +1,11 @@
+{
+  "name": "organic-reaction-atlas",
+  "private": true,
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser.mjs",
+    "check": "npm test && npm run build && npm run test:browser"
+  }
+}

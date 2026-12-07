@@ -8,7 +8,7 @@ import {startBrowser} from './browser-driver.mjs';
 const dist = new URL('../dist/', import.meta.url);
 const types = {
   '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript',
-  '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon',
+  '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.webp': 'image/webp',
 };
 
 // Use the same subdirectory layout as GitHub Pages to catch broken asset imports.
@@ -85,6 +85,14 @@ try {
   await desktop.click('#route-result .flow-edge');
   assert.match(await desktop.text('#dialog-body'), /terminal alkene/i);
   assert.equal(await desktop.evaluate("document.querySelectorAll('#dialog-body .scheme img.skeletal').length"), 2);
+  assert.equal(await desktop.evaluate("document.querySelectorAll('#dialog-body .mechanism-card').length"), 0);
+  await desktop.click('#reaction-detail [data-close]');
+
+  await desktop.navigate(base + '?mechanisms=preview#route?from=halo&to=alkene');
+  await desktop.click('#route-result .flow-edge');
+  await desktop.click('[data-mechanism="e2"] > summary');
+  await desktop.waitFor("document.querySelector('[data-mechanism=e2] .mechanism-light').naturalWidth > 0");
+  assert(await desktop.evaluate("document.querySelector('[data-mechanism=e2] .mechanism-light').getBoundingClientRect().width > 0"));
   await desktop.click('#reaction-detail [data-close]');
 
   await desktop.navigate(base + '?reload=map#map');
@@ -105,6 +113,20 @@ try {
   await phone.waitFor("document.querySelector('#quiz-pool').textContent.includes('available')");
   await phone.click('#theme-toggle');
   assert.equal(await phone.evaluate('document.documentElement.dataset.theme'), 'dark');
+  await phone.navigate(base + '?mechanisms=preview#route?from=halo&to=alkene');
+  await phone.click('#route-result .flow-edge');
+  await phone.click('[data-mechanism="e2"] > summary');
+  await phone.waitFor("document.querySelector('[data-mechanism=e2] .mechanism-dark').naturalWidth > 0");
+  assert(await phone.evaluate(`(() => {
+    const card = document.querySelector('[data-mechanism=e2]');
+    const dark = card.querySelector('.mechanism-dark').getBoundingClientRect();
+    const light = card.querySelector('.mechanism-light').getBoundingClientRect();
+    return dark.width > 0 && dark.left >= 0 && dark.right <= innerWidth && light.width === 0;
+  })()`));
+  await phone.click('[data-mechanism="e2"] .mechanism-text > summary');
+  assert.match(await phone.text('[data-mechanism="e2"] .mechanism-text'), /anti-periplanar/);
+  await phone.click('#reaction-detail [data-close]');
+  await phone.navigate(base + '#quiz');
   await phone.click('[data-quiz-mode="guide"]');
   await phone.set('#quiz-guide-search', 'intramolecular');
   await phone.click('.quiz-guide-card summary');
@@ -193,7 +215,7 @@ try {
   assert.match(await signedInPhone.text('#quiz-feedback'), /Correct/);
   assert.deepEqual(signedInPhone.errors, []);
   assert.deepEqual(signedInDesktop.errors, []);
-  console.log('Chromium passed the Class 11 chapter, textbook route, conversion, saved-note, quiz-retry, shared-link, mobile dark-mode, and account-sync checks.');
+  console.log('Chromium passed the mechanism previews, Class 11 chapters, textbook routes, conversions, saved notes, quiz retries, shared links, mobile dark mode, and account sync.');
 } finally {
   server.close();
   await browser?.close();

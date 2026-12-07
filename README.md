@@ -25,6 +25,8 @@ GitHub Actions runs the checks on pull requests and before publishing changes fr
 | Shared styles and quiz styles | `styles/` |
 | Compound names, structures, and reactions | `data/compounds.mjs` and `data/reactions.mjs` |
 | NCERT references and worked routes | `data/curriculum.mjs` and `data/ncert-class11.mjs` |
+| Which mechanism cards are published, and on which reactions | `data/mechanisms.mjs` |
+| Mechanism drawings and wording | `scripts/mechanisms/cards.cjs`, then `node scripts/mechanisms/render.mjs` |
 | Questions, explanations, and source links | `data/quiz.mjs` |
 | Flowchart positions or short arrow labels | `src/map-layout.mjs` |
 | Conversion search | `src/conversions.mjs` |
@@ -32,6 +34,8 @@ GitHub Actions runs the checks on pull requests and before publishing changes fr
 | Account and database integration | `sync/` |
 
 For a reaction, use existing compound IDs or add the compounds first. Record any required substrate form and the product form if a later step depends on it. Set `exclude: true` for lookup-only reactions. Add an NCERT chapter and page when the textbook gives the method. Keep existing reaction IDs, endpoints, names, and reagent strings stable when editing around an entry. Bookmarks and notes use the endpoints, name, and reagent as their storage key.
+
+Mechanism cards stay hidden until `approved` is `true` in `data/mechanisms.mjs`. To review drafts while serving the Atlas locally, add `?mechanisms=preview` to the localhost address before any `#`. Use `relatedReactions` for a different reaction that shares an intermediate or concept.
 
 For a quiz question, add a unique, permanent ID and a matching entry in `references`. Keep existing IDs so attempts and unfinished rounds can load. The browser tests cover saved notes, quiz retries, shared links, the mobile layout, and quiz sync using a test account service.
 

@@ -1128,7 +1128,9 @@ function renderIdentification(){
  }).join(''):'<p class="empty">No identification tests match.</p>';
 }
 function initializeReferenceTabs(){
- ui['mechanism-list'].innerHTML=mechanismLibraryMarkup();
+ if(!ui['mechanism-list'].children.length || new URLSearchParams(location.search).get('mechanisms')==='preview'){
+  ui['mechanism-list'].innerHTML=mechanismLibraryMarkup();
+ }
  ui['named-chapter'].innerHTML=ui.chapter.innerHTML;
  ui['tests-group'].innerHTML='<option value="">All compound classes</option>'+[...new Set(identificationTests.map(test=>test[0]))].map(group=>`<option>${esc(group)}</option>`).join('');
  ui['named-search'].addEventListener('input',renderNamedReactions);

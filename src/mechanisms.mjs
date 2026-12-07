@@ -3,8 +3,8 @@ import {mechanismText} from '../data/mechanisms/text.mjs';
 import {chapterUrl} from '../data/curriculum.mjs';
 import {chemical, esc} from './format.mjs';
 
-const preview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
-  new URLSearchParams(location.search).get('mechanisms') === 'preview';
+const preview = ['localhost', '127.0.0.1', '[::1]'].includes(globalThis.location?.hostname) &&
+  new URLSearchParams(globalThis.location.search).get('mechanisms') === 'preview';
 
 function card({id, approved, ncert, reference, scope}, label = '') {
   const {title, example, height, steps, key, beyond} = mechanismText[id];
@@ -30,7 +30,7 @@ export function mechanismMarkup(reaction) {
   }).join('');
 }
 
-export function mechanismLibraryMarkup() {
-  return mechanisms.filter(item => item.approved || preview).map(item => card(item)).join('') ||
+export function mechanismLibraryMarkup({publishedOnly = false} = {}) {
+  return mechanisms.filter(item => item.approved || (!publishedOnly && preview)).map(item => card(item)).join('') ||
     '<p class="empty">No mechanisms are available yet.</p>';
 }

@@ -47,8 +47,9 @@ const server = createServer(async (request, response) => {
       return;
     }
     const useMock = useAccountFixture && path === prefix + 'sync/account.mjs' && request.url.includes('?v=');
+    const relative = path.slice(prefix.length) + (path.endsWith('/') ? 'index.html' : '');
     const file = useMock ? new URL('./account-fixture.mjs', import.meta.url)
-      : new URL(path.slice(prefix.length) || 'index.html', dist);
+      : new URL(relative, dist);
     if (!useMock && !file.pathname.startsWith(dist.pathname)) throw new Error('Unknown file');
     const content = await readFile(file);
     response.writeHead(200, {'Content-Type': types[extname(file.pathname)] ?? 'application/octet-stream'});
@@ -115,6 +116,12 @@ try {
   await desktop.click(aldolCard + ' .mechanism-text > summary');
   assert.match(await desktop.text(aldolCard + ' .mechanism-text'), /enolate/);
   assert.match(await desktop.text(aldolCard + ' small'), /NCERT.*OpenStax/);
+  await desktop.click('#view-mechanisms a[href="./mechanisms/"]');
+  await desktop.waitFor("location.pathname.endsWith('/mechanisms/')");
+  assert.equal(await desktop.evaluate('document.querySelectorAll("main article").length'), mechanisms.filter(({approved}) => approved).length);
+  assert.match(await desktop.text('main #aldol'), /enolate/);
+  await desktop.click('.guide-action');
+  await desktop.waitFor("document.querySelector('#tab-mechanisms')?.getAttribute('aria-selected') === 'true'");
 
   const phone = await browser.openPage({width: 390, height: 844, mobile: true});
   await phone.navigate(base + '#quiz');

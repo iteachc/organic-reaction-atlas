@@ -1119,3 +1119,4 @@ dialog::backdrop { background:#0c152acf; }
 #mechanism-list .mechanism-card[open] > summary { border-bottom:1px solid var(--rule); }
 #mechanism-list .mechanism-card img { max-width:720px; }
 #mechanism-list .mechanism-scope { padding:9px 13px; color:var(--muted); }
+.atlas-study-links { display:flex; flex-wrap:wrap; gap:8px 16px; }

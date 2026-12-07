@@ -21,21 +21,21 @@ test('mechanism cards have pictures, text and valid reactions', () => {
   }
 });
 
-test('drafts are hidden on the public site and relation labels distinguish examples', async () => {
-  globalThis.location = new URL('https://thetarocks.github.io/organic-reaction-atlas/?mechanisms=preview');
+test('the public site displays approved cards under their mapped reactions', async () => {
+  globalThis.location = new URL('https://thetarocks.github.io/organic-reaction-atlas/');
   try {
     const publicSite = await import('../src/mechanisms.mjs?test=public');
     for (const reaction of reactions) {
-      for (const {id, approved} of mechanisms) {
-        if (!approved) assert(!publicSite.mechanismMarkup(reaction).includes(`data-mechanism="${id}"`));
-      }
+      const expected = mechanisms.filter(({approved, reactions: direct, relatedReactions}) =>
+        approved && (direct.includes(reaction.id) || relatedReactions?.includes(reaction.id)));
+      const markup = publicSite.mechanismMarkup(reaction);
+      const actual = Array.from(markup.matchAll(/data-mechanism="([^"]+)"/g), ([, id]) => id);
+      assert.deepEqual(actual, expected.map(({id}) => id), `Reaction ${reaction.id}`);
+      assert(!markup.includes('mechanism-draft'));
     }
-    globalThis.location = new URL('http://127.0.0.1:3000/?mechanisms=preview');
-    const preview = await import('../src/mechanisms.mjs?test=preview');
-    const bromination = preview.mechanismMarkup({id: 3});
+    const bromination = publicSite.mechanismMarkup({id: 3});
     assert.match(bromination, /data-mechanism="br2-addition"><summary>Mechanism/);
     assert.match(bromination, /data-mechanism="neighbouring-br"><summary>Related mechanism/);
-    assert.match(preview.mechanismMarkup({id: 249}), /data-mechanism="e1"/);
   } finally {
     delete globalThis.location;
   }

@@ -85,11 +85,8 @@ try {
   await desktop.click('#route-result .flow-edge');
   assert.match(await desktop.text('#dialog-body'), /terminal alkene/i);
   assert.equal(await desktop.evaluate("document.querySelectorAll('#dialog-body .scheme img.skeletal').length"), 2);
-  assert.equal(await desktop.evaluate("document.querySelectorAll('#dialog-body .mechanism-card').length"), 0);
-  await desktop.click('#reaction-detail [data-close]');
-
-  await desktop.navigate(base + '?mechanisms=preview#route?from=halo&to=alkene');
-  await desktop.click('#route-result .flow-edge');
+  assert.equal(await desktop.evaluate("document.querySelectorAll('#dialog-body .mechanism-card').length"), 2);
+  assert.equal(await desktop.evaluate("document.querySelectorAll('#dialog-body .mechanism-draft').length"), 0);
   await desktop.click('[data-mechanism="e2"] > summary');
   await desktop.waitFor("document.querySelector('[data-mechanism=e2] .mechanism-light').naturalWidth > 0");
   assert(await desktop.evaluate("document.querySelector('[data-mechanism=e2] .mechanism-light').getBoundingClientRect().width > 0"));
@@ -113,7 +110,7 @@ try {
   await phone.waitFor("document.querySelector('#quiz-pool').textContent.includes('available')");
   await phone.click('#theme-toggle');
   assert.equal(await phone.evaluate('document.documentElement.dataset.theme'), 'dark');
-  await phone.navigate(base + '?mechanisms=preview#route?from=halo&to=alkene');
+  await phone.navigate(base + '#route?from=halo&to=alkene');
   await phone.click('#route-result .flow-edge');
   await phone.click('[data-mechanism="e2"] > summary');
   await phone.waitFor("document.querySelector('[data-mechanism=e2] .mechanism-dark').naturalWidth > 0");
@@ -215,7 +212,7 @@ try {
   assert.match(await signedInPhone.text('#quiz-feedback'), /Correct/);
   assert.deepEqual(signedInPhone.errors, []);
   assert.deepEqual(signedInDesktop.errors, []);
-  console.log('Chromium passed the mechanism previews, Class 11 chapters, textbook routes, conversions, saved notes, quiz retries, shared links, mobile dark mode, and account sync.');
+  console.log('Chromium passed the published mechanisms, Class 11 chapters, textbook routes, conversions, saved notes, quiz retries, shared links, mobile dark mode, and account sync.');
 } finally {
   server.close();
   await browser?.close();

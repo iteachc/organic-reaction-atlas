@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {extname} from 'node:path';
+import {mechanisms} from '../data/mechanisms.mjs';
 import {quizData} from '../data/quiz.mjs';
 import {startBrowser} from './browser-driver.mjs';
 
@@ -87,9 +88,9 @@ try {
   assert.equal(await desktop.evaluate("document.querySelectorAll('#dialog-body .scheme img.skeletal').length"), 2);
   assert.equal(await desktop.evaluate("document.querySelectorAll('#dialog-body .mechanism-card').length"), 2);
   assert.equal(await desktop.evaluate("document.querySelectorAll('#dialog-body .mechanism-draft').length"), 0);
-  await desktop.click('[data-mechanism="e2"] > summary');
-  await desktop.waitFor("document.querySelector('[data-mechanism=e2] .mechanism-light').naturalWidth > 0");
-  assert(await desktop.evaluate("document.querySelector('[data-mechanism=e2] .mechanism-light').getBoundingClientRect().width > 0"));
+  await desktop.click('#dialog-body [data-mechanism="e2"] > summary');
+  await desktop.waitFor("document.querySelector('#dialog-body [data-mechanism=e2] .mechanism-light').naturalWidth > 0");
+  assert(await desktop.evaluate("document.querySelector('#dialog-body [data-mechanism=e2] .mechanism-light').getBoundingClientRect().width > 0"));
   await desktop.click('#reaction-detail [data-close]');
 
   await desktop.navigate(base + '?reload=map#map');
@@ -104,24 +105,39 @@ try {
   await desktop.click('#tab-named');
   await desktop.set('#named-search', 'clemmensen');
   assert.match(await desktop.text('#view-named'), /Clemmensen/);
+  await desktop.click('#tab-mechanisms');
+  assert.equal(await desktop.evaluate('location.hash'), '#mechanisms');
+  assert.deepEqual(await desktop.evaluate("Array.from(document.querySelectorAll('#mechanism-list .mechanism-card'), card => card.dataset.mechanism)"),
+    mechanisms.filter(({approved}) => approved).map(({id}) => id));
+  const aldolCard = '#mechanism-list [data-mechanism="aldol"]';
+  await desktop.click(aldolCard + ' > summary');
+  await desktop.waitFor("document.querySelector('#mechanism-list [data-mechanism=aldol] .mechanism-light').naturalWidth > 0");
+  await desktop.click(aldolCard + ' .mechanism-text > summary');
+  assert.match(await desktop.text(aldolCard + ' .mechanism-text'), /enolate/);
+  assert.match(await desktop.text(aldolCard + ' small'), /NCERT.*OpenStax/);
 
   const phone = await browser.openPage({width: 390, height: 844, mobile: true});
   await phone.navigate(base + '#quiz');
   await phone.waitFor("document.querySelector('#quiz-pool').textContent.includes('available')");
   await phone.click('#theme-toggle');
   assert.equal(await phone.evaluate('document.documentElement.dataset.theme'), 'dark');
+  await phone.navigate(base + '#mechanisms');
+  assert.equal(await phone.evaluate("document.querySelector('#tab-mechanisms').getAttribute('aria-selected')"), 'true');
+  await phone.click('#mechanism-list [data-mechanism="e2"] > summary');
+  await phone.waitFor("document.querySelector('#mechanism-list [data-mechanism=e2] .mechanism-dark').naturalWidth > 0");
+  assert(await phone.evaluate('document.documentElement.scrollWidth <= innerWidth'));
   await phone.navigate(base + '#route?from=halo&to=alkene');
   await phone.click('#route-result .flow-edge');
-  await phone.click('[data-mechanism="e2"] > summary');
-  await phone.waitFor("document.querySelector('[data-mechanism=e2] .mechanism-dark').naturalWidth > 0");
+  await phone.click('#dialog-body [data-mechanism="e2"] > summary');
+  await phone.waitFor("document.querySelector('#dialog-body [data-mechanism=e2] .mechanism-dark').naturalWidth > 0");
   assert(await phone.evaluate(`(() => {
-    const card = document.querySelector('[data-mechanism=e2]');
+    const card = document.querySelector('#dialog-body [data-mechanism=e2]');
     const dark = card.querySelector('.mechanism-dark').getBoundingClientRect();
     const light = card.querySelector('.mechanism-light').getBoundingClientRect();
     return dark.width > 0 && dark.left >= 0 && dark.right <= innerWidth && light.width === 0;
   })()`));
-  await phone.click('[data-mechanism="e2"] .mechanism-text > summary');
-  assert.match(await phone.text('[data-mechanism="e2"] .mechanism-text'), /anti-periplanar/);
+  await phone.click('#dialog-body [data-mechanism="e2"] .mechanism-text > summary');
+  assert.match(await phone.text('#dialog-body [data-mechanism="e2"] .mechanism-text'), /anti-periplanar/);
   await phone.click('#reaction-detail [data-close]');
   await phone.navigate(base + '#quiz');
   await phone.click('[data-quiz-mode="guide"]');

@@ -2,7 +2,7 @@ import {compounds} from '../data/compounds.mjs';
 import {reactions} from '../data/reactions.mjs';
 import {chapters, chapterUrl, chapterLabel, class11ChapterIds, class12ChapterIds, coverageNotes, reactionCitation, reactionIsInChapter, routeExamples} from '../data/curriculum.mjs';
 import {skeletalArt} from '../data/skeletal-art.mjs';
-import {mechanismMarkup} from './mechanisms.mjs';
+import {mechanismLibraryMarkup, mechanismMarkup} from './mechanisms.mjs';
 import {chemical, esc, formatStructure, matches, norm} from './format.mjs';
 import {nodeWidth, nodeHeight, lanes, branchPorts, commonLabels, pairKey, mainPath, spinePairs, coreIds, graphNodes} from './map-layout.mjs';
 import {findRoutes, routeStepLimit} from './conversions.mjs';
@@ -1128,6 +1128,7 @@ function renderIdentification(){
  }).join(''):'<p class="empty">No identification tests match.</p>';
 }
 function initializeReferenceTabs(){
+ ui['mechanism-list'].innerHTML=mechanismLibraryMarkup();
  ui['named-chapter'].innerHTML=ui.chapter.innerHTML;
  ui['tests-group'].innerHTML='<option value="">All compound classes</option>'+[...new Set(identificationTests.map(test=>test[0]))].map(group=>`<option>${esc(group)}</option>`).join('');
  ui['named-search'].addEventListener('input',renderNamedReactions);

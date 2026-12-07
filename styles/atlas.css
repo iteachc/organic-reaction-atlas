@@ -1113,3 +1113,9 @@ dialog::backdrop { background:#0c152acf; }
 .mechanism-text { padding:9px 13px; font-size:.88rem; }
 .mechanism-text summary { cursor:pointer; }
 .mechanism-card small { display:block; padding:0 13px 11px; color:var(--muted); }
+#mechanism-list { display:grid; gap:9px; max-width:48rem; margin-inline:auto; }
+#mechanism-list .mechanism-card { margin:0; }
+#mechanism-list .mechanism-card > summary { padding:13px 15px; }
+#mechanism-list .mechanism-card[open] > summary { border-bottom:1px solid var(--rule); }
+#mechanism-list .mechanism-card img { max-width:720px; }
+#mechanism-list .mechanism-scope { padding:9px 13px; color:var(--muted); }

@@ -14,6 +14,7 @@ export function initializeTour({switchView, measureToolbar, syncViewURL}) {
     ['route', 'Choose a starting compound and a product, then tap Find route. Open any step to see its reagents and conditions.'],
     ['quiz', 'Choose an exam and practise conversions. Open Missed questions to retry earlier mistakes.'],
     ['named', 'Search by reaction name, reagent or chapter. Open a reaction to see its conditions and examples.'],
+    ['mechanisms', 'Open any mechanism to study its curved arrows and intermediates, or read the steps as text.'],
     ['tests', 'Use Compare two compounds to check which tests give different observations.'],
     ['compounds', 'Choose a compound and switch between Starts with it and Produces it to see reactions in both directions.'],
     ['index', 'Search by reagent, reaction name or formula. Filter by chapter to narrow the list.'],

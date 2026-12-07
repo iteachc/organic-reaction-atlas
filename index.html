@@ -35,6 +35,7 @@
 <button type="button" role="tab" id="tab-route" aria-controls="view-route" aria-selected="false" data-view="route" tabindex="-1">Conversions</button>
 <button type="button" role="tab" id="tab-quiz" aria-controls="view-quiz" aria-selected="false" data-view="quiz" tabindex="-1">Quiz</button>
 <button type="button" role="tab" id="tab-named" aria-controls="view-named" aria-selected="false" data-view="named" tabindex="-1">Named reactions</button>
+<button type="button" role="tab" id="tab-mechanisms" aria-controls="view-mechanisms" aria-selected="false" data-view="mechanisms" tabindex="-1">Mechanisms</button>
 <button type="button" role="tab" id="tab-tests" aria-controls="view-tests" aria-selected="false" data-view="tests" tabindex="-1">Identification tests</button>
 <button type="button" role="tab" id="tab-compounds" aria-controls="view-compounds" aria-selected="false" data-view="compounds" tabindex="-1">Compound lookup</button>
 <button type="button" role="tab" id="tab-index" aria-controls="view-index" aria-selected="false" data-view="index" tabindex="-1">Reagent index</button>
@@ -136,6 +137,10 @@
 <div class="reference-filters"><label class="search">Search named reactions<input type="search" id="named-search" placeholder="e.g. Sandmeyer, Cannizzaro, Williamson" autocomplete="off"></label><label class="search">NCERT chapter<select id="named-chapter"></select></label></div>
 <p class="reference-count" id="named-count" aria-live="polite"></p><div class="named-list" id="named-result"></div>
 </div></section>
+<section class="panel" role="tabpanel" id="view-mechanisms" aria-labelledby="tab-mechanisms" hidden>
+<div class="section-head"><div><h2>Reaction mechanisms</h2><p>Open a mechanism to see its diagram, written steps, and sources.</p></div></div>
+<div class="study-panel" id="mechanism-list"></div>
+</section>
 <section class="panel" role="tabpanel" id="view-tests" aria-labelledby="tab-tests" hidden>
 <div class="section-head"><div><h2>Identification tests</h2><p>Compare reagents, positive observations, and what distinguishes similar compounds.</p></div></div>
 <div class="study-panel">

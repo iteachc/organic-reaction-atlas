@@ -1108,6 +1108,7 @@ dialog::backdrop { background:#0c152acf; }
 .mechanism-card img { display:block; width:100%; max-width:520px; height:auto; margin:0 auto; }
 .mechanism-card img.mechanism-dark, :root[data-theme="dark"] .mechanism-card img.mechanism-light { display:none; }
 :root[data-theme="dark"] .mechanism-card img.mechanism-dark { display:block; }
+.dialog-body .mechanism-scope { margin:0; padding:0 13px 9px; color:var(--muted); }
 .mechanism-draft { margin-left:6px; padding:2px 8px; border-radius:99px; background:var(--sun-soft); color:var(--on-gold); font-size:.72rem; }
 .mechanism-text { padding:9px 13px; font-size:.88rem; }
 .mechanism-text summary { cursor:pointer; }

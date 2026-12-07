@@ -21,21 +21,25 @@ export const mechanismText = {
   "key": "Rate = k[R–X][OH⁻].  CH3X > 1° > 2° > 3°",
   "beyond": [
    "(CH3)3C–CH2Br is 1° but reacts very slowly: the bulky group next door blocks the backside.",
-   "In water or alcohol: I⁻ > Br⁻ > Cl⁻ > F⁻ as nucleophile. In DMSO or DMF the order reverses, because the small ions are no longer caged by solvent."
+   "In water or alcohol: I⁻ > Br⁻ > Cl⁻ > F⁻ as nucleophile. In polar aprotic solvents such as DMSO or DMF the trend can reverse because small halide ions are less strongly solvated."
   ]
  },
  "sn1": {
   "title": "SN​1: carbocation first",
-  "example": "Example: 2-bromo-2-methylpropane + OH⁻ (aqueous)",
-  "height": 1724,
+  "example": "Example: 2-bromo-2-methylpropane + H2O (aqueous solvolysis)",
+  "height": 2235,
   "steps": [
    [
     "Step 1 (slow): C–Br breaks",
     "Br leaves with the bond pair. This step alone sets the rate."
    ],
    [
-    "Step 2 (fast): OH⁻ attacks the carbocation",
-    "The 3° carbocation is flat (sp²), so OH⁻ can attack from either face."
+    "Step 2 (fast): H2O attacks the carbocation",
+    "The planar (sp²) carbocation can be attacked from either face. The water oxygen gains a bond and becomes positively charged."
+   ],
+   [
+    "Step 3: water removes a proton",
+    "The O–H bond pair returns to oxygen. Neutral alcohol and hydronium form."
    ],
    [
     "Product: 2-methylpropan-2-ol",
@@ -52,11 +56,11 @@ export const mechanismText = {
  "sn1-vs-sn2": {
   "title": "SN​2 or SN​1?",
   "example": "Same reaction, R–X → R–Nu, by two routes",
-  "height": 1365,
+  "height": 1431,
   "steps": [
    [
-    "Steps",
-    "SN​2: One. SN​1: Two."
+    "Key steps",
+    "SN​2: One. SN​1: Two; proton loss if needed."
    ],
    [
     "Rate",
@@ -72,11 +76,11 @@ export const mechanismText = {
    ],
    [
     "Also fast",
-    "SN​2: allylic, benzylic. SN​1: allylic, benzylic."
+    "SN​2: unhindered allylic and benzylic. SN​1: allylic and benzylic."
    ],
    [
     "At a chiral C",
-    "SN​2: inversion. SN​1: racemisation (both faces attacked)."
+    "SN​2: inversion. SN​1: both faces can react (often some inversion bias)."
    ],
    [
     "Nucleophile",
@@ -87,7 +91,7 @@ export const mechanismText = {
     "SN​2: polar aprotic (acetone, DMSO). SN​1: polar protic (water, alcohol)."
    ]
   ],
-  "key": "2° halides can go either way: look at the nucleophile and the solvent.",
+  "key": "With secondary halides, check the nucleophile and solvent. A strong base can favour elimination.",
   "beyond": []
  },
  "e2": {
@@ -97,7 +101,7 @@ export const mechanismText = {
   "steps": [
    [
     "One step: three arrows at once",
-    "The base takes a β-H. Its bond pair becomes the C=C as Br leaves. H and Br point opposite ways (anti)."
+    "The base takes a β-H. Its bond pair becomes the C=C as Br leaves. H–C–C–Br is anti-periplanar, with a dihedral angle of 180°."
    ],
    [
     "Product: trans-pent-2-ene (major)",
@@ -111,9 +115,9 @@ export const mechanismText = {
   ]
  },
  "dehydration": {
-  "title": "Acid dehydration of an alcohol",
-  "example": "Example: ethanol, conc. H2SO4, 443 K",
-  "height": 1866,
+  "title": "NCERT model: ethanol dehydration",
+  "example": "Ethanol, conc. H2SO4, 443 K",
+  "height": 1934,
   "steps": [
    [
     "Step 1: O picks up H⁺",
@@ -121,7 +125,7 @@ export const mechanismText = {
    ],
    [
     "Step 2 (slow): water leaves",
-    "The C–O bond pair goes with oxygen. A carbocation is left."
+    "In the textbook model, the C–O bond pair goes with oxygen, leaving a carbocation."
    ],
    [
     "Step 3 (fast): a β-H is lost",
@@ -132,9 +136,9 @@ export const mechanismText = {
     ""
    ]
   ],
-  "key": "Ease: 3° > 2° > 1°, the order of carbocation stability",
+  "key": "Ease of acid dehydration generally follows 3° > 2° > 1°.",
   "beyond": [
-   "NCERT draws a 1° carbocation here. It is too unstable to exist freely: in 1° alcohols water and the β-H leave together (E​2). 2° and 3° alcohols do go through the carbocation (E​1).",
+   "The free ethyl cation is part of NCERT’s model. Primary alcohols are usually explained by concerted loss of water and β-H. Secondary and tertiary examples can proceed by E​1 through a carbocation.",
    "Watch for rearrangement: 3,3-dimethylbutan-2-ol gives mainly 2,3-dimethylbut-2-ene, after a CH3 shift.",
    "At 413 K ethanol gives ethoxyethane instead (SN​2)."
   ]
@@ -142,15 +146,15 @@ export const mechanismText = {
  "aldol": {
   "title": "Aldol condensation",
   "example": "Example: ethanal, dilute NaOH, then heat",
-  "height": 2650,
+  "height": 2718,
   "steps": [
    [
     "Step 1: OH⁻ takes an α-H",
     "The α-H is acidic: the negative charge left on C is shared with O (enolate ion)."
    ],
    [
-    "Step 2: carbanion attacks another C=O",
-    "The new C–C bond forms here: α-C of one molecule to C=O carbon of the other."
+    "Step 2: the enolate attacks another C=O",
+    "The C-centred resonance form shows the bond from the donor’s α-C to the acceptor’s carbonyl carbon."
    ],
    [
     "Step 3: O⁻ takes H from water",
@@ -158,7 +162,7 @@ export const mechanismText = {
    ],
    [
     "Aldol: 3-hydroxybutanal. Step 4: heat",
-    "On heating, OH⁻ takes the remaining α-H."
+    "On heating, OH⁻ takes another α-H from the same carbon."
    ],
    [
     "Step 5: OH⁻ leaves, C=C forms",
@@ -169,7 +173,7 @@ export const mechanismText = {
     ""
    ]
   ],
-  "key": "Aldol needs one α-H; losing water this way needs two. Aldehyde with no α-H: think Cannizzaro.",
+  "key": "The donor needs an α-H for addition and another at that same carbon for the shown dehydration.",
   "beyond": [
    "OH⁻ is a poor leaving group. It can leave in step 5 because the carbanion pushes it out (called E​1cB).",
    "If one molecule has two C=O groups, it can attack itself. 5- and 6-membered rings form best."
@@ -177,8 +181,8 @@ export const mechanismText = {
  },
  "cannizzaro": {
   "title": "Cannizzaro reaction",
-  "example": "Example: benzaldehyde, conc. NaOH (no α-H)",
-  "height": 1969,
+  "example": "Example: benzaldehyde, hot conc. NaOH (no α-H)",
+  "height": 2002,
   "steps": [
    [
     "Step 1: OH⁻ adds to C=O",
@@ -186,7 +190,7 @@ export const mechanismText = {
    ],
    [
     "Step 2 (slow): hydride (H⁻) shifts",
-    "O⁻ re-forms C=O and pushes H, with its bond pair, onto a second aldehyde."
+    "As C=O re-forms, the C–H bond transfers hydride directly to the second aldehyde carbonyl."
    ],
    [
     "Step 3 (fast): H⁺ transfer",
@@ -197,16 +201,16 @@ export const mechanismText = {
     ""
    ]
   ],
-  "key": "The H that moves comes from the other aldehyde, not from water.",
+  "key": "The hydrogen transferred to carbon comes from the donor aldehyde.",
   "beyond": [
-   "Proof: in D2O, no D is found on the CH2 carbon of the alcohol.",
-   "Crossed Cannizzaro with HCHO: OH⁻ adds to HCHO fastest, so HCHO is oxidised to HCOO⁻ and the other aldehyde is reduced to the alcohol."
+   "A solvent isotope label can exchange at the alcohol’s O–H; the hydride-transfer step supplies H at carbon.",
+   "Crossed Cannizzaro with HCHO: Formaldehyde usually serves as the hydride donor and gives formate. The other aldehyde gives the alcohol."
   ]
  },
  "reimer-tiemann": {
   "title": "Reimer–Tiemann reaction",
   "example": "Phenol + CHCl3 + aqueous NaOH, then H3O⁺",
-  "height": 2772,
+  "height": 2641,
   "steps": [
    [
     "Step 1: OH⁻ takes H from CHCl3",
@@ -221,23 +225,20 @@ export const mechanismText = {
     "O⁻ pushes electrons into the ring; the ortho carbon attacks. (NaOH has already turned phenol into phenoxide.)"
    ],
    [
-    "Step 4: H shifts, ring is aromatic again",
-    "CCl2⁻ ends up with H, the ring C loses H (water carries it across)."
+    "Step 4: proton transfer restores aromaticity",
+    "The arrows summarise proton transfer from the ring carbon to the dichloromethyl group. Solvent can mediate proton transfer."
    ],
    [
     "Step 5: NaOH hydrolyses CHCl2 to CHO",
-    "Both Cl are replaced by OH; CH(OH)2 then loses water."
+    "Net hydrolysis of the dichloromethyl group gives the formyl group. The individual hydrolysis steps are omitted."
    ],
    [
     "Product: salicylaldehyde (ortho, major)",
     ""
    ]
   ],
-  "key": "Electrophile: :CCl2 (neutral), not a cation",
-  "beyond": [
-   "CCl4 in place of CHCl3 gives salicylic acid.",
-   "In step 5 the ring O⁻ helps push Cl⁻ out, so hydrolysis is easy."
-  ]
+  "key": "The electrophile is neutral dichlorocarbene, :CCl2.",
+  "beyond": []
  },
  "e1": {
   "title": "E​1: carbocation, then alkene",
@@ -266,7 +267,7 @@ export const mechanismText = {
  },
  "e1-vs-e2": {
   "title": "E​2 or E​1?",
-  "example": "Same change, H–C–C–X → C=C, by two routes",
+  "example": "Two pathways for β-elimination",
   "height": 1213,
   "steps": [
    [
@@ -291,7 +292,7 @@ export const mechanismText = {
    ],
    [
     "Position of H and X",
-    "E​2: anti. E​1: no requirement."
+    "E​2: anti-periplanar. E​1: no requirement."
    ],
    [
     "Main alkene",
@@ -303,16 +304,16 @@ export const mechanismText = {
    ],
    [
     "Typical case",
-    "E​2: R–X + alc. KOH. E​1: 2°, 3° alcohol + conc. acid, heat."
+    "E​2: R–X + alc. KOH. E​1: 2°, 3° alcohol + acid, heat."
    ]
   ],
-  "key": "Strong base: E​2. Weak base and a good carbocation: E​1.",
+  "key": "A strong base favours E​2. E​1 requires a substrate that can form a carbocation.",
   "beyond": []
  },
  "br2-addition": {
   "title": "Br2 + alkene: opposite sides",
   "example": "Example: cyclohexene + Br2 in CCl4",
-  "height": 1672,
+  "height": 1740,
   "steps": [
    [
     "Step 1: a bromonium ion forms",
@@ -324,7 +325,7 @@ export const mechanismText = {
    ],
    [
     "Product: trans-1,2-dibromocyclohexane",
-    "One Br in front, one behind: anti addition."
+    "The two bromines are trans. Attack on either face of cyclohexene gives a racemic pair; one enantiomer is shown."
    ]
   ],
   "key": "Bromonium ion → anti addition (opposite sides)",
@@ -335,9 +336,9 @@ export const mechanismText = {
   ]
  },
  "neighbouring-br": {
-  "title": "When Br keeps the same side",
-  "example": "Example: 3-bromobutan-2-ol + HBr (one diastereomer)",
-  "height": 1874,
+  "title": "Neighbouring bromine participation",
+  "example": "Example: (2S,3R)-3-bromobutan-2-ol + HBr",
+  "height": 1940,
   "steps": [
    [
     "Step 1: the neighbouring Br attacks",
@@ -354,9 +355,9 @@ export const mechanismText = {
   ],
   "key": "Retention = two SN​2-type inversions, one after the other",
   "beyond": [
-   "This is neighbouring group participation. It is usually faster than plain substitution, because the attacking group is already in the molecule.",
+   "This is neighbouring group participation. Intramolecular attack can speed up substitution by holding the attacking group close to the reaction centre.",
    "Other groups that do this: –S–R, –O⁻, –COO⁻, –I.",
-   "It needs the neighbouring group anti to the leaving group."
+   "For the backside attack shown here, the participating Br must approach opposite the leaving group."
   ]
  }
 };

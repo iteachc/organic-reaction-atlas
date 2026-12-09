@@ -95,10 +95,17 @@ figure('8_reimer_tiemann','Reimer–Tiemann reaction','Phenol + CHCl3 + aqueous 
   const c=g.at(450,120,'CCl2','f',nu);g.lp(c,-90,26,nu);g.ar([287,150],[428,118],22);}},
  {h:'Step 4: proton transfer restores aromaticity',H:265,cap:'The arrows summarise proton transfer from the ring carbon to the dichloromethyl group. Solvent can mediate proton transfer.',down:['',''],d(g){
   const V=g.ring(260,195,[2,4]),o=g.at(260,55,'O'),m=g.b(V[0],o,2);const h=g.at(362,118,'H'),c=g.at(415,195,'CCl2','f',nu);const ch=g.b(V[1],h);g.b(V[1],c);g.ch('−',442,160,nu);const p=g.lp(c,-90,26,nu);g.ar(p,[384,116],-14);g.ar([ch.x-3,ch.y-6],[288,150],-16);g.ar([m.x+9,m.y],[282,57],-16);}},
- {h:'Step 5: NaOH hydrolyses CHCl2 to CHO',H:235,cap:'Net hydrolysis of the dichloromethyl group gives the formyl group. The individual hydrolysis steps are omitted.',down:['H3O^+',''],d(g){
+ {h:'Step 5: OH^− replaces both Cl',H:235,cap:'Each Cl is swapped for OH. Two OH on one carbon is a gem-diol, which is unstable.',down:['',''],d(g){
   let V=g.ring(125,160,[0,2,4],50);g.b(V[0],g.at(125,48,'O'));g.ch('−',152,30);g.b(V[1],g.at(215,105,'CHCl2','f',nu));
-  g.rx(325,160,435,160);g.text('2 OH^−',378,146,26,ink,'middle');g.text('− 2Cl^−, − H2O',378,195,24,ink,'middle');
-  V=g.ring(530,160,[0,2,4],50);g.b(V[0],g.at(530,48,'O'));g.ch('−',557,30);g.b(V[1],g.at(620,105,'CHO','f',nu));}},
+  g.rx(330,160,420,160);g.text('2 OH^−',375,146,26,ink,'middle');g.text('− 2Cl^−',375,195,24,ink,'middle');
+  V=g.ring(480,160,[0,2,4],50);g.b(V[0],g.at(480,48,'O'));g.ch('−',507,30);g.b(V[1],g.at(565,105,'CH(OH)2','f',nu));}},
+ {h:'Step 6: the gem-diol loses water',H:250,cap:'The circled OH and H leave together as H2O, and C=O forms. So the aldehyde O comes from OH^−, not from CHCl3. (In base, one O–H first loses H^+, then OH^− leaves.)',down:['H3O^+',''],d(g){
+  let V=g.ring(115,170,[0,2,4],48);g.b(V[0],g.at(115,52,'O'));g.ch('−',141,34);
+  const c=g.at(222,110,'C');g.b(V[1],c);g.b(c,g.at(222,28,'OH','f',nu));g.b(c,g.at(312,110,'OH','f',nu));g.b(c,g.at(222,192,'H'));
+  const ring=(x,y,rx,ry)=>g.o.push(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="${C.ar}" stroke-width="3" stroke-dasharray="7 6"/>`);
+  ring(236,28,40,26);ring(339,110,13,22);
+  g.rx(380,115,450,115);g.text('− H2O',415,99,26,ink,'middle');
+  V=g.ring(530,170,[0,2,4],48);g.b(V[0],g.at(530,52,'O'));g.ch('−',556,34);g.b(V[1],g.at(625,110,'CHO','f',nu));}},
  {end:1,h:'Product: salicylaldehyde (ortho, major)',H:220,d(g){const V=g.ring(340,150,[0,2,4],50);g.b(V[0],g.at(340,38,'OH'));g.b(V[1],g.at(430,95,'CHO','f',nu));}},
 ],'The electrophile is neutral dichlorocarbene, :CCl2.');
 
@@ -136,5 +143,7 @@ figure('12_neighbouring_br','Neighbouring bromine participation','Example: (2S,3
  {end:1,h:'Product: new Br where OH was',H:250,cap:'Two inversions = retention. Here the product is meso-2,3-dibromobutane.',d(g){
   const b=g.at(310,130),a=g.at(430,130);g.b(b,g.at(295,45,'Br','f',nu),1,nu);g.b(b,a);g.b(b,g.at(232,185,'H3C','l'),'w');g.b(b,g.at(222,123,'H'),'h');g.b(a,g.at(445,217,'Br','f',lg),1,lg);g.b(a,g.at(512,167,'H'),'w');g.b(a,g.at(508,97,'CH3'),'h');}},
 ],'Retention = two S_N2-type inversions, one after the other',['This is neighbouring group participation. Intramolecular attack can speed up substitution by holding the attacking group close to the reaction centre.','Other groups that do this: –S–R, –O^−, –COO^−, –I.','For the backside attack shown here, the participating Br must approach opposite the leaving group.']);
+
+require('./cards2.cjs');
 
 if(process.env.TEXT)require('fs').writeFileSync(process.env.TEXT,JSON.stringify(cards));

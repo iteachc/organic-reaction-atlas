@@ -210,7 +210,7 @@ export const mechanismText = {
  "reimer-tiemann": {
   "title": "Reimer–Tiemann reaction",
   "example": "Phenol + CHCl3 + aqueous NaOH, then H3O⁺",
-  "height": 2641,
+  "height": 3137,
   "steps": [
    [
     "Step 1: OH⁻ takes H from CHCl3",
@@ -229,8 +229,12 @@ export const mechanismText = {
     "The arrows summarise proton transfer from the ring carbon to the dichloromethyl group. Solvent can mediate proton transfer."
    ],
    [
-    "Step 5: NaOH hydrolyses CHCl2 to CHO",
-    "Net hydrolysis of the dichloromethyl group gives the formyl group. The individual hydrolysis steps are omitted."
+    "Step 5: OH⁻ replaces both Cl",
+    "Each Cl is swapped for OH. Two OH on one carbon is a gem-diol, which is unstable."
+   ],
+   [
+    "Step 6: the gem-diol loses water",
+    "The circled OH and H leave together as H2O, and C=O forms. So the aldehyde O comes from OH⁻, not from CHCl3. (In base, one O–H first loses H⁺, then OH⁻ leaves.)"
    ],
    [
     "Product: salicylaldehyde (ortho, major)",
@@ -358,6 +362,572 @@ export const mechanismText = {
    "This is neighbouring group participation. Intramolecular attack can speed up substitution by holding the attacking group close to the reaction centre.",
    "Other groups that do this: –S–R, –O⁻, –COO⁻, –I.",
    "For the backside attack shown here, the participating Br must approach opposite the leaving group."
+  ]
+ },
+ "alkene-hx": {
+  "title": "HBr + alkene: Markovnikov addition",
+  "example": "Example: propene + HBr (no peroxide)",
+  "height": 1824,
+  "steps": [
+   [
+    "Step 1 (slow): the C=C attacks H of H–Br",
+    "The π bond pair goes to H and the H–Br bond pair goes to Br. H joins the CH2 end, so the + charge is on the middle carbon: a 2° carbocation."
+   ],
+   [
+    "Step 2 (fast): Br⁻ attacks the carbocation",
+    "The Br⁻ lone pair forms the C–Br bond to the + carbon."
+   ],
+   [
+    "Product: 2-bromopropane",
+    "Br ends on the middle carbon (Markovnikov product)."
+   ]
+  ],
+  "key": "Slow step: C=C + H–Br gives the more stable carbocation. H goes to the carbon with more H.",
+  "beyond": [
+   "If H added to the middle carbon instead, a 1° cation would form, which is much less stable. So H usually goes to the carbon that already has more H atoms (Markovnikov’s rule).",
+   "Carbocations can rearrange. 3-Methylbut-1-ene + HCl gives 2-chloro-3-methylbutane, and also some 2-chloro-2-methylbutane, because the first 2° cation can take an H from the next carbon and become a 3° cation."
+  ]
+ },
+ "alkene-hydration": {
+  "title": "Acid-catalysed hydration of an alkene",
+  "example": "Example: propene + H2O, dilute H2SO4 (H3O⁺)",
+  "height": 2313,
+  "steps": [
+   [
+    "Step 1 (slow): the C=C takes H⁺ from H3O⁺",
+    "The π bond pair goes to H and the O–H bond pair goes to O. This leaves water and a 2° carbocation (H joins the CH2 end)."
+   ],
+   [
+    "Step 2 (fast): water attacks the carbocation",
+    "A water lone pair forms the C–O bond. The oxygen now has three bonds, so it carries a + charge."
+   ],
+   [
+    "Step 3: water removes a proton",
+    "The O–H bond pair returns to oxygen. This gives the neutral alcohol and H3O⁺ again, so the acid is a catalyst."
+   ],
+   [
+    "Product: propan-2-ol",
+    "OH ends on the middle carbon (Markovnikov product)."
+   ]
+  ],
+  "key": "Same carbocation as in dehydration: the reaction runs forwards or backwards.",
+  "beyond": [
+   "Hydration and dehydration are the reverse of each other. Excess water and dilute acid favour the alcohol; conc. acid and heat favour the alkene.",
+   "Hydroboration–oxidation (1. BH3·THF, 2. H2O2/OH⁻) gives propan-1-ol from propene instead. There is no carbocation, so no Markovnikov orientation and no rearrangement."
+  ]
+ },
+ "hbr-peroxide": {
+  "title": "Peroxide effect: radical addition of HBr",
+  "example": "Example: propene + HBr, with an organic peroxide (R–O–O–R)",
+  "height": 2686,
+  "steps": [
+   [
+    "Initiation 1: the O–O bond breaks",
+    "Half-headed arrows move one electron each. Heat or light splits the weak O–O bond into two RO• radicals (• is an unpaired electron)."
+   ],
+   [
+    "Initiation 2: RO• takes H from H–Br",
+    "The unpaired electron of RO• and one electron of H–Br make the O–H bond. The other electron of H–Br stays on Br, giving Br•."
+   ],
+   [
+    "Propagation 1: Br• adds to the CH2 end",
+    "One electron from Br• and one from the π bond make the C–Br bond. The other π electron stays on the middle carbon: a 2° radical, more stable than 1°."
+   ],
+   [
+    "Propagation 2: the radical takes H from H–Br",
+    "The radical electron pairs with the H atom. The other electron of H–Br stays on Br, so a new Br• is made."
+   ],
+   [
+    "Product: 1-bromopropane",
+    "Br ends on the end carbon (anti-Markovnikov). The new Br• starts another round of propagation 1, so the chain goes on until two radicals meet."
+   ]
+  ],
+  "key": "Br• adds to the end carbon, giving the more stable 2° radical, so Br ends up on the CH2 carbon.",
+  "beyond": [
+   "With HCl the H-abstraction step is usually too slow because the H–Cl bond is strong. With HI, I• tends to combine to form I2 instead of adding to the C=C. So the radical route is mainly seen with HBr.",
+   "Only a little peroxide is needed: it starts the chain, and each Br• made in propagation 2 goes on to react again."
+  ]
+ },
+ "radical-halogenation": {
+  "title": "Radical chain: chlorination of methane",
+  "example": "Example: CH4 + Cl2, light (UV)",
+  "height": 2569,
+  "steps": [
+   [
+    "Initiation: light splits Cl–Cl",
+    "Half-headed arrows move one electron each. The Cl–Cl bond splits evenly into two Cl• radicals (• is an unpaired electron)."
+   ],
+   [
+    "Propagation 1: Cl• takes H from CH4",
+    "The Cl• electron pairs with one electron of the C–H bond. The other electron of that bond stays on carbon, giving the methyl radical •CH3."
+   ],
+   [
+    "Propagation 2: •CH3 takes Cl from Cl–Cl",
+    "The unpaired electron on carbon pairs with one electron of the Cl–Cl bond. The other electron stays on Cl, so a new Cl• is made."
+   ],
+   [
+    "Termination: two radicals join",
+    "One example: two •CH3 combine and give ethane. Cl• + Cl• → Cl2 and •CH3 + Cl• → CH3Cl also end the chain."
+   ],
+   [
+    "Product: chloromethane (and HCl)",
+    "With excess Cl2 the same steps go on to CH2Cl2, CHCl3 and CCl4."
+   ]
+  ],
+  "key": "Chain reaction: the Cl• used in propagation 1 is made again in propagation 2.",
+  "beyond": [
+   "In larger alkanes the H taken is usually easier in the order 3° > 2° > 1°, because the radical left behind is more stable (more alkyl groups to share the unpaired electron).",
+   "Bromination is far more selective than chlorination, because Br• is less reactive. For example, bromination of 2-methylpropane gives almost only 2-bromo-2-methylpropane, while chlorination also gives a good share of 1-chloro-2-methylpropane."
+  ]
+ },
+ "nitration": {
+  "title": "Nitration of benzene",
+  "example": "Example: benzene + conc. HNO3 / conc. H2SO4, warm",
+  "height": 2900,
+  "steps": [
+   [
+    "Step 1: H2SO4 protonates HNO3",
+    "The OH oxygen of HNO3 takes H⁺ from H2SO4, the stronger acid. H2SO4 becomes HSO4⁻."
+   ],
+   [
+    "Step 2: water leaves, NO2⁺ forms",
+    "The N–O bond pair goes to O, so water leaves. An O⁻ lone pair moves in to make a second N=O. NO2⁺ is linear: O=N⁺=O."
+   ],
+   [
+    "Step 3 (slow): the ring attacks NO2⁺",
+    "The ring π electrons form a bond to N, and one N=O π pair goes to O, so N keeps four bonds. The ring keeps two π bonds and a + charge: the arenium ion."
+   ],
+   [
+    "Step 4 (fast): H⁺ is lost from the sp3 carbon",
+    "The + charge is shared by three ring carbons (one form is drawn). HSO4⁻ takes H⁺, and the C–H bond pair restores the aromatic ring."
+   ],
+   [
+    "Product: nitrobenzene",
+    "The ring H is replaced by NO2. The acid is regenerated."
+   ]
+  ],
+  "key": "Slow step: ring + NO2⁺. The ring H is replaced by NO2.",
+  "beyond": [
+   "Directing effects in one line: –OH, –NH2, alkyl groups and halogens send the new group to ortho and para positions; –NO2, –CN, –CHO, –COR and –COOH send it to meta.",
+   "H2SO4 is needed because HNO3 alone makes very little NO2⁺. H2SO4 protonates HNO3 and takes up the water that is formed."
+  ]
+ },
+ "friedel-crafts-acylation": {
+  "title": "Friedel–Crafts acylation",
+  "example": "Example: benzene + CH3COCl, anhydrous AlCl3",
+  "height": 2619,
+  "steps": [
+   [
+    "Step 1: AlCl3 takes Cl from the acid chloride",
+    "AlCl3 is a Lewis acid. A Cl lone pair bonds to Al, and the C–Cl bond pair stays on Cl. This leaves the acylium ion, drawn here as CH3–C⁺=O (the form CH3–C≡O⁺ also contributes)."
+   ],
+   [
+    "Step 2 (slow): the ring attacks the acylium ion",
+    "The ring π electrons form a bond to the carbonyl carbon. The ring keeps two π bonds and a + charge (arenium ion)."
+   ],
+   [
+    "Step 3 (fast): H⁺ is lost from the sp3 carbon",
+    "AlCl4⁻ takes H⁺, and the C–H bond pair restores the aromatic ring. HCl and AlCl3 are released."
+   ],
+   [
+    "Product: acetophenone",
+    "The ketone holds on to AlCl3, so water is added at the end to free it."
+   ]
+  ],
+  "key": "Slow step: ring + acylium ion. The ring H is replaced by C(=O)CH3.",
+  "beyond": [
+   "There is no rearrangement, unlike alkylation: the acylium ion is stabilised by the O lone pair and keeps its structure. (1-Chloropropane with benzene and AlCl3 gives mainly cumene, via a rearranged carbocation.)",
+   "The ring is too poor in electrons for the reaction when it carries a strong electron-withdrawing group such as –NO2, so nitrobenzene does not react. Rings with –NH2 also fail, because the amine binds AlCl3.",
+   "At least one equivalent of AlCl3 is needed, not a catalytic amount, because the product ketone binds AlCl3 and keeps it back."
+  ]
+ },
+ "hcn-addition": {
+  "title": "Cyanohydrin formation (HCN addition)",
+  "example": "Example: propanone + HCN, trace of base",
+  "height": 2023,
+  "steps": [
+   [
+    "Step 1 (slow): CN⁻ attacks the carbonyl carbon",
+    "CN⁻ is made when a trace of base takes H⁺ from HCN. Its carbon lone pair bonds to the carbonyl carbon, and the C=O π pair goes to O."
+   ],
+   [
+    "Step 2 (fast): O⁻ takes H⁺ from HCN",
+    "The O⁻ lone pair bonds to H, and the H–C bond pair stays on carbon. This makes CN⁻ again, so CN⁻ is a catalyst."
+   ],
+   [
+    "Product: 2-hydroxy-2-methylpropanenitrile",
+    "A cyanohydrin: OH and CN are on the same carbon."
+   ]
+  ],
+  "key": "The nucleophile is CN⁻, not HCN. The reaction is reversible.",
+  "beyond": [
+   "Aldehydes usually react faster than ketones. An aldehyde has one small H where a ketone has a second alkyl group, so its carbonyl carbon is less crowded and is usually more positive (alkyl groups donate electrons).",
+   "Heating the cyanohydrin with dilute acid turns C≡N into COOH and gives a 2-hydroxy acid. So the reaction also adds one carbon to the chain."
+  ]
+ },
+ "grignard-addition": {
+  "title": "Grignard reagent + aldehyde",
+  "example": "Example: CH3MgBr + ethanal (dry ether), then H3O⁺",
+  "height": 1951,
+  "steps": [
+   [
+    "Step 1: the C–Mg bond pair attacks C=O",
+    "The carbon of the C–Mg bond is δ− and acts as a carbanion. The bond pair forms a C–C bond to the carbonyl carbon, and the C=O π pair goes to O. This gives an alkoxide and MgBr⁺."
+   ],
+   [
+    "Step 2: acid protonates the alkoxide",
+    "The O⁻ lone pair takes H⁺ from H3O⁺. This gives the alcohol; MgBr⁺ stays in the water as a magnesium salt."
+   ],
+   [
+    "Product: propan-2-ol",
+    "A 2° alcohol: the new CH3 is bonded to the old carbonyl carbon."
+   ]
+  ],
+  "key": "R⁻ from R–MgX adds to C=O, then H3O⁺ gives the alcohol.",
+  "beyond": [
+   "The carbonyl compound sets the type of alcohol: HCHO gives a 1° alcohol, any other aldehyde a 2° alcohol, and a ketone a 3° alcohol.",
+   "Water, alcohols and acids destroy the reagent (R–MgX + H2O → R–H + Mg(OH)X). So the reaction is run in dry ether, and the acid is added only at the end."
+  ]
+ },
+ "oxime-formation": {
+  "title": "Oxime formation (ammonia derivatives)",
+  "example": "Example: propanone + NH2OH, mildly acidic solution",
+  "height": 3368,
+  "steps": [
+   [
+    "Step 1: the N lone pair attacks C=O",
+    "The N of NH2OH is the nucleophile. The C=O π pair goes to O, giving a charged intermediate."
+   ],
+   [
+    "Step 2: proton transfers (summarised)",
+    "The solvent moves one H⁺ from N to O in quick steps. The path is not one step, so no curved arrows are drawn. The result is neutral."
+   ],
+   [
+    "Step 3: acid protonates the C–OH",
+    "Mild acid puts H⁺ on the oxygen of the carbon–OH group, so it can leave as water."
+   ],
+   [
+    "Step 4: water leaves, N lone pair forms C=N",
+    "The C–O bond pair goes to O, so water leaves. The N lone pair moves in to make C=N, and N now carries a + charge."
+   ],
+   [
+    "Step 5: base removes H⁺ from N",
+    "Water takes H⁺ from N. The N–H bond pair becomes a lone pair on N, so the C=N bond is neutral again."
+   ],
+   [
+    "Product: propanone oxime",
+    "C=O has become C=N–OH. Hydrazine, semicarbazide and 2,4-DNP react in the same way."
+   ]
+  ],
+  "key": "Addition, then loss of water: C=O becomes C=N–OH. It runs best in mildly acidic solution.",
+  "beyond": [
+   "Why pH matters (about 4–5): in strong acid, much of the NH2OH is protonated (NH3OH⁺) and has no lone pair for step 1. In weak acid or base, there is too little H⁺ to turn the C–OH into water in step 3, so step 4 is slow. The rate is highest in between.",
+   "The same steps work for other ammonia derivatives (hydrazine, phenylhydrazine, semicarbazide, 2,4-dinitrophenylhydrazine). Only the group on N changes."
+  ]
+ },
+ "esterification": {
+  "title": "Fischer esterification",
+  "example": "Example: CH3COOH + C2H5OH, conc. H2SO4, heat",
+  "height": 3408,
+  "steps": [
+   [
+    "Step 1: the C=O oxygen takes H⁺",
+    "H⁺ comes from conc. H2SO4. It goes onto the C=O oxygen, which makes the carbonyl carbon much more positive."
+   ],
+   [
+    "Step 2: ethanol attacks the carbonyl carbon",
+    "An ethanol lone pair bonds to the carbonyl carbon, and the C=O π pair goes to O. The ethanol oxygen now has three bonds, so it is +."
+   ],
+   [
+    "Step 3: proton transfer (summarised)",
+    "One H⁺ moves from the ethanol oxygen to an OH oxygen through the solvent, so no curved arrows are drawn. This turns an OH into OH2⁺, a good leaving group."
+   ],
+   [
+    "Step 4: water leaves",
+    "An OH lone pair moves in to make C=O⁺, and the C–OH2⁺ bond pair goes to O, so water leaves."
+   ],
+   [
+    "Step 5: H⁺ is lost",
+    "Water takes H⁺ from the C=O⁺–H oxygen. The O–H bond pair becomes a lone pair, and the C=O is neutral again."
+   ],
+   [
+    "Product: ethyl ethanoate",
+    "The acid catalyst is given back, and water is the other product."
+   ]
+  ],
+  "key": "Acid makes C=O more positive; water leaves from the tetrahedral intermediate. Every step is reversible.",
+  "beyond": [
+   "A labelling test shows where the oxygens go. With ethanol labelled with 18O, the 18O ends up in the ester, not in the water. So the water’s oxygen comes from the acid, and the ester keeps the oxygen of the alcohol.",
+   "Run backwards, the same steps are acid-catalysed ester hydrolysis. Excess alcohol or removing water pushes the equilibrium towards the ester."
+  ]
+ },
+ "ether-hi": {
+  "title": "Ether cleavage by HI",
+  "example": "Example: methoxyethane (CH3–O–C2H5) + HI (1 equiv.), heat",
+  "height": 1936,
+  "steps": [
+   [
+    "Step 1: the ether oxygen takes H⁺ from HI",
+    "An O lone pair bonds to H, and the H–I bond pair goes to I, so I⁻ is made. A neutral alcohol group leaves more easily than an alkoxide ion would."
+   ],
+   [
+    "Step 2 (slow): I⁻ attacks the CH3 carbon",
+    "I⁻ attacks the less crowded methyl carbon from the side opposite O (SN​2). The C–I bond forms as the C–O bond breaks."
+   ],
+   [
+    "Products: iodomethane and ethanol",
+    "With excess HI, the ethanol is also converted to iodoethane."
+   ]
+  ],
+  "key": "HI protonates O, then I⁻ attacks the smaller alkyl group by SN​2.",
+  "beyond": [
+   "A 3° (or benzylic) group goes the other way: the C–O bond breaks first (SN​1) and I ends up on the 3° carbon. For example, (CH3)3C–O–CH3 + HI gives (CH3)3C–I + CH3OH.",
+   "Anisole: the O–C(ring) bond is not cleaved, because I⁻ cannot attack an sp2 ring carbon by SN​2 or SN​1. So anisole + HI gives phenol + CH3I.",
+   "HI works better than HBr or HCl: it is a stronger acid and I⁻ is a better nucleophile."
+  ]
+ },
+ "haloform": {
+  "title": "Iodoform (haloform) reaction",
+  "example": "Example: propanone + I2 / NaOH",
+  "height": 3702,
+  "steps": [
+   [
+    "Step 1: OH⁻ takes an α-H",
+    "The α-H is acidic. The pair left on carbon is shared with O (enolate ion). The C-centred form is drawn."
+   ],
+   [
+    "Step 2: the carbanion attacks I2",
+    "The carbon lone pair bonds to one I of I–I, and the I–I bond pair leaves with the other I as I⁻."
+   ],
+   [
+    "Steps 1–2 repeat twice more (summarised)",
+    "Each iodine makes the remaining α-H more acidic, so the next round is faster. The α-carbon ends with three I atoms."
+   ],
+   [
+    "Step 3: OH⁻ adds to C=O",
+    "Three iodines make the carbonyl carbon very positive. OH⁻ bonds to it, and the C=O π pair goes to O."
+   ],
+   [
+    "Step 4: CI3⁻ leaves",
+    "The O⁻ lone pair re-forms C=O and pushes out CI3⁻, which is a fairly stable carbanion because of the three I atoms."
+   ],
+   [
+    "Step 5: proton transfer",
+    "The CI3⁻ lone pair takes the H; the O–H bond pair stays on O as O⁻."
+   ],
+   [
+    "Products: iodoform and ethanoate",
+    "Yellow solid CHI3 comes out of solution. In NaOH the acid is present as its ion."
+   ]
+  ],
+  "key": "Three α-iodinations, then OH⁻ removes CI3⁻. The acid has one carbon fewer than the ketone.",
+  "beyond": [
+   "Positive (yellow CHI3) for methyl ketones R–CO–CH3 and for ethanal, and also for alcohols that I2/NaOH oxidises to them: ethanol and R–CH(OH)–CH3.",
+   "Not given by methanal, other aldehydes, or ketones without a CH3–C=O group (for example pentan-3-one). With R = aryl, as in acetophenone, the acid formed is benzoate."
+  ]
+ },
+ "snar": {
+  "title": "Nucleophilic aromatic substitution (SNAr)",
+  "example": "Example: 1-chloro-4-nitrobenzene + OH⁻ (aqueous NaOH, heat)",
+  "height": 3613,
+  "steps": [
+   [
+    "Step 1 (slow): OH⁻ adds to the carbon bearing Cl",
+    "OH⁻ bonds to the ring carbon that carries Cl. The ring loses its aromaticity: the C=C π pair moves onto the next ring carbon as a lone pair."
+   ],
+   [
+    "The charge spreads onto the NO2 group",
+    "Resonance: curved arrows show the electron movement from the left form to the right form. The charge ends up on the two O atoms of NO2. This is only possible with NO2 ortho or para to the attacked carbon."
+   ],
+   [
+    "Step 2 (fast): Cl⁻ leaves",
+    "The ring lone pair re-forms the C=C, and the C–Cl bond pair goes to Cl. The ring is aromatic again: 4-nitrophenol (drawn from the carbanion form of the intermediate)."
+   ],
+   [
+    "Step 3: OH⁻ removes the O–H proton",
+    "The phenol is acidic (the NO2 group helps), so excess OH⁻ takes its proton. This gives the phenoxide ion."
+   ],
+   [
+    "Product: 4-nitrophenoxide ion",
+    "Adding acid (H⁺) later gives 4-nitrophenol."
+   ]
+  ],
+  "key": "Addition first (slow), then loss of Cl⁻. NO2 at ortho or para holds the negative charge.",
+  "beyond": [
+   "An NO2 group ortho or para to Cl is needed, not meta: only then can the negative charge reach the O atoms of NO2. Chlorobenzene itself needs about 623 K and 300 atm (NCERT) because it has no such group.",
+   "Step 1 is usually the slow step, because it breaks the aromatic ring. There is no backside attack (SN​2) and no aryl cation (SN​1) here."
+  ]
+ },
+ "hofmann-bromamide": {
+  "title": "Hofmann bromamide degradation",
+  "example": "Example: CH3CONH2 + Br2 + NaOH (aqueous)",
+  "height": 3143,
+  "steps": [
+   [
+    "Step 1: OH⁻ removes an N–H proton",
+    "The N–H bond pair becomes a lone pair on N (the charge is shared with O)."
+   ],
+   [
+    "Step 2: N attacks Br2",
+    "The N lone pair bonds to one Br of Br–Br. The Br–Br bond pair leaves with the other Br as Br⁻."
+   ],
+   [
+    "Step 3: OH⁻ removes the second N–H proton",
+    "N-bromoamide has a more acidic N–H. OH⁻ removes it, again leaving a lone pair on N."
+   ],
+   [
+    "Step 4 (slow): CH3 migrates to N as Br⁻ leaves",
+    "Three arrows move together. The CH3 group moves with its bond pair from C to N, Br⁻ leaves with the N–Br pair, and the N lone pair makes the C=N bond. The product is the isocyanate CH3–N=C=O."
+   ],
+   [
+    "Step 5: hydrolysis (summarised)",
+    "OH⁻ adds to the N=C=O carbon, and CO2 is lost from the carbamate. In the basic solution CO2 is held as carbonate. Net: CH3NCO + 2 OH⁻ → CH3NH2 + CO32−."
+   ],
+   [
+    "Product: methanamine (one carbon fewer)",
+    "The C=O carbon is lost as carbonate, so the amine has one carbon fewer than the amide."
+   ]
+  ],
+  "key": "The amide loses its C=O carbon: R–CONH2 → R–NH2.",
+  "beyond": [
+   "The migrating group keeps its configuration. If it is a chiral carbon, it moves with the bond pair without being freed, so the amine has the same arrangement (retention).",
+   "Aromatic amides work too: benzamide gives aniline."
+  ]
+ },
+ "kolbe-schmitt": {
+  "title": "Kolbe–Schmitt reaction",
+  "example": "Sodium phenoxide + CO2 (heat, pressure), then H⁺",
+  "height": 2427,
+  "steps": [
+   [
+    "Step 1: the ortho carbon attacks CO2",
+    "O⁻ pushes electrons into the ring, and the ortho carbon uses them to bond to the carbon of CO2. The C=O π pair goes to O."
+   ],
+   [
+    "Step 2: proton transfer restores aromaticity",
+    "The ring C–H proton moves to the oxygen in quick steps through the solvent, so no curved arrows are drawn. The ring is aromatic again."
+   ],
+   [
+    "Step 3: acid protonates the carboxylate",
+    "The carboxylate O⁻ takes H⁺ when acid is added."
+   ],
+   [
+    "Product: salicylic acid (2-hydroxybenzoic acid)",
+    ""
+   ]
+  ],
+  "key": "Ring carbon attacks CO2; the product is the ortho acid.",
+  "beyond": [
+   "Sodium phenoxide mainly gives the ortho product. The small Na⁺ ion is thought to hold CO2 close to the ortho carbon. Potassium phenoxide at higher temperature gives more para product (4-hydroxybenzoic acid).",
+   "The phenoxide ion is used, not phenol, because O⁻ makes the ring a much stronger nucleophile, and CO2 is only a weak electrophile."
+  ]
+ },
+ "diazotisation": {
+  "title": "Diazotisation of aniline",
+  "example": "Example: C6H5NH2 + NaNO2 / HCl, 273–278 K",
+  "height": 2974,
+  "steps": [
+   [
+    "Step 1: HNO2 is protonated",
+    "NaNO2 and HCl give nitrous acid, HNO2. The acid puts H⁺ on its OH oxygen."
+   ],
+   [
+    "Step 2: water leaves, NO⁺ forms",
+    "The N–O bond pair goes to O, so water leaves. An O lone pair moves in, giving NO⁺ (O=N⁺ ↔ N≡O⁺), the electrophile."
+   ],
+   [
+    "Step 3: the amine N attacks NO⁺",
+    "The N lone pair of aniline bonds to the N of NO⁺. One N≡O π pair goes to O."
+   ],
+   [
+    "Step 4: proton transfers (summarised)",
+    "Two H⁺ move from N to O through the solvent in quick steps, so no curved arrows are drawn. No atoms are lost."
+   ],
+   [
+    "Step 5: water leaves",
+    "The OH2⁺ group leaves with the N–O bond pair, and the lone pair on the N bonded to the ring forms the third N–N bond."
+   ],
+   [
+    "Product: benzenediazonium ion",
+    "It stays in solution as the chloride, C6H5N2⁺ Cl⁻."
+   ]
+  ],
+  "key": "Amine N attacks NO⁺; after proton transfers, water leaves and N≡N⁺ forms.",
+  "beyond": [
+   "Keep it cold (273–278 K). Warmer, the benzenediazonium ion reacts with water to give phenol and N2 (NCERT).",
+   "Aliphatic diazonium ions lose N2 at once and leave a carbocation, so primary aliphatic amines give mixtures (mainly alcohols, also alkenes), not a stable salt. The aryl ion lasts longer in the cold, which is usually explained by the ring electrons overlapping with N≡N⁺."
+  ]
+ },
+ "carbylamine": {
+  "title": "Carbylamine reaction",
+  "example": "Example: CH3NH2 + CHCl3 + alcoholic KOH, heat",
+  "height": 3088,
+  "steps": [
+   [
+    "Step 1: dichlorocarbene forms (summarised)",
+    "Same two steps as in the Reimer–Tiemann card: OH⁻ removes H⁺ from CHCl3 to give CCl3⁻, then Cl⁻ leaves. The carbene :CCl2 has only 6 electrons on C, so it is an electrophile."
+   ],
+   [
+    "Step 2: the amine N attacks :CCl2",
+    "The N lone pair bonds to the carbene carbon. The carbene’s own lone pair stays on C, so N becomes + and C becomes −."
+   ],
+   [
+    "Step 3: proton transfer (summarised)",
+    "One H⁺ moves from N to C through the solvent, so no curved arrows are drawn."
+   ],
+   [
+    "Step 4: base removes HCl",
+    "OH⁻ takes the N–H proton. The N–H pair forms C=N, and Cl⁻ leaves from carbon."
+   ],
+   [
+    "Step 5: second loss of HCl (summarised)",
+    "The same base removes H⁺ from C, and Cl⁻ leaves from the same carbon. The N lone pair joins C to form the triple bond."
+   ],
+   [
+    "Product: methyl isocyanide (CH3–N≡C)",
+    "N is bonded to CH3 (an isocyanide, not a nitrile). It has a very unpleasant smell."
+   ]
+  ],
+  "key": "Only a 1° amine has the two N–H needed to lose two HCl.",
+  "beyond": [
+   "Only primary amines (aliphatic or aromatic) give it. Two H atoms on N are needed for the two losses of HCl, so 2° and 3° amines do not react.",
+   "The product is an isocyanide R–N≡C (N bonded to R, C with a lone pair), not a nitrile R–C≡N. Its smell makes this a simple test for 1° amines."
+  ]
+ },
+ "hvz": {
+  "title": "Hell–Volhard–Zelinsky reaction",
+  "example": "Example: CH3COOH + Br2 / red P, then H2O",
+  "height": 3096,
+  "steps": [
+   [
+    "Step 1: the acid becomes an acyl bromide (summarised)",
+    "Red P and Br2 make PBr3, which swaps OH for Br: 3 R–COOH + PBr3 → 3 R–COBr + H3PO3."
+   ],
+   [
+    "Step 2: the acyl bromide forms its enol (summarised)",
+    "HBr catalyses this: H⁺ adds to the C=O oxygen, then Br⁻ takes H⁺ from the α-carbon. The equilibrium lies far to the left, but the small amount of enol reacts on."
+   ],
+   [
+    "Step 3: the enol attacks Br2",
+    "The enol C=C attacks Br of Br–Br, the Br–Br bond pair leaves as Br⁻, and an OH lone pair pushes in to make C=O⁺–H."
+   ],
+   [
+    "Step 4: H⁺ is lost",
+    "Br⁻ takes H⁺ from the O–H. The O–H bond pair becomes a lone pair, and the C=O is neutral again: BrCH2–COBr."
+   ],
+   [
+    "Step 5: hydrolysis (summarised)",
+    "Water adds to C=O and Br⁻ leaves, as in the hydrolysis of any acyl halide."
+   ],
+   [
+    "Product: 2-bromoethanoic acid",
+    "Br is on the α-carbon."
+   ]
+  ],
+  "key": "Acyl bromide → enol → α-bromination → hydrolysis: Br ends up on the α-carbon.",
+  "beyond": [
+   "An α-H is needed, because the enol cannot form without one. So methanoic acid, benzoic acid and 2,2-dimethylpropanoic acid do not react.",
+   "The acid itself enolises very slowly; the acyl bromide does so much faster. Only a little PBr3 is needed, because the α-bromo acyl bromide swaps its Br for OH with fresh acid (R–COOH + BrCH2COBr → BrCH2COOH + R–COBr) and the cycle continues."
   ]
  }
 };

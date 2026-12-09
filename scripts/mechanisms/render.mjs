@@ -1,5 +1,6 @@
 // Redraw the mechanism cards: node scripts/mechanisms/render.mjs
 // Writes data/mechanisms/<id>-light.webp, <id>-dark.webp and data/mechanisms/text.mjs.
+// Pass card ids to redraw only those pictures: node scripts/mechanisms/render.mjs alkene-hx
 // Needs Chrome or Chromium (CHROME_BIN), and draws with Arial or a font of the same width.
 import {execFileSync} from 'node:child_process';
 import {mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
@@ -20,7 +21,8 @@ writeFileSync(new URL('text.mjs', out), '// Written by scripts/mechanisms/render
 const browser = await startBrowser();
 try {
   const page = await browser.openPage();
-  for (const file of readdirSync(work).filter(name => name.endsWith('.svg'))) {
+  const only = process.argv.slice(2);
+  for (const file of readdirSync(work).filter(name => name.endsWith('.svg') && (!only.length || only.includes(name.replace(/-(light|dark)\.svg$/, ''))))) {
     const source = 'data:image/svg+xml;base64,' + readFileSync(join(work, file)).toString('base64');
     const image = await page.evaluate(`(async () => {
       const img = new Image(); img.src = ${JSON.stringify(source)}; await img.decode();

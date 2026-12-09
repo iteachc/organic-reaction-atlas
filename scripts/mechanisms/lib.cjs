@@ -13,7 +13,7 @@ function runs(s){const r=[];let i=0,last='';while(i<s.length){const ch=s[i];
 const tw=(s,z,b)=>runs(s).reduce((a,[t,m])=>a+[...t].reduce((q,c)=>q+(CW[c]||.556),0)*z*(m?.7:1),0)*(b?1.07:1);
 function pen(){const o=[];const g={C,o,
  text(s,x,y,z=27,col=C.ink,anchor='start',bold=false){const w=tw(s,z,bold);let X=anchor==='middle'?x-w/2:anchor==='end'?x-w:x;
-   let d=0,t='';for(const [q,m] of runs(s)){const want=m==='_'?z*.2:m==='^'?-z*.36:0;t+=`<tspan dy="${(want-d).toFixed(1)}"${m?` font-size="${z*.7}"`:''}>${esc(q)}</tspan>`;d=want;}
+   let d=0,t='';for(const [q,m] of runs(s)){const want=m==='_'?z*.2:m==='^'?-z*.36:0;t+=`<tspan dy="${(want-d).toFixed(1)}"${m?` font-size="${z*.7}"`:''}>${esc(q).replace(/I(?![a-z])/g,'<tspan font-family="Georgia, serif">I</tspan>')}</tspan>`;d=want;}
    o.push(`<text xml:space="preserve" x="${X.toFixed(1)}" y="${y}" font-size="${z}" fill="${col}"${bold?' font-weight="700"':''}>${t}</text>`);return w;},
  // atom or group whose bonded atom (f = first, l = last) sits on x,y
  at(x,y,s,al='f',col=C.ink,z=33){if(!s)return{x,y,l:0,r:0,h:0};const w=tw(s,z),m=al==='f'?s.match(/^[A-Z][a-z]?/)[0]:s.match(/[A-Z][a-z]?\d*$/)[0];
@@ -37,6 +37,13 @@ function pen(){const o=[];const g={C,o,
    const a=Math.atan2(q[1]-cy,q[0]-cx),H=15,bx=q[0]-H*.8*Math.cos(a),by=q[1]-H*.8*Math.sin(a);
    o.push(`<path d="M${p[0]} ${p[1]} Q${cx} ${cy} ${bx} ${by}" fill="none" stroke="${C.ar}" stroke-width="3.4" stroke-linecap="round"/>`);
    const w=7,hx=q[0]-H*Math.cos(a),hy=q[1]-H*Math.sin(a);o.push(`<path d="M${q[0]} ${q[1]} L${hx-w*Math.sin(a)} ${hy+w*Math.cos(a)} L${hx+w*Math.sin(a)} ${hy-w*Math.cos(a)}Z" fill="${C.ar}"/>`);},
+ // half-headed (fishhook) arrow for one-electron moves; side flips the barb
+ fh(p,q,bulge,side=1){const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),cx=(p[0]+q[0])/2+dy/L*bulge*2,cy=(p[1]+q[1])/2-dx/L*bulge*2;
+   const a=Math.atan2(q[1]-cy,q[0]-cx),H=14,bx=q[0]-H*.8*Math.cos(a),by=q[1]-H*.8*Math.sin(a);
+   o.push(`<path d="M${p[0]} ${p[1]} Q${cx} ${cy} ${bx} ${by}" fill="none" stroke="${C.ar}" stroke-width="3.4" stroke-linecap="round"/>`);
+   const w=9*side,hx=q[0]-H*Math.cos(a),hy=q[1]-H*Math.sin(a);o.push(`<path d="M${q[0]} ${q[1]} L${hx-w*Math.sin(a)} ${hy+w*Math.cos(a)} L${hx} ${hy}Z" fill="${C.ar}"/>`);},
+ // single unpaired electron next to atom a; returns the start point for a fishhook
+ rad(a,deg,d=24,col=C.ink){const t=deg*Math.PI/180;o.push(`<circle cx="${a.x+d*Math.cos(t)}" cy="${a.y+d*Math.sin(t)}" r="4.2" fill="${col}"/>`);return[a.x+(d+8)*Math.cos(t),a.y+(d+8)*Math.sin(t)];},
  rx(x1,y1,x2,y2){const a=Math.atan2(y2-y1,x2-x1),H=16;g.ln(x1,y1,x2-H*Math.cos(a),y2-H*Math.sin(a),C.ink,3.2);const hx=x2-H*Math.cos(a),hy=y2-H*Math.sin(a);
    o.push(`<path d="M${x2} ${y2} L${hx-8*Math.sin(a)} ${hy+8*Math.cos(a)} L${hx+8*Math.sin(a)} ${hy-8*Math.cos(a)}Z" fill="${C.ink}"/>`);},
  ring(cx,cy,dbl,r=55){const V=[...Array(6)].map((_,i)=>({x:cx+r*Math.cos((-90+60*i)*Math.PI/180),y:cy+r*Math.sin((-90+60*i)*Math.PI/180),l:0,r:0,h:0}));

@@ -45,10 +45,10 @@ figure('15_hbr_peroxide','Peroxide effect: radical addition of HBr','Example: pr
   const y=120,a=g.at(120,y,'H3C','l'),b=g.at(235,y,'CH'),c=g.at(360,y,'CH2');g.b(a,b);const m=g.b(b,c,2);
   const br=g.at(560,y,'Br','f',lg),p=g.rad(br,180,24,lg);
   g.fh([p[0],y-2],[366,y-27],-22);g.fh([m.x,m.y-9],[250,y-27],-10);g.fh([m.x+6,m.y-9],[350,y-29],8,-1);}},
- {h:'Propagation 2: the radical takes H from H–Br',H:240,cap:'The radical electron pairs with the H atom. The other electron of H–Br stays on Br, so a new Br• is made.',down:['','Br• is made again'],d(g){
+ {h:'Propagation 2: the radical takes H from H–Br',H:240,cap:'The radical electron and one electron of H–Br make the C–H bond. The other electron of H–Br stays on Br, so a new Br• is made.',down:['','Br• is made again'],d(g){
   const y=120,c1=g.at(120,y,'BrH2C','l'),c2=g.at(240,y,'CH'),p=g.rad(c2,-40,40);g.b(c1,c2);g.b(c2,g.at(240,y+80,'CH3'));
-  const h=g.at(420,y-45,'H'),br=g.at(530,y-45,'Br','f',lg),m=g.b(h,br);
-  g.fh([p[0]+3,p[1]],[402,y-62],10);g.fh([m.x,m.y-8],[530,y-72],12);}},
+  const h=g.at(420,y-45,'H'),br=g.at(560,y-45,'Br','f',lg),m=g.b(h,br);
+  g.fh([p[0]+3,p[1]],[402,y-62],10);g.fh([m.x+10,m.y-8],[560,y-72],12);g.fh([m.x-6,m.y-10],[442,y-68],-8);}},
  {end:1,h:'Product: 1-bromopropane',H:95,cap:'Br ends on the end carbon (anti-Markovnikov). The new Br• starts another round of propagation 1, so the chain goes on until two radicals meet.',d(g){
   const y=50,a=g.at(150,y,'BrH2C','l'),b=g.at(270,y,'CH2'),c=g.at(400,y,'CH3');g.b(a,b);g.b(b,c);}},
 ],'Br• adds to the end carbon, giving the more stable 2° radical, so Br ends up on the CH2 carbon.',['With HCl the H-abstraction step is usually too slow because the H–Cl bond is strong. With HI, I• tends to combine to form I2 instead of adding to the C=C. So the radical route is mainly seen with HBr.','Only a little peroxide is needed: it starts the chain, and each Br• made in propagation 2 goes on to react again.']);
@@ -59,12 +59,12 @@ figure('16_radical_halogenation','Radical chain: chlorination of methane','Examp
   g.fh([m.x-6,m.y-8],[a.x+4,y-26],-12);g.fh([m.x+6,m.y-8],[b.x-4,y-26],12);
   g.rx(360,y,420,y);g.text('light',390,y-18,24,mute,'middle');
   const c=g.at(490,y,'Cl','f',lg);g.rad(c,0,26,lg);g.text('+',555,y+12,33,ink,'middle');const e=g.at(620,y,'Cl','f',lg);g.rad(e,180,26,lg);}},
- {h:'Propagation 1: Cl• takes H from CH4',H:165,cap:'The Cl• electron pairs with one electron of the C–H bond. The other electron of that bond stays on carbon, giving the methyl radical •CH3.',down:['','HCl is made'],d(g){
+ {h:'Propagation 1: Cl• takes H from CH4',H:165,cap:'The Cl• electron and one electron of the C–H bond make the H–Cl bond. The other electron of the C–H bond stays on carbon, giving the methyl radical •CH3.',down:['','HCl is made'],d(g){
   const y=120,cl=g.at(90,y,'Cl','f',lg),p=g.rad(cl,0,26,lg),h=g.at(240,y,'H'),c=g.at(350,y,'CH3'),m=g.b(h,c);
-  g.fh([p[0],y-2],[222,y-24],14);g.fh([m.x,m.y-8],[348,y-28],10);}},
- {h:'Propagation 2: •CH3 takes Cl from Cl–Cl',H:165,cap:'The unpaired electron on carbon pairs with one electron of the Cl–Cl bond. The other electron stays on Cl, so a new Cl• is made.',down:['','Cl• is made again'],d(g){
+  g.fh([p[0],y-2],[222,y-24],14);g.fh([m.x+8,m.y-8],[348,y-28],10);g.fh([m.x-8,m.y-10],[258,y-28],-8);}},
+ {h:'Propagation 2: •CH3 takes Cl from Cl–Cl',H:165,cap:'The unpaired electron on carbon and one electron of the Cl–Cl bond make the C–Cl bond. The other electron stays on Cl, so a new Cl• is made.',down:['','Cl• is made again'],d(g){
   const y=120,c=g.at(130,y,'H3C','l'),p=g.rad(c,0,26),a=g.at(270,y,'Cl','f',lg),b=g.at(390,y,'Cl','f',lg),m=g.b(a,b,1,lg);
-  g.fh([p[0],y-2],[252,y-26],14);g.fh([m.x,m.y-8],[b.x,y-28],12);}},
+  g.fh([p[0],y-2],[252,y-26],14);g.fh([m.x+8,m.y-8],[b.x,y-28],12);g.fh([m.x-8,m.y-10],[292,y-28],-8);}},
  {h:'Termination: two radicals join',H:165,cap:'One example: two •CH3 combine and give ethane. Cl• + Cl• → Cl2 and •CH3 + Cl• → CH3Cl also end the chain.',down:['',''],d(g){
   const y=120,a=g.at(130,y,'H3C','l'),b=g.at(290,y,'CH3'),p=g.rad(a,0,26),q=g.rad(b,180,26);
   g.fh([p[0],y-2],[203,y-26],14);g.fh([q[0],y-2],[217,y-26],-14);
@@ -172,7 +172,7 @@ figure('22_esterification','Fischer esterification','Example: CH3COOH + C2H5OH, 
   const c=g.at(260,130,'C'),o=g.at(260,52,'O'),m=g.b(c,o,2);g.b(o,g.at(190,52,'H'));g.ch('+',284,24,lg);g.b(c,g.at(140,130,'H3C','l'));g.b(c,g.at(260,212,'OH'));
   const e=g.at(420,130,'O','f',nu);g.b(e,g.at(420,205,'H'),1,nu);g.b(e,g.at(540,130,'C2H5'),1,nu);
   g.ar(g.lp(e,180,26,nu),[284,122],-10);g.ar([m.x+9,m.y],[284,58],-16);}},
- {h:'Step 3: proton transfer (summarised)',H:265,cap:'One H^+ moves from the ethanol oxygen to an OH oxygen through the solvent, so no curved arrows are drawn. This turns an OH into OH2^+, a good leaving group.',down:['',''],d(g){
+ {h:'Step 3: proton transfer (summarised)',H:265,cap:'One H^+ moves from the ethanol oxygen to an OH oxygen in quick steps, so no curved arrows are drawn. This turns an OH into OH2^+, a good leaving group.',down:['',''],d(g){
   const y=127,c=g.at(160,y,'C');g.b(c,g.at(160,45,'OH'));g.b(c,g.at(80,y,'H3C','l'));g.b(c,g.at(250,y,'OH'));
   const o=g.at(160,y+82,'O');g.b(c,o);g.b(o,g.at(90,y+82,'H'));g.b(o,g.at(255,y+82,'C2H5'));g.ch('+',186,y+56,lg);
   g.rx(345,y,400,y);g.text('H^+ shifts',372,y-20,24,mute,'middle');
@@ -237,7 +237,7 @@ figure('25_snar','Nucleophilic aromatic substitution (S_NAr)','Example: 1-chloro
  {h:'Step 1 (slow): OH^− adds to the carbon bearing Cl',H:335,cap:'OH^− bonds to the ring carbon that carries Cl. The ring loses its aromaticity: the C=C π pair moves onto the next ring carbon as a lone pair.',down:['slow',''],d(g){
   const V=g.ring(200,150,[0,2,4],60);g.b(V[0],g.at(150,36,'Cl','f',lg));const n=g.at(200,265,'N');g.b(V[3],n);const oR=g.at(262,305,'O');g.b(n,oR,2);g.b(n,g.at(138,305,'O','f',nu));g.ch('+',226,246,lg);g.ch('−',116,288,nu);
   const o=g.at(470,50,'OH','f',nu);g.ch('−',470,18,nu);g.ar(g.lp(o,180,26,nu),[222,80],-16);g.ar([232,98],[266,116],10);}},
- {h:'The charge spreads onto the NO2 group',H:360,cap:'Resonance: curved arrows show the electron movement from the left form to the right form. The charge ends up on the two O atoms of NO2. This is only possible with NO2 ortho or para to the attacked carbon.',down:['',''],d(g){
+ {h:'The charge spreads onto the NO2 group',H:360,cap:'Resonance: curved arrows show the electron movement from the left form to the right form. The charge ends up on the two O atoms of NO2. This is only possible with an electron-withdrawing group such as NO2 ortho or para to the attacked carbon.',down:['',''],d(g){
   const a=meis(g,150,150,60,'carb'),V=a.V;g.ar(g.lp({x:V[1].x,y:V[1].y},-30,32,nu),[209,148],12);g.ch('−',240,84,nu);
   const mv=[(V[2].x+V[3].x)/2,(V[2].y+V[3].y)/2];g.ar([mv[0]+8,mv[1]+4],[157,232],12);g.ar([a.mR.x+8,a.mR.y-4],[232,290],10);
   meis(g,510,150,60,'nitro');g.text('↔',330,166,40,ink,'middle');}},
@@ -250,7 +250,7 @@ figure('25_snar','Nucleophilic aromatic substitution (S_NAr)','Example: 1-chloro
   const b=g.at(470,70,'OH','f',nu);g.ch('−',470,38,nu);g.ar(g.lp(b,180,26,nu),[308,62],-14);g.ar([m.x,m.y-9],[196,46],-14);}},
  {end:1,h:'Product: 4-nitrophenoxide ion',H:300,cap:'Adding acid (H^+) later gives 4-nitrophenol.',d(g){
   const V=g.ring(360,140,[0,2,4],50),o=g.at(360,35,'O','f',nu);g.b(V[0],o);g.ch('−',384,18,nu);const n=g.at(360,240,'N');g.b(V[3],n);g.b(n,g.at(415,280,'O'),2);g.b(n,g.at(305,280,'O','f',nu));g.ch('+',386,222,lg);g.ch('−',282,262,nu);}},
-],'Addition first (slow), then loss of Cl^−. NO2 at ortho or para holds the negative charge.',['An NO2 group ortho or para to Cl is needed, not meta: only then can the negative charge reach the O atoms of NO2. Chlorobenzene itself needs about 623 K and 300 atm (NCERT) because it has no such group.','Step 1 is usually the slow step, because it breaks the aromatic ring. There is no backside attack (S_N2) and no aryl cation (S_N1) here.']);
+],'Addition first (slow), then loss of Cl^−. An ortho or para electron-withdrawing group holds the negative charge.',['An electron-withdrawing group ortho or para to Cl can activate the ring. NO2 is the example here; cyano or carbonyl groups can work too. Only then can the negative charge be shared with that group, and a meta group cannot do this. Chlorobenzene itself needs about 623 K and 300 atm (NCERT).','Step 1 is usually the slow step, because it breaks the aromatic ring. There is no backside attack (S_N2) and no aryl cation (S_N1) here.']);
 
 figure('26_hofmann_bromamide','Hofmann bromamide degradation','Example: CH3CONH2 + Br2 + NaOH (aqueous)',[
  {h:'Step 1: OH^− removes an N–H proton',H:250,cap:'The N–H bond pair becomes a lone pair on N (the charge is shared with O).',down:['','H2O is made'],d(g){
@@ -275,7 +275,7 @@ figure('27_kolbe_schmitt','Kolbe–Schmitt reaction','Sodium phenoxide + CO2 (he
  {h:'Step 1: the ortho carbon attacks CO2',H:270,cap:'O^− pushes electrons into the ring, and the ortho carbon uses them to bond to the carbon of CO2. The C=O π pair goes to O.',down:['',''],d(g){
   const V=g.ring(260,195,[0,2,4]),o=g.at(260,60,'O','f',nu),m=g.b(V[0],o);g.ch('−',272,26,nu);g.ar(g.lp(o,180,26,nu),[m.x-7,m.y+4],-18);
   const c=g.at(450,120,'C'),u=g.at(450,34,'O'),d2=g.at(450,206,'O');const m2=g.b(c,u,2);g.b(c,d2,2);g.ar([287,150],[428,118],22);g.ar([m2.x+9,m2.y],[472,36],-16);}},
- {h:'Step 2: proton transfer restores aromaticity',H:285,cap:'The ring C–H proton moves to the oxygen in quick steps through the solvent, so no curved arrows are drawn. The ring is aromatic again.',down:['',''],d(g){
+ {h:'Step 2: proton transfer restores aromaticity',H:285,cap:'The ring C–H proton moves to the oxygen in quick steps, so no curved arrows are drawn. The ring is aromatic again.',down:['',''],d(g){
   const V=g.ring(95,200,[2,4],50);g.b(V[0],g.at(95,75,'O'),2);const c=g.at(205,135,'C');g.b(V[1],c);g.b(c,g.at(205,55,'O'),2);g.b(c,g.at(285,135,'O','f',nu));g.ch('−',310,110,nu);g.b(V[1],g.at(200,210,'H'));
   g.rx(325,200,385,200);g.text('H^+ shifts',355,180,24,mute,'middle');
   const W=g.ring(490,200,[0,2,4],50);g.b(W[0],g.at(490,75,'OH','f',nu));const c2=g.at(590,135,'C');g.b(W[1],c2);g.b(c2,g.at(590,55,'O'),2);g.b(c2,g.at(665,135,'O','f',nu));g.ch('−',688,110,nu);}},
@@ -284,7 +284,7 @@ figure('27_kolbe_schmitt','Kolbe–Schmitt reaction','Sodium phenoxide + CO2 (he
   g.at(500,120,'H^+','f',nu);g.ar(g.lp(o,0,26,nu),[480,112],12);}},
  {end:1,h:'Product: salicylic acid (2-hydroxybenzoic acid)',H:240,d(g){
   const W=g.ring(300,170,[0,2,4],50);g.b(W[0],g.at(300,65,'OH'));const c=g.at(405,115,'C');g.b(W[1],c);g.b(c,g.at(405,35,'O'),2);g.b(c,g.at(490,115,'OH'));}},
-],'Ring carbon attacks CO2; the product is the ortho acid.',['Sodium phenoxide mainly gives the ortho product. The small Na^+ ion is thought to hold CO2 close to the ortho carbon. Potassium phenoxide at higher temperature gives more para product (4-hydroxybenzoic acid).','The phenoxide ion is used, not phenol, because O^− makes the ring a much stronger nucleophile, and CO2 is only a weak electrophile.']);
+],'Simplified mechanism: the ring carbon attacks CO2; the product is the ortho acid.',['Sodium phenoxide mainly gives the ortho product. The small Na^+ ion is thought to hold CO2 close to the ortho carbon. Potassium phenoxide at higher temperature gives more para product (4-hydroxybenzoic acid).','The phenoxide ion is used, not phenol, because O^− makes the ring a much stronger nucleophile, and CO2 is only a weak electrophile.']);
 
 figure('28_diazotisation','Diazotisation of aniline','Example: C6H5NH2 + NaNO2 / HCl, 273–278 K',[
  {h:'Step 1: HNO2 is protonated',H:150,cap:'NaNO2 and HCl give nitrous acid, HNO2. The acid puts H^+ on its OH oxygen.',down:['fast',''],d(g){
@@ -296,7 +296,7 @@ figure('28_diazotisation','Diazotisation of aniline','Example: C6H5NH2 + NaNO2 /
   const V=g.ring(150,175,[0,2,4],50),a=g.at(150,80,'H2N','l',nu);g.b(V[0],a);
   const n=g.at(330,80,'N'),o=g.at(440,80,'O');tri(g,n,o);g.ch('+',466,54,lg);
   g.ar(g.lp(a,0,26,nu),[308,72],12);g.ar([385,66],[436,56],12);}},
- {h:'Step 4: proton transfers (summarised)',H:270,cap:'Two H^+ move from N to O through the solvent in quick steps, so no curved arrows are drawn. No atoms are lost.',down:['',''],d(g){
+ {h:'Step 4: proton transfers (summarised)',H:270,cap:'Two H^+ move from N to O in quick steps, so no curved arrows are drawn. No atoms are lost.',down:['',''],d(g){
   const y=60,a=g.at(110,y,'H5C6','l'),n=g.at(215,y,'NH2','f',nu);g.b(a,n);g.ch('+',240,y-26,nu);const n2=g.at(320,y,'N'),o=g.at(415,y,'O');g.b(n,n2);g.b(n2,o,2);
   g.rx(300,100,300,150);g.text('2 H^+ move from N to O',320,132,24,ink);
   const y2=215,b=g.at(110,y2,'H5C6','l'),m1=g.at(215,y2,'N'),m2=g.at(320,y2,'N'),w=g.at(430,y2,'OH2','f',lg);g.b(b,m1);g.b(m1,m2,2);g.b(m2,w);g.ch('+',456,y2-26,lg);}},
@@ -313,7 +313,7 @@ figure('29_carbylamine','Carbylamine reaction','Example: CH3NH2 + CHCl3 + alcoho
  {h:'Step 2: the amine N attacks :CCl2',H:235,cap:'The N lone pair bonds to the carbene carbon. The carbene’s own lone pair stays on C, so N becomes + and C becomes −.',down:['',''],d(g){
   const n=g.at(230,100,'N','f',nu);g.b(g.at(130,100,'H3C','l'),n);g.b(n,g.at(230,25,'H'));g.b(n,g.at(230,175,'H'));
   const c=g.at(420,150,'C','f',lg);g.b(c,g.at(360,205,'Cl','f',lg));g.b(c,g.at(480,205,'Cl','f',lg));g.lp(c,-60,26,lg);g.ar(g.lp(n,0,26,nu),[398,140],10);}},
- {h:'Step 3: proton transfer (summarised)',H:275,cap:'One H^+ moves from N to C through the solvent, so no curved arrows are drawn.',down:['',''],d(g){
+ {h:'Step 3: proton transfer (summarised)',H:275,cap:'One H^+ moves from N to C in quick steps, so no curved arrows are drawn.',down:['',''],d(g){
   const y=65,a=g.at(90,y,'H3C','l'),n=g.at(190,y,'NH2','f',nu),c=g.at(300,y,'CCl2');g.b(a,n);g.b(n,c);g.ch('+',216,y-26,nu);g.ch('−',276,y-22,nu);g.lp(c,-90,26);
   g.rx(300,105,300,150);g.text('H^+ moves from N to C',320,132,24,ink);
   const y2=215,b=g.at(90,y2,'H3C','l'),m=g.at(190,y2,'NH'),k=g.at(300,y2,'CHCl2');g.b(b,m);g.b(m,k);}},

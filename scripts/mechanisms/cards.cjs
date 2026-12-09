@@ -99,7 +99,7 @@ figure('8_reimer_tiemann','Reimer–Tiemann reaction','Phenol + CHCl3 + aqueous 
   let V=g.ring(125,160,[0,2,4],50);g.b(V[0],g.at(125,48,'O'));g.ch('−',152,30);g.b(V[1],g.at(215,105,'CHCl2','f',nu));
   g.rx(330,160,420,160);g.text('2 OH^−',375,146,26,ink,'middle');g.text('− 2Cl^−',375,195,24,ink,'middle');
   V=g.ring(480,160,[0,2,4],50);g.b(V[0],g.at(480,48,'O'));g.ch('−',507,30);g.b(V[1],g.at(565,105,'CH(OH)2','f',nu));}},
- {h:'Step 6: the gem-diol loses water',H:250,cap:'The circled OH and H leave together as H2O, and C=O forms. So the aldehyde O comes from OH^−, not from CHCl3. (In base, one O–H first loses H^+, then OH^− leaves.)',down:['H3O^+',''],d(g){
+ {h:'Step 6: net loss of water',H:250,cap:'The circled OH and H leave together as H2O, and C=O forms. So the aldehyde O comes from OH^−, not from CHCl3. (In base, one O–H first loses H^+, then OH^− leaves.)',down:['H3O^+',''],d(g){
   let V=g.ring(115,170,[0,2,4],48);g.b(V[0],g.at(115,52,'O'));g.ch('−',141,34);
   const c=g.at(222,110,'C');g.b(V[1],c);g.b(c,g.at(222,28,'OH','f',nu));g.b(c,g.at(312,110,'OH','f',nu));g.b(c,g.at(222,192,'H'));
   const ring=(x,y,rx,ry)=>g.o.push(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="${C.ar}" stroke-width="3" stroke-dasharray="7 6"/>`);

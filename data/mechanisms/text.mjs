@@ -233,7 +233,7 @@ export const mechanismText = {
     "Each Cl is swapped for OH. Two OH on one carbon is a gem-diol, which is unstable."
    ],
    [
-    "Step 6: the gem-diol loses water",
+    "Step 6: net loss of water",
     "The circled OH and H leave together as H2O, and C=O forms. So the aldehyde O comes from OH⁻, not from CHCl3. (In base, one O–H first loses H⁺, then OH⁻ leaves.)"
    ],
    [
@@ -435,7 +435,7 @@ export const mechanismText = {
    ],
    [
     "Propagation 2: the radical takes H from H–Br",
-    "The radical electron pairs with the H atom. The other electron of H–Br stays on Br, so a new Br• is made."
+    "The radical electron and one electron of H–Br make the C–H bond. The other electron of H–Br stays on Br, so a new Br• is made."
    ],
    [
     "Product: 1-bromopropane",
@@ -451,7 +451,7 @@ export const mechanismText = {
  "radical-halogenation": {
   "title": "Radical chain: chlorination of methane",
   "example": "Example: CH4 + Cl2, light (UV)",
-  "height": 2569,
+  "height": 2603,
   "steps": [
    [
     "Initiation: light splits Cl–Cl",
@@ -459,11 +459,11 @@ export const mechanismText = {
    ],
    [
     "Propagation 1: Cl• takes H from CH4",
-    "The Cl• electron pairs with one electron of the C–H bond. The other electron of that bond stays on carbon, giving the methyl radical •CH3."
+    "The Cl• electron and one electron of the C–H bond make the H–Cl bond. The other electron of the C–H bond stays on carbon, giving the methyl radical •CH3."
    ],
    [
     "Propagation 2: •CH3 takes Cl from Cl–Cl",
-    "The unpaired electron on carbon pairs with one electron of the Cl–Cl bond. The other electron stays on Cl, so a new Cl• is made."
+    "The unpaired electron on carbon and one electron of the Cl–Cl bond make the C–Cl bond. The other electron stays on Cl, so a new Cl• is made."
    ],
    [
     "Termination: two radicals join",
@@ -640,7 +640,7 @@ export const mechanismText = {
    ],
    [
     "Step 3: proton transfer (summarised)",
-    "One H⁺ moves from the ethanol oxygen to an OH oxygen through the solvent, so no curved arrows are drawn. This turns an OH into OH2⁺, a good leaving group."
+    "One H⁺ moves from the ethanol oxygen to an OH oxygen in quick steps, so no curved arrows are drawn. This turns an OH into OH2⁺, a good leaving group."
    ],
    [
     "Step 4: water leaves",
@@ -729,7 +729,7 @@ export const mechanismText = {
  "snar": {
   "title": "Nucleophilic aromatic substitution (SNAr)",
   "example": "Example: 1-chloro-4-nitrobenzene + OH⁻ (aqueous NaOH, heat)",
-  "height": 3613,
+  "height": 3681,
   "steps": [
    [
     "Step 1 (slow): OH⁻ adds to the carbon bearing Cl",
@@ -737,7 +737,7 @@ export const mechanismText = {
    ],
    [
     "The charge spreads onto the NO2 group",
-    "Resonance: curved arrows show the electron movement from the left form to the right form. The charge ends up on the two O atoms of NO2. This is only possible with NO2 ortho or para to the attacked carbon."
+    "Resonance: curved arrows show the electron movement from the left form to the right form. The charge ends up on the two O atoms of NO2. This is only possible with an electron-withdrawing group such as NO2 ortho or para to the attacked carbon."
    ],
    [
     "Step 2 (fast): Cl⁻ leaves",
@@ -752,9 +752,9 @@ export const mechanismText = {
     "Adding acid (H⁺) later gives 4-nitrophenol."
    ]
   ],
-  "key": "Addition first (slow), then loss of Cl⁻. NO2 at ortho or para holds the negative charge.",
+  "key": "Addition first (slow), then loss of Cl⁻. An ortho or para electron-withdrawing group holds the negative charge.",
   "beyond": [
-   "An NO2 group ortho or para to Cl is needed, not meta: only then can the negative charge reach the O atoms of NO2. Chlorobenzene itself needs about 623 K and 300 atm (NCERT) because it has no such group.",
+   "An electron-withdrawing group ortho or para to Cl can activate the ring. NO2 is the example here; cyano or carbonyl groups can work too. Only then can the negative charge be shared with that group, and a meta group cannot do this. Chlorobenzene itself needs about 623 K and 300 atm (NCERT).",
    "Step 1 is usually the slow step, because it breaks the aromatic ring. There is no backside attack (SN​2) and no aryl cation (SN​1) here."
   ]
  },
@@ -805,7 +805,7 @@ export const mechanismText = {
    ],
    [
     "Step 2: proton transfer restores aromaticity",
-    "The ring C–H proton moves to the oxygen in quick steps through the solvent, so no curved arrows are drawn. The ring is aromatic again."
+    "The ring C–H proton moves to the oxygen in quick steps, so no curved arrows are drawn. The ring is aromatic again."
    ],
    [
     "Step 3: acid protonates the carboxylate",
@@ -816,7 +816,7 @@ export const mechanismText = {
     ""
    ]
   ],
-  "key": "Ring carbon attacks CO2; the product is the ortho acid.",
+  "key": "Simplified mechanism: the ring carbon attacks CO2; the product is the ortho acid.",
   "beyond": [
    "Sodium phenoxide mainly gives the ortho product. The small Na⁺ ion is thought to hold CO2 close to the ortho carbon. Potassium phenoxide at higher temperature gives more para product (4-hydroxybenzoic acid).",
    "The phenoxide ion is used, not phenol, because O⁻ makes the ring a much stronger nucleophile, and CO2 is only a weak electrophile."
@@ -825,7 +825,7 @@ export const mechanismText = {
  "diazotisation": {
   "title": "Diazotisation of aniline",
   "example": "Example: C6H5NH2 + NaNO2 / HCl, 273–278 K",
-  "height": 2974,
+  "height": 2940,
   "steps": [
    [
     "Step 1: HNO2 is protonated",
@@ -841,7 +841,7 @@ export const mechanismText = {
    ],
    [
     "Step 4: proton transfers (summarised)",
-    "Two H⁺ move from N to O through the solvent in quick steps, so no curved arrows are drawn. No atoms are lost."
+    "Two H⁺ move from N to O in quick steps, so no curved arrows are drawn. No atoms are lost."
    ],
    [
     "Step 5: water leaves",
@@ -873,7 +873,7 @@ export const mechanismText = {
    ],
    [
     "Step 3: proton transfer (summarised)",
-    "One H⁺ moves from N to C through the solvent, so no curved arrows are drawn."
+    "One H⁺ moves from N to C in quick steps, so no curved arrows are drawn."
    ],
    [
     "Step 4: base removes HCl",

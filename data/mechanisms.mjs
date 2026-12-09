@@ -113,7 +113,7 @@ export const mechanisms = [
   {id: 'carbylamine', approved: false, reactions: [172, 173],
     scope: 'The drawing uses methylamine. Aniline follows the same steps.',
     ncert: {chapter: 9, pages: 'p. 271 (reaction)', pdfPage: 13},
-    reference: ['OpenStax Organic Chemistry §8.9 (dichlorocarbene)', 'https://openstax.org/books/organic-chemistry/pages/8-9-addition-of-carbenes-to-alkenes-cyclopropane-synthesis']},
+    reference: ['Hofmann carbylamine reaction, Organic Syntheses (1976)', 'https://doi.org/10.15227/orgsyn.055.0096']},
   {id: 'hvz', approved: false, reactions: [155],
     ncert: {chapter: 8, pages: 'p. 253 (reaction)', pdfPage: 27},
     reference: openStax('22.4', '22-4-alpha-bromination-of-carboxylic-acids')},

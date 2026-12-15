@@ -21,7 +21,7 @@ const derivatives=[
  ['52_hydrazone','Hydrazone formation','hydrazine','NH2','Ethanal hydrazone','CH3CH=NNH2','The N–N bond survives condensation.','Hydrazine has two reactive ends. A second carbonyl molecule can react at the remaining NH2 to give an azine.'],
  ['53_phenylhydrazone','Phenylhydrazone formation','phenylhydrazine','NHC6H5','Ethanal phenylhydrazone','CH3CH=NNHC6H5','The terminal NH2 supplies the imine nitrogen.','The other nitrogen is attached to the phenyl ring. Delocalisation into the ring reduces its nucleophilicity.'],
  ['54_dnph','The 2,4-DNPH test','2,4-dinitrophenylhydrazine','NHAr','2,4-Dinitrophenylhydrazone','CH3CH=NNHAr','Ar is the 2,4-dinitrophenyl group.','A coloured precipitate supports the presence of an aldehyde or ketone. Its colour alone cannot distinguish the two classes.'],
- ['55_semicarbazone','Semicarbazone formation','semicarbazide','NHCONH2','Ethanal semicarbazone','CH3CH=NNHCONH2','The terminal hydrazine nitrogen attacks.','The NH2 attached directly to C=O is amide-like. Its lone pair is delocalised into the carbonyl.']
+ ['55_semicarbazone','Semicarbazone formation','semicarbazide','NHCONH2','Ethanal semicarbazone','CH3CH=NNHCONH2','The terminal hydrazine nitrogen attacks.','Both N atoms bonded directly to the carbonyl carbon delocalise their lone pairs into C=O. The terminal NH2 has the available lone pair and attacks.']
 ];
 for(const [id,title,reagent,r,name,product,key,extra] of derivatives){
  const label=r==='NHAr'?'Acidic medium':'Mild acid catalysis';
@@ -38,7 +38,7 @@ for(const [id,title,reagent,r,name,product,key,extra] of derivatives){
  addNu(g,n,false,false);
  }),
  step('Proton transfers in solution','One N–H proton is removed and the alkoxide is protonated. The neutral addition product has OH and NH on the same carbon.',142,formula('CH3CH(O^−)–NH2^+–'+r,'Neutral product shown below')),
- step('Prepare the leaving group','Acid protonates OH. These proton transfers are summarised. Water can now leave.',146,formula('CH3CH(OH)–NH–'+r,'Protonate the OH group'),['H3O^+','− H2O']),
+ step('Prepare the leaving group','Acid protonates OH. These proton transfers are summarised. Water can now leave.',146,formula('CH3CH(OH)–NH–'+r,'Protonate the OH group'),['H3O^+','']),
  step('Water leaves as C=N forms','The N lone pair forms the π bond as the C–O bond pair goes to oxygen.',266,g=>{
  const c=g.at(313,140,'C'),n=g.at(442,140,'N','f',nu),o=g.at(313,48,'OH2','f',lg);
  g.b(g.at(195,140,'H3C','l'),c);g.b(c,g.at(313,229,'H'));const co=g.b(c,o),cn=g.b(c,n);g.ch('+',290,25,lg);
@@ -72,7 +72,7 @@ add('56_hemiacetal','Hemiacetal formation','Ethanal + methanol, acid catalyst',[
  const c=g.at(245,148,'C'),o=g.at(245,53,'O'),h=g.at(397,53,'H'),w=g.at(520,53,'OH2');
  g.b(g.at(121,148,'H3C','l'),c);g.b(c,g.at(353,148,'H'));g.b(c,o,2);g.ch('+',544,27);const m=g.b(h,w);
  g.ar(g.lp(o,0),[377,51],22);g.ar([m.x,58],[512,75],-18);
- },['','− H2O']),
+ },['H3O^+','']),
  step('Methanol attacks','The methanol oxygen forms a C–O bond. The carbonyl π pair moves onto the protonated oxygen.',265,g=>{
  const o=g.at(193,142,'O','f',nu);g.b(g.at(97,142,'H3C','l'),o);g.b(o,g.at(193,224,'H'));addNu(g,o,false,true);
  }),
@@ -84,14 +84,14 @@ add('56_hemiacetal','Hemiacetal formation','Ethanal + methanol, acid catalyst',[
  answer('Hemiacetal','CH3CH(OH)OCH3','OH and OCH3 are both bonded to the former carbonyl carbon.')
  ],'A hemiacetal has OH and OR on the same carbon.','This addition is reversible. A simple open-chain hemiacetal is often present only in equilibrium.');
 add('57_acetal','From hemiacetal to acetal','CH3CH(OH)OCH3 + methanol, acid catalyst',[
- step('Protonate the OH group','Protonation converts OH into a water leaving group. The methoxy group stays attached.',110,formula('CH3CH(OH)OCH3  +  H3O^+'),['','− H2O']),
+ step('Protonate the OH group','Protonation converts OH into a water leaving group. The methoxy group stays attached.',110,formula('CH3CH(OH)OCH3'),['H3O^+','']),
  step('Expel water','A lone pair on the methoxy oxygen helps water leave. The oxocarbenium ion is shown in one resonance form.',234,g=>splitWater(g),['','− H2O']),
  step('A second methanol attacks','The new C–O bond forms as the π pair returns to the original methoxy oxygen.',256,g=>oxoniumAttack(g,false)),
  step('Regenerate the acid','Water removes H from the incoming oxygen. This proton transfer is summarised.',102,formula('CH3CH(OCH3)–O^+(H)CH3'),['H2O','H3O^+ forms']),
  answer('Dimethyl acetal of ethanal','CH3CH(OCH3)2  +  H2O','Both methoxy groups are attached to the same carbon.')
  ],'Removing water favours acetal formation.','The acetal can protect an aldehyde during many reactions under basic conditions.');
 add('58_acetal-hydrolysis','Acetal hydrolysis','CH3CH(OCH3)2 + H2O, acid catalyst',[
- step('Protonate one methoxy oxygen','Acid makes the first methoxy group a neutral methanol leaving group.',98,formula('CH3CH(OCH3)2  +  H3O^+'),['','− H2O']),
+ step('Protonate one methoxy oxygen','Acid makes the first methoxy group a neutral methanol leaving group.',98,formula('CH3CH(OCH3)2'),['H3O^+','']),
  step('The first methanol leaves','The remaining oxygen donates a lone pair to form an oxocarbenium ion.',228,g=>splitWater(g,true),['','− CH3OH']),
  step('Water adds','Water attacks the carbon of the oxocarbenium ion. Its oxygen becomes the new OH after deprotonation.',255,g=>oxoniumAttack(g,true)),
  step('Convert the hemiacetal into a carbonyl','After proton transfers, the remaining methoxy oxygen is protonated. The OH lone pair forms C=O as methanol leaves.',235,g=>{
@@ -142,7 +142,7 @@ for(const methyl of [false,true]){
  const enol=methyl?'CH2=C(OH)CH3':'CH2=CHOH';
  add(methyl?'63_propyne-enol':'62_ethyne-enol',methyl?'Propyne to propanone':'Ethyne to ethanal','Enol stage of hydration with HgSO4 and dilute H2SO4',[
  step('Start with the enol','The mercury-catalysed hydration steps are summarised. Water adds across the triple bond and gives an enol.',142,formula((methyl?'CH3C≡CH':'HC≡CH')+'  +  H2O  →  '+enol,'The OH group is on a double-bond carbon.')),
- step('Protonate the terminal CH2','The C=C pair takes H from hydronium. An oxygen lone pair forms C=O. Water leaves the proton donor.',282,g=>{
+ step('Protonate the terminal CH2','The C=C pair takes H from hydronium. An oxygen lone pair forms C=O. The hydronium ion becomes water.',282,g=>{
  const a=g.at(284,182,'H2C','l'),c=g.at(445,182,methyl?'C':'CH'),o=g.at(445,62,'OH','f',nu),h=g.at(239,66,'H'),w=g.at(105,66,'H2O','l');
  const p=multipleBond(g,a,c,2),q=g.b(c,o),v=g.b(w,h);g.ch('+',107,33);
  if(methyl)g.b(c,g.at(567,182,'CH3'));
@@ -155,7 +155,7 @@ for(const methyl of [false,true]){
  const m=g.b(o,h);g.ar(g.lp(w,180),[411,53],-21);g.ar([m.x,60],[295,76],19);
  },['','H3O^+ forms']),
  answer(methyl?'Propanone':'Ethanal',methyl?'CH3COCH3':'CH3CHO','The enol and the carbonyl compound have the same molecular formula.')
- ],'Keto–enol tautomerisation moves H and shifts a π bond.','The proton transfers involve the solution. A direct intramolecular hydrogen jump is unnecessary.');
+ ],'Keto–enol tautomerisation moves H and shifts a π bond.','The net H shift occurs by two proton transfers through the solvent. The H added to carbon can be different from the H removed from oxygen.');
 }
 add('64_acetylide','Removing a terminal alkyne proton','Propyne + NaNH2 in liquid ammonia',[
  step('Amide ion takes the terminal H','The N lone pair forms an N–H bond. The C–H pair remains on the terminal carbon.',191,g=>{

@@ -1074,7 +1074,7 @@ export const mechanismText = {
  "semicarbazone": {
   "title": "Semicarbazone formation",
   "example": "Ethanal + semicarbazide • Mild acid catalysis",
-  "height": 2907,
+  "height": 2973,
   "steps": [
    [
     "The nitrogen lone pair attacks",
@@ -1103,7 +1103,7 @@ export const mechanismText = {
   ],
   "key": "The terminal hydrazine nitrogen attacks.",
   "beyond": [
-   "The NH2 attached directly to C=O is amide-like. Its lone pair is delocalised into the carbonyl."
+   "Both N atoms bonded directly to the carbonyl carbon delocalise their lone pairs into C=O. The terminal NH2 has the available lone pair and attacks."
   ]
  },
  "hemiacetal": {
@@ -1275,7 +1275,7 @@ export const mechanismText = {
  "ethyne-enol": {
   "title": "Ethyne to ethanal",
   "example": "Enol stage of hydration with HgSO4 and dilute H2SO4",
-  "height": 1993,
+  "height": 2060,
   "steps": [
    [
     "Start with the enol",
@@ -1283,7 +1283,7 @@ export const mechanismText = {
    ],
    [
     "Protonate the terminal CH2",
-    "The C=C pair takes H from hydronium. An oxygen lone pair forms C=O. Water leaves the proton donor."
+    "The C=C pair takes H from hydronium. An oxygen lone pair forms C=O. The hydronium ion becomes water."
    ],
    [
     "Water removes the O–H proton",
@@ -1296,13 +1296,13 @@ export const mechanismText = {
   ],
   "key": "Keto–enol tautomerisation moves H and shifts a π bond.",
   "beyond": [
-   "The proton transfers involve the solution. A direct intramolecular hydrogen jump is unnecessary."
+   "The net H shift occurs by two proton transfers through the solvent. The H added to carbon can be different from the H removed from oxygen."
   ]
  },
  "propyne-enol": {
   "title": "Propyne to propanone",
   "example": "Enol stage of hydration with HgSO4 and dilute H2SO4",
-  "height": 1993,
+  "height": 2060,
   "steps": [
    [
     "Start with the enol",
@@ -1310,7 +1310,7 @@ export const mechanismText = {
    ],
    [
     "Protonate the terminal CH2",
-    "The C=C pair takes H from hydronium. An oxygen lone pair forms C=O. Water leaves the proton donor."
+    "The C=C pair takes H from hydronium. An oxygen lone pair forms C=O. The hydronium ion becomes water."
    ],
    [
     "Water removes the O–H proton",
@@ -1323,7 +1323,7 @@ export const mechanismText = {
   ],
   "key": "Keto–enol tautomerisation moves H and shifts a π bond.",
   "beyond": [
-   "The proton transfers involve the solution. A direct intramolecular hydrogen jump is unnecessary."
+   "The net H shift occurs by two proton transfers through the solvent. The H added to carbon can be different from the H removed from oxygen."
   ]
  },
  "acetylide": {

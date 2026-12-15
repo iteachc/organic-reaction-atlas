@@ -1094,7 +1094,7 @@ export const mechanismText = {
  "phenol-recovery": {
   "title": "Recovering phenol",
   "example": "Sodium phenoxide + dilute acid",
-  "height": 1031,
+  "height": 1064,
   "steps": [
    [
     "Follow the proton",
@@ -1107,7 +1107,7 @@ export const mechanismText = {
   ],
   "key": "Acidification regenerates neutral phenol.",
   "beyond": [
-   "The equilibrium depends on pH. Well below the pKa of phenol, the neutral form predominates."
+   "The equilibrium depends on pH. At a pH well below the pKa of phenol (about 10), the neutral form predominates."
   ]
  },
  "amine-salt": {

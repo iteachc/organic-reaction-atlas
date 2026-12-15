@@ -67,7 +67,7 @@ card('37_anisole-cleavage','Cleaving anisole with HI','Anisole + hot HI',[
  result('Phenol and methyl iodide','C6H5OH  +  CH3I','The original ether oxygen stays with the ring.')],'Find the carbon accessible to S_N2 attack.','In the Williamson synthesis of anisole, phenoxide attacks the same methyl carbon in methyl iodide.');
 const acidCards=[
  ['38_phenoxide','Making phenoxide','Phenol + aqueous NaOH','HO','O','C6H5',true,false,'Phenoxide','C6H5O^−  +  H2O','Hydroxide takes the phenolic H. The O–H pair remains on the oxygen bonded to the ring.','The phenoxide charge is shared with the ring.','Ethanol gives very little ethoxide with aqueous NaOH. Its conjugate base lacks this resonance stabilisation.'],
- ['39_phenol-recovery','Recovering phenol','Sodium phenoxide + dilute acid','C6H5O','OH2','',true,true,'Phenol','C6H5OH  +  H2O','Phenoxide takes a proton from hydronium. The O–H pair returns to the water oxygen.','Acidification regenerates neutral phenol.','The equilibrium depends on pH. Well below the pKa of phenol, the neutral form predominates.'],
+ ['39_phenol-recovery','Recovering phenol','Sodium phenoxide + dilute acid','C6H5O','OH2','',true,true,'Phenol','C6H5OH  +  H2O','Phenoxide takes a proton from hydronium. The O–H pair returns to the water oxygen.','Acidification regenerates neutral phenol.','The equilibrium depends on pH. At a pH well below the pKa of phenol (about 10), the neutral form predominates.'],
  ['40_amine-salt','Protonating an amine','Ethylamine + dilute hydrochloric acid','C2H5NH2','OH2','',false,true,'Ethylammonium ion','C2H5NH3^+  +  H2O','Nitrogen donates its lone pair to H. The hydronium O–H pair returns to oxygen.','A fourth bond gives N a positive charge. Water surrounds and stabilises the ion.','Ethylamine already dissolves in water. Protonation helps extract less soluble amines into aqueous acid.'],
  ['41_free-amine','Recovering a free amine','Ethylammonium chloride + aqueous NaOH','HO','NH2','C2H5',true,true,'Ethylamine','H2O  +  C2H5NH2','Hydroxide takes one N-bound H. The N–H bond pair returns to nitrogen.','The free amine regains its lone pair.','A quaternary ammonium ion has no N–H bond, so this method cannot regenerate a tertiary amine from it.']
 ];
@@ -80,7 +80,7 @@ card('42_grignard-quench','Why Grignard reagents need dry ether','Methylmagnesiu
  const m=g.b(g.at(105,115,'BrMg','l'),g.at(246,115,'CH3','f',nu)),v=g.b(g.at(412,115,'H'),g.at(550,115,'OH','f',lg));
  g.ar([m.x,109],[400,96],58);g.ar([v.x,109],[543,92],22);
  }),
- result('Methane','CH4  +  MgBrOH','The hydroxide associates with magnesium. The organic group has gained H.')],'Water consumes the reagent before C–C bond formation.','D2O gives CH3D instead. This labels the carbon that was bonded to magnesium.');
+ result('Methane','CH4  +  Mg(OH)Br','The hydroxide associates with magnesium. The organic group has gained H.')],'Water consumes the reagent before C–C bond formation.','D2O gives CH3D instead. This labels the carbon that was bonded to magnesium.');
 card('43_grignard-co2','Adding one carbon with CO2','CH3MgBr + dry ice in dry ether, then acid',[
  panel('Make a new carbon–carbon bond','The C–Mg pair attacks the central carbon. One C=O pair moves to oxygen.',g=>{
  const m=g.b(g.at(114,144,'BrMg','l'),g.at(234,144,'CH3','f',nu)),c=g.at(434,144,'C'),v=g.b(c,g.at(434,46,'O'),2);

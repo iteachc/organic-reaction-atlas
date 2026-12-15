@@ -144,7 +144,8 @@ figure('12_neighbouring_br','Neighbouring bromine participation','Example: (2S,3
   const b=g.at(310,130),a=g.at(430,130);g.b(b,g.at(295,45,'Br','f',nu),1,nu);g.b(b,a);g.b(b,g.at(232,185,'H3C','l'),'w');g.b(b,g.at(222,123,'H'),'h');g.b(a,g.at(445,217,'Br','f',lg),1,lg);g.b(a,g.at(512,167,'H'),'w');g.b(a,g.at(508,97,'CH3'),'h');}},
 ],'Retention = two S_N2-type inversions, one after the other',['This is neighbouring group participation. Intramolecular attack can speed up substitution by holding the attacking group close to the reaction centre.','Other groups that do this: –S–R, –O^−, –COO^−, –I.','For the backside attack shown here, the participating Br must approach opposite the leaving group.']);
 
-require('./cards2.cjs');
 require('./cards4.cjs');
+
+require('./cards2.cjs');
 
 if(process.env.TEXT)require('fs').writeFileSync(process.env.TEXT,JSON.stringify(cards));

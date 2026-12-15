@@ -1010,19 +1010,19 @@ export const mechanismText = {
  "ammonolysis": {
   "title": "Ammonolysis of a haloalkane",
   "example": "Bromoethane + excess alcoholic ammonia",
-  "height": 1480,
+  "height": 1548,
   "steps": [
    [
     "Ammonia attacks carbon",
     "The N lone pair makes a fourth bond. Nitrogen now carries a positive charge and Br⁻ leaves."
    ],
    [
-    "A second ammonia takes H⁺",
-    "The N–H bond pair stays on the ethylammonium nitrogen. Br⁻ is a spectator here."
+    "Proton exchange in excess ammonia",
+    "A second NH3 can take H⁺ from ethylammonium. The N–H pair returns to the ethylamine nitrogen. This step is reversible. Br⁻ is a spectator."
    ],
    [
-    "Ethylamine after basic workup",
-    "The equation shows proton transfer to ammonia. Basic workup releases free amine from remaining ammonium salts."
+    "Ethylamine and ammonium bromide",
+    "These species are in equilibrium with ethylammonium bromide and ammonia. A later NaOH workup releases free ethylamine from its salt."
    ]
   ],
   "key": "Excess ammonia favours the primary amine.",
@@ -1111,9 +1111,9 @@ export const mechanismText = {
   ]
  },
  "amine-salt": {
-  "title": "Why amines dissolve in acid",
+  "title": "Protonating an amine",
   "example": "Ethylamine + dilute hydrochloric acid",
-  "height": 1031,
+  "height": 1099,
   "steps": [
    [
     "Follow the proton",
@@ -1124,9 +1124,9 @@ export const mechanismText = {
     "Only the reacting species are shown. Spectator ions remain in solution."
    ]
   ],
-  "key": "A fourth bond gives nitrogen a positive charge.",
+  "key": "A fourth bond gives N a positive charge. Water surrounds and stabilises the ion.",
   "beyond": [
-   "This proton transfer helps separate an amine from a neutral organic compound by extraction."
+   "Ethylamine already dissolves in water. Protonation helps extract less soluble amines into aqueous acid."
   ]
  },
  "free-amine": {
@@ -1193,15 +1193,15 @@ export const mechanismText = {
  "bisulfite": {
   "title": "Bisulfite addition",
   "example": "Ethanal + aqueous sodium hydrogensulfite",
-  "height": 1540,
+  "height": 1697,
   "steps": [
    [
     "Sulfur attacks carbonyl carbon",
-    "Sulfur donates its lone pair. The C=O pair moves onto oxygen. One resonance form of HSO3⁻ is shown."
+    "Sulfur donates its lone pair. The C=O pair moves onto oxygen. This reversible addition is shown using HSO3⁻."
    ],
    [
     "Proton transfer in water",
-    "The alkoxide gains H and the sulfur-bound OH loses H. The drawing summarises solvent-assisted proton transfer."
+    "The alkoxide gains H and the sulfur-bound OH loses H. The intermediate has two negative charges and one positive charge. Proton transfer in water is summarised."
    ],
    [
     "Hydroxysulfonate",

@@ -60,7 +60,12 @@ function figure(name,title,sub,steps,foot,extra){const g=pen();let y=56;
     let yy=y+38;for(const l of hs){g.text(l,44,yy,28,C.head,'start',true);yy+=34;}
     const top=y+(hs.length?14+hs.length*34:10);g.o.push(`<g transform="translate(0 ${top})">`);s.d(g);g.o.push('</g>');
     yy=top+s.H+24;for(const l of caps){g.text(l,44,yy,27,C.ink);yy+=34;}
-    y+=H;if(s.down){g.rx(360,y+8,360,y+62);if(s.down[0])g.text(s.down[0],340,y+44,27,C.ink,'end');if(s.down[1])g.text(s.down[1],382,y+44,27,C.ink);y+=70;}else y+=14;});
+    y+=H;if(s.down){
+      if(s.reversible){
+        g.ln(352,y+10,352,y+60);g.ln(352,y+60,341,y+44);
+        g.ln(368,y+60,368,y+10);g.ln(368,y+10,379,y+26);
+      }else g.rx(360,y+8,360,y+62);
+      if(s.down[0])g.text(s.down[0],340,y+44,27,C.ink,'end');if(s.down[1])g.text(s.down[1],382,y+44,27,C.ink);y+=70;}else y+=14;});
   if(foot)for(const l of wrap(foot,27,650)){y+=30;g.text(l,360,y,27,C.head,'middle',true);y+=5;}
   if(extra){y+=26;const L=extra.map(t=>wrap(t,26,600));const H=58+L.reduce((a,l)=>a+l.length*33+8,0);
     g.o.push(`<rect x="20" y="${y}" width="680" height="${H}" rx="14" fill="${C.gold}" stroke="${C.goldRule}" stroke-width="2"/>`);g.text('Beyond NCERT',44,y+37,27,C.goldInk,'start',true);

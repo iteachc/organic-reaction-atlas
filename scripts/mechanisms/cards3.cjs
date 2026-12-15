@@ -38,7 +38,7 @@ card('31_williamson','Williamson ether synthesis','Sodium phenoxide + methyl iod
  const o=g.at(301,73,'O','f',nu);g.b(phenyl(g,165,99),o);g.b(o,g.at(405,73,'CH3'),1,nu);g.text('+   I^−',530,85,34,lg);
  }}],'Use the methyl or primary partner as the halide.','Reversing the partners fails. In iodobenzene the carbon bearing I is part of the aromatic ring and cannot undergo ordinary S_N2 attack.');
 card('32_finkelstein','Finkelstein exchange','Bromoethane + sodium iodide in dry acetone',[
- panel('Iodide displaces bromide','I^− attacks the CH2 bearing Br. Bond formation and departure of Br^− occur together.',g=>attack(g,'I','CH2CH3','Br'),250),
+ panel('Iodide displaces bromide','I^− attacks the CH2 bearing Br. Bond formation and departure of Br^− occur together.',g=>{g.text('Na^+',115,133,33,ink,'middle');attack(g,'I','CH2CH3','Br')},250),
  result('The salt separates','CH3CH2I  +  NaBr(s)','Sodium bromide precipitates in dry acetone. Removing bromide favours the forward reaction.')],'The solvent helps drive this reversible exchange.','A stereocentre at the reacting carbon would invert. The CH2 in bromoethane has two identical H atoms.');
 card('33_nitrile-extension','Adding a carbon with cyanide','Bromoethane + KCN in ethanol',[
  panel('The carbon end attacks','Carbon donates its lone pair to the CH2 bearing Br. The C–Br pair moves to Br.',g=>attack(g,'NC','CH2CH3','Br'),250),
@@ -48,8 +48,8 @@ card('34_methyl-hydrolysis','Hydrolysis of methyl chloride','CH3Cl + aqueous NaO
  result('Methanol','CH3OH  +  Cl^−','The attacking OH^− already carries H. Its oxygen becomes neutral on forming the second bond.')],'There is no methyl carbocation intermediate.','Methyl chloride has no neighbouring carbon, so elimination of a β-H is impossible.');
 card('35_ammonolysis','Ammonolysis of a haloalkane','Bromoethane + excess alcoholic ammonia',[
  panel('Ammonia attacks carbon','The N lone pair makes a fourth bond. Nitrogen now carries a positive charge and Br^− leaves.',g=>attack(g,'H3N','CH2CH3','Br',false),250),
- panel('A second ammonia takes H^+','The N–H bond pair stays on the ethylammonium nitrogen. Br^− is a spectator here.',g=>transfer(g,'H3N','NH2','C2H5',false,true)),
- result('Ethylamine after basic workup','C2H5NH2  +  NH4^+  +  Br^−','The equation shows proton transfer to ammonia. Basic workup releases free amine from remaining ammonium salts.')],'Excess ammonia favours the primary amine.','The product still has an N lone pair, so it can react with more haloalkane.');
+ {...panel('Proton exchange in excess ammonia','A second NH3 can take H^+ from ethylammonium. The N–H pair returns to the ethylamine nitrogen. This step is reversible. Br^− is a spectator.',g=>transfer(g,'H3N','NH2','C2H5',false,true)),reversible:true},
+ result('Ethylamine and ammonium bromide','C2H5NH2  +  NH4^+  +  Br^−','These species are in equilibrium with ethylammonium bromide and ammonia. A later NaOH workup releases free ethylamine from its salt.')],'Excess ammonia favours the primary amine.','The product still has an N lone pair, so it can react with more haloalkane.');
 card('36_quaternisation','Quaternisation of an amine','Trimethylamine + methyl iodide',[
  panel('One more methyl group attaches','The nitrogen lone pair attacks methyl carbon as I^− leaves.',g=>attack(g,'(CH3)3N','CH3','I',false)),
  result('Tetramethylammonium iodide','(CH3)4N^+  +  I^−','Nitrogen has four C–N bonds. There is no N–H bond from which a base could remove a proton.')],'Alkylation stops at the quaternary salt.','Compare this with protonated trimethylamine. That ion has an N–H bond and reacts with OH^− to regenerate the amine.');
@@ -60,13 +60,15 @@ card('37_anisole-cleavage','Cleaving anisole with HI','Anisole + hot HI',[
  },216),
  panel('Iodide attacks the methyl group','The methyl C–O pair returns to oxygen. The aryl C–O bond stays intact.',g=>{
  const o=g.at(291,117,'O','f',nu);g.b(phenyl(g,164,143),o);g.ch('+',263,94);g.b(o,g.at(291,39,'H'));
- const m=g.b(o,g.at(425,117,'CH3'));g.ar(g.lp(g.at(586,117,'I','f',lg),180),[486,116],-28);g.ch('−',594,83,lg);g.ar([m.x,122],[297,139],24);
+ const c=g.at(425,117,'C'),m=g.b(o,c);
+ g.b(c,g.at(410,39,'H'));g.b(c,g.at(391,191,'H'),'w');g.b(c,g.at(475,181,'H'),'h');
+ g.ar(g.lp(g.at(586,117,'I','f',lg),180,26,lg),[445,115],-16);g.ch('−',594,83,lg);g.ar([m.x,122],[297,139],24);
  },216),
  result('Phenol and methyl iodide','C6H5OH  +  CH3I','The original ether oxygen stays with the ring.')],'Find the carbon accessible to S_N2 attack.','In the Williamson synthesis of anisole, phenoxide attacks the same methyl carbon in methyl iodide.');
 const acidCards=[
  ['38_phenoxide','Making phenoxide','Phenol + aqueous NaOH','HO','O','C6H5',true,false,'Phenoxide','C6H5O^−  +  H2O','Hydroxide takes the phenolic H. The O–H pair remains on the oxygen bonded to the ring.','The phenoxide charge is shared with the ring.','Ethanol gives very little ethoxide with aqueous NaOH. Its conjugate base lacks this resonance stabilisation.'],
  ['39_phenol-recovery','Recovering phenol','Sodium phenoxide + dilute acid','C6H5O','OH2','',true,true,'Phenol','C6H5OH  +  H2O','Phenoxide takes a proton from hydronium. The O–H pair returns to the water oxygen.','Acidification regenerates neutral phenol.','The equilibrium depends on pH. Well below the pKa of phenol, the neutral form predominates.'],
- ['40_amine-salt','Why amines dissolve in acid','Ethylamine + dilute hydrochloric acid','C2H5NH2','OH2','',false,true,'Ethylammonium ion','C2H5NH3^+  +  H2O','Nitrogen donates its lone pair to H. The hydronium O–H pair returns to oxygen.','A fourth bond gives nitrogen a positive charge.','This proton transfer helps separate an amine from a neutral organic compound by extraction.'],
+ ['40_amine-salt','Protonating an amine','Ethylamine + dilute hydrochloric acid','C2H5NH2','OH2','',false,true,'Ethylammonium ion','C2H5NH3^+  +  H2O','Nitrogen donates its lone pair to H. The hydronium O–H pair returns to oxygen.','A fourth bond gives N a positive charge. Water surrounds and stabilises the ion.','Ethylamine already dissolves in water. Protonation helps extract less soluble amines into aqueous acid.'],
  ['41_free-amine','Recovering a free amine','Ethylammonium chloride + aqueous NaOH','HO','NH2','C2H5',true,true,'Ethylamine','H2O  +  C2H5NH2','Hydroxide takes one N-bound H. The N–H bond pair returns to nitrogen.','The free amine regains its lone pair.','A quaternary ammonium ion has no N–H bond, so this method cannot regenerate a tertiary amine from it.']
 ];
 for(const [id,title,ex,base,acid,rest,neg,pos,name,eq,cap,key,extra] of acidCards){
@@ -90,13 +92,17 @@ card('43_grignard-co2','Adding one carbon with CO2','CH3MgBr + dry ice in dry et
  },206),
  result('Ethanoic acid','CH3COOH  +  H2O','The carbon of CO2 becomes the carboxyl carbon.')],'Add CO2 first and aqueous acid last.','Reversing the order gives methane because the reagent takes a proton before it can attack CO2.');
 card('44_bisulfite','Bisulfite addition','Ethanal + aqueous sodium hydrogensulfite',[
- panel('Sulfur attacks carbonyl carbon','Sulfur donates its lone pair. The C=O pair moves onto oxygen. One resonance form of HSO3^− is shown.',g=>{
+ panel('Sulfur attacks carbonyl carbon','Sulfur donates its lone pair. The C=O pair moves onto oxygen. This reversible addition is shown using HSO3^−.',g=>{
  const s=g.at(195,144,'S','f',nu);g.b(s,g.at(80,144,'HO','l'));g.b(s,g.at(195,48,'O'),2);g.b(s,g.at(195,230,'O'));g.ch('−',227,223);
  const c=g.at(432,144,'C'),m=g.b(c,g.at(432,48,'O'),2);g.b(c,g.at(535,144,'CH3'));g.b(c,g.at(432,230,'H'));g.ar(g.lp(s,0),[412,140],35);g.ar([m.x+9,m.y],[454,50],-20);
  },268),
- panel('Proton transfer in water','The alkoxide gains H and the sulfur-bound OH loses H. The drawing summarises solvent-assisted proton transfer.',g=>{
- g.text('HO–S^+(=O)(O^−)–CH(O^−)–CH3',360,58,33,ink,'middle');g.text('The positive charge on S balances one negative charge.',360,115,22,ink,'middle');
- },145),
+ panel('Proton transfer in water','The alkoxide gains H and the sulfur-bound OH loses H. The intermediate has two negative charges and one positive charge. Proton transfer in water is summarised.',g=>{
+ const sulfur=g.at(195,144,'S','f',nu),carbon=g.at(432,144,'C');
+ g.b(sulfur,g.at(80,144,'HO','l'));g.b(sulfur,g.at(195,48,'O'),2);
+ g.b(sulfur,g.at(195,230,'O'));g.ch('−',227,223);g.ch('+',227,117,nu);
+ g.b(sulfur,carbon,1,nu);g.b(carbon,g.at(432,48,'O'));g.ch('−',463,40);
+ g.b(carbon,g.at(535,144,'CH3'));g.b(carbon,g.at(432,230,'H'));
+ },268),
  result('Hydroxysulfonate','CH3–CH(OH)–SO3^−','The new bond joins carbon to sulfur. Sodium is the counterion.')],'The carbonyl oxygen becomes the alcohol oxygen.','Many aldehydes give crystalline adducts. Reversing the addition can recover the carbonyl compound.');
 // The same orientation across the acyl series makes the changing bonds easy to compare.
 const acyl=[

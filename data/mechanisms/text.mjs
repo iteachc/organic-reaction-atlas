@@ -930,5 +930,577 @@ export const mechanismText = {
    "An α-H is needed, because the enol cannot form without one. So methanoic acid, benzoic acid and 2,2-dimethylpropanoic acid do not react.",
    "The acid itself enolises very slowly; the acyl bromide does so much faster. Only a little PBr3 is needed, because the α-bromo acyl bromide swaps its Br for OH with fresh acid (R–COOH + BrCH2COBr → BrCH2COOH + R–COBr) and the cycle continues."
   ]
+ },
+ "imine": {
+  "title": "Imine formation",
+  "example": "Ethanal + methylamine • Mild acid catalysis",
+  "height": 2844,
+  "steps": [
+   [
+    "The nitrogen lone pair attacks",
+    "The free amino group attacks neutral ethanal. The C=O π pair moves to oxygen."
+   ],
+   [
+    "Proton transfers in solution",
+    "One N–H proton is removed and the alkoxide is protonated. The neutral addition product has OH and NH on the same carbon."
+   ],
+   [
+    "Prepare the leaving group",
+    "Acid protonates OH. These proton transfers are summarised. Water can now leave."
+   ],
+   [
+    "Water leaves as C=N forms",
+    "The N lone pair forms the π bond as the C–O bond pair goes to oxygen."
+   ],
+   [
+    "Remove the last H on the imine N",
+    "Water takes H from the positively charged nitrogen. The N–H pair stays on N, regenerating the acid catalyst."
+   ],
+   [
+    "Overall products",
+    "N-methylethanimine forms. The original carbonyl oxygen leaves in the water shown here."
+   ]
+  ],
+  "key": "A primary amine gives a C=N bond.",
+  "beyond": [
+   "A secondary amine lacks the final N–H after dehydration. With an available α-H it can give an enamine instead."
+  ]
+ },
+ "hydrazone": {
+  "title": "Hydrazone formation",
+  "example": "Ethanal + hydrazine • Mild acid catalysis",
+  "height": 2844,
+  "steps": [
+   [
+    "The nitrogen lone pair attacks",
+    "The free amino group attacks neutral ethanal. The C=O π pair moves to oxygen."
+   ],
+   [
+    "Proton transfers in solution",
+    "One N–H proton is removed and the alkoxide is protonated. The neutral addition product has OH and NH on the same carbon."
+   ],
+   [
+    "Prepare the leaving group",
+    "Acid protonates OH. These proton transfers are summarised. Water can now leave."
+   ],
+   [
+    "Water leaves as C=N forms",
+    "The N lone pair forms the π bond as the C–O bond pair goes to oxygen."
+   ],
+   [
+    "Remove the last H on the imine N",
+    "Water takes H from the positively charged nitrogen. The N–H pair stays on N, regenerating the acid catalyst."
+   ],
+   [
+    "Overall products",
+    "Ethanal hydrazone forms. The original carbonyl oxygen leaves in the water shown here."
+   ]
+  ],
+  "key": "The N–N bond survives condensation.",
+  "beyond": [
+   "Hydrazine has two reactive ends. A second carbonyl molecule can react at the remaining NH2 to give an azine."
+  ]
+ },
+ "phenylhydrazone": {
+  "title": "Phenylhydrazone formation",
+  "example": "Ethanal + phenylhydrazine • Mild acid catalysis",
+  "height": 2844,
+  "steps": [
+   [
+    "The nitrogen lone pair attacks",
+    "The free amino group attacks neutral ethanal. The C=O π pair moves to oxygen."
+   ],
+   [
+    "Proton transfers in solution",
+    "One N–H proton is removed and the alkoxide is protonated. The neutral addition product has OH and NH on the same carbon."
+   ],
+   [
+    "Prepare the leaving group",
+    "Acid protonates OH. These proton transfers are summarised. Water can now leave."
+   ],
+   [
+    "Water leaves as C=N forms",
+    "The N lone pair forms the π bond as the C–O bond pair goes to oxygen."
+   ],
+   [
+    "Remove the last H on the imine N",
+    "Water takes H from the positively charged nitrogen. The N–H pair stays on N, regenerating the acid catalyst."
+   ],
+   [
+    "Overall products",
+    "Ethanal phenylhydrazone forms. The original carbonyl oxygen leaves in the water shown here."
+   ]
+  ],
+  "key": "The terminal NH2 supplies the imine nitrogen.",
+  "beyond": [
+   "The other nitrogen is attached to the phenyl ring. Delocalisation into the ring reduces its nucleophilicity."
+  ]
+ },
+ "dnph": {
+  "title": "The 2,4-DNPH test",
+  "example": "Ethanal + 2,4-dinitrophenylhydrazine • Acidic medium",
+  "height": 2844,
+  "steps": [
+   [
+    "The nitrogen lone pair attacks",
+    "The free amino group attacks neutral ethanal. The C=O π pair moves to oxygen."
+   ],
+   [
+    "Proton transfers in solution",
+    "One N–H proton is removed and the alkoxide is protonated. The neutral addition product has OH and NH on the same carbon."
+   ],
+   [
+    "Prepare the leaving group",
+    "Acid protonates OH. These proton transfers are summarised. Water can now leave."
+   ],
+   [
+    "Water leaves as C=N forms",
+    "The N lone pair forms the π bond as the C–O bond pair goes to oxygen."
+   ],
+   [
+    "Remove the last H on the imine N",
+    "Water takes H from the positively charged nitrogen. The N–H pair stays on N, regenerating the acid catalyst."
+   ],
+   [
+    "Overall products",
+    "2,4-Dinitrophenylhydrazone forms. The original carbonyl oxygen leaves in the water shown here."
+   ]
+  ],
+  "key": "Ar is the 2,4-dinitrophenyl group.",
+  "beyond": [
+   "A coloured precipitate supports the presence of an aldehyde or ketone. Its colour alone cannot distinguish the two classes."
+  ]
+ },
+ "semicarbazone": {
+  "title": "Semicarbazone formation",
+  "example": "Ethanal + semicarbazide • Mild acid catalysis",
+  "height": 2907,
+  "steps": [
+   [
+    "The nitrogen lone pair attacks",
+    "The terminal NH2 of H2N–NH– attacks ethanal. The amide NH2 stays attached to C=O. The C=O π pair moves to oxygen."
+   ],
+   [
+    "Proton transfers in solution",
+    "One N–H proton is removed and the alkoxide is protonated. The neutral addition product has OH and NH on the same carbon."
+   ],
+   [
+    "Prepare the leaving group",
+    "Acid protonates OH. These proton transfers are summarised. Water can now leave."
+   ],
+   [
+    "Water leaves as C=N forms",
+    "The N lone pair forms the π bond as the C–O bond pair goes to oxygen."
+   ],
+   [
+    "Remove the last H on the imine N",
+    "Water takes H from the positively charged nitrogen. The N–H pair stays on N, regenerating the acid catalyst."
+   ],
+   [
+    "Overall products",
+    "Ethanal semicarbazone forms. The original carbonyl oxygen leaves in the water shown here."
+   ]
+  ],
+  "key": "The terminal hydrazine nitrogen attacks.",
+  "beyond": [
+   "The NH2 attached directly to C=O is amide-like. Its lone pair is delocalised into the carbonyl."
+  ]
+ },
+ "hemiacetal": {
+  "title": "Hemiacetal formation",
+  "example": "Ethanal + methanol, acid catalyst",
+  "height": 1969,
+  "steps": [
+   [
+    "Activate the carbonyl",
+    "A carbonyl oxygen lone pair takes H from hydronium. The O–H pair returns to water."
+   ],
+   [
+    "Methanol attacks",
+    "The methanol oxygen forms a C–O bond. The carbonyl π pair moves onto the protonated oxygen."
+   ],
+   [
+    "Remove H from the incoming oxygen",
+    "Water removes H from the positively charged methoxy oxygen. Acid is regenerated."
+   ],
+   [
+    "Hemiacetal",
+    "OH and OCH3 are both bonded to the former carbonyl carbon."
+   ]
+  ],
+  "key": "A hemiacetal has OH and OR on the same carbon.",
+  "beyond": [
+   "This addition is reversible. A simple open-chain hemiacetal is often present only in equilibrium."
+  ]
+ },
+ "acetal": {
+  "title": "From hemiacetal to acetal",
+  "example": "CH3CH(OH)OCH3 + methanol, acid catalyst",
+  "height": 2188,
+  "steps": [
+   [
+    "Protonate the OH group",
+    "Protonation converts OH into a water leaving group. The methoxy group stays attached."
+   ],
+   [
+    "Expel water",
+    "A lone pair on the methoxy oxygen helps water leave. The oxocarbenium ion is shown in one resonance form."
+   ],
+   [
+    "A second methanol attacks",
+    "The new C–O bond forms as the π pair returns to the original methoxy oxygen."
+   ],
+   [
+    "Regenerate the acid",
+    "Water removes H from the incoming oxygen. This proton transfer is summarised."
+   ],
+   [
+    "Dimethyl acetal of ethanal",
+    "Both methoxy groups are attached to the same carbon."
+   ]
+  ],
+  "key": "Removing water favours acetal formation.",
+  "beyond": [
+   "The acetal can protect an aldehyde during many reactions under basic conditions."
+  ]
+ },
+ "acetal-hydrolysis": {
+  "title": "Acetal hydrolysis",
+  "example": "CH3CH(OCH3)2 + H2O, acid catalyst",
+  "height": 2648,
+  "steps": [
+   [
+    "Protonate one methoxy oxygen",
+    "Acid makes the first methoxy group a neutral methanol leaving group."
+   ],
+   [
+    "The first methanol leaves",
+    "The remaining oxygen donates a lone pair to form an oxocarbenium ion."
+   ],
+   [
+    "Water adds",
+    "Water attacks the carbon of the oxocarbenium ion. Its oxygen becomes the new OH after deprotonation."
+   ],
+   [
+    "Convert the hemiacetal into a carbonyl",
+    "After proton transfers, the remaining methoxy oxygen is protonated. The OH lone pair forms C=O as methanol leaves."
+   ],
+   [
+    "Return H to water",
+    "Deprotonating the carbonyl oxygen regenerates the acid catalyst. Both methanol molecules are counted below."
+   ],
+   [
+    "Overall products",
+    "The original aldehyde is recovered."
+   ]
+  ],
+  "key": "Excess water favours hydrolysis.",
+  "beyond": [
+   "Acetals usually survive aqueous base because unprotonated alkoxide is a poor leaving group."
+  ]
+ },
+ "cyclic-ketal": {
+  "title": "Closing a cyclic ketal",
+  "example": "Propanone + ethylene glycol, acid catalyst",
+  "height": 2191,
+  "steps": [
+   [
+    "The first OH adds",
+    "One end of the diol attacks protonated propanone. Deprotonation gives the hemiketal."
+   ],
+   [
+    "Turn the original carbonyl OH into water",
+    "The proton transfers are summarised. Protonation of the central OH and loss of water give the oxocarbenium ion below."
+   ],
+   [
+    "The second OH closes the ring",
+    "The tethered OH attacks the same carbon. The C=O π pair returns to the other oxygen."
+   ],
+   [
+    "Cyclic ketal after deprotonation",
+    "Both ring oxygens came from ethylene glycol. One water molecule also forms overall."
+   ]
+  ],
+  "key": "A two-carbon diol gives a five-membered ring.",
+  "beyond": [
+   "Dilute aqueous acid reverses the protection and regenerates propanone."
+  ]
+ },
+ "aldehyde-reduction": {
+  "title": "Ethanal reduction",
+  "example": "Ethanal + NaBH4, then aqueous workup",
+  "height": 1559,
+  "steps": [
+   [
+    "Transfer H from a B–H bond",
+    "The B–H bond supplies a pair to the carbonyl carbon. The C=O π pair moves to oxygen. One hydride transfer is shown."
+   ],
+   [
+    "Protonate the alkoxide",
+    "Water supplies the O–H proton. The drawing uses a free alkoxide to summarise workup of the boron-bound species."
+   ],
+   [
+    "Primary alcohol",
+    "Only the organic product is shown. The original carbonyl oxygen stays in the alcohol."
+   ]
+  ],
+  "key": "The aldehyde carbon gains a second H.",
+  "beyond": [
+   "Using NaBD4 places D on carbon. The O–H hydrogen can exchange with the solvent."
+  ]
+ },
+ "ketone-reduction": {
+  "title": "Propanone reduction",
+  "example": "Propanone + NaBH4, then aqueous workup",
+  "height": 1594,
+  "steps": [
+   [
+    "Transfer H from a B–H bond",
+    "The B–H bond supplies a pair to the carbonyl carbon. The C=O π pair moves to oxygen. One hydride transfer is shown."
+   ],
+   [
+    "Protonate the alkoxide",
+    "Water supplies the O–H proton. The drawing uses a free alkoxide to summarise workup of the boron-bound species."
+   ],
+   [
+    "Secondary alcohol",
+    "Only the organic product is shown. The original carbonyl oxygen stays in the alcohol."
+   ]
+  ],
+  "key": "Two carbon groups stay attached to the alcohol carbon.",
+  "beyond": [
+   "Using NaBD4 places D on carbon. The O–H hydrogen can exchange with the solvent."
+  ]
+ },
+ "ethyne-enol": {
+  "title": "Ethyne to ethanal",
+  "example": "Enol stage of hydration with HgSO4 and dilute H2SO4",
+  "height": 1993,
+  "steps": [
+   [
+    "Start with the enol",
+    "The mercury-catalysed hydration steps are summarised. Water adds across the triple bond and gives an enol."
+   ],
+   [
+    "Protonate the terminal CH2",
+    "The C=C pair takes H from hydronium. An oxygen lone pair forms C=O. Water leaves the proton donor."
+   ],
+   [
+    "Water removes the O–H proton",
+    "The O–H pair returns to oxygen. The carbonyl is now neutral."
+   ],
+   [
+    "Ethanal",
+    "The enol and the carbonyl compound have the same molecular formula."
+   ]
+  ],
+  "key": "Keto–enol tautomerisation moves H and shifts a π bond.",
+  "beyond": [
+   "The proton transfers involve the solution. A direct intramolecular hydrogen jump is unnecessary."
+  ]
+ },
+ "propyne-enol": {
+  "title": "Propyne to propanone",
+  "example": "Enol stage of hydration with HgSO4 and dilute H2SO4",
+  "height": 1993,
+  "steps": [
+   [
+    "Start with the enol",
+    "The mercury-catalysed hydration steps are summarised. Water adds across the triple bond and gives an enol."
+   ],
+   [
+    "Protonate the terminal CH2",
+    "The C=C pair takes H from hydronium. An oxygen lone pair forms C=O. Water leaves the proton donor."
+   ],
+   [
+    "Water removes the O–H proton",
+    "The O–H pair returns to oxygen. The carbonyl is now neutral."
+   ],
+   [
+    "Propanone",
+    "The enol and the carbonyl compound have the same molecular formula."
+   ]
+  ],
+  "key": "Keto–enol tautomerisation moves H and shifts a π bond.",
+  "beyond": [
+   "The proton transfers involve the solution. A direct intramolecular hydrogen jump is unnecessary."
+  ]
+ },
+ "acetylide": {
+  "title": "Removing a terminal alkyne proton",
+  "example": "Propyne + NaNH2 in liquid ammonia",
+  "height": 1040,
+  "steps": [
+   [
+    "Amide ion takes the terminal H",
+    "The N lone pair forms an N–H bond. The C–H pair remains on the terminal carbon."
+   ],
+   [
+    "Propynide ion",
+    "The triple bond remains intact. Na⁺ is omitted on both sides."
+   ]
+  ],
+  "key": "An internal alkyne has no terminal C≡C–H.",
+  "beyond": [
+   "The lone pair occupies an sp orbital with 50% s character. Hydroxide is too weak to give appreciable acetylide in water."
+  ]
+ },
+ "ethanol-hbr": {
+  "title": "Ethanol to bromoethane",
+  "example": "Ethanol + HBr",
+  "height": 1568,
+  "steps": [
+   [
+    "Make water the leaving group",
+    "The alcohol oxygen takes H from HBr. The H–Br pair stays on bromine."
+   ],
+   [
+    "Bromide attacks the primary carbon",
+    "The C–Br bond forms while the C–O pair goes to oxygen. Water leaves in this same step."
+   ],
+   [
+    "Bromoethane",
+    "The oxygen of ethanol ends up in water."
+   ]
+  ],
+  "key": "Protonation allows a primary alcohol to undergo SN​2 substitution.",
+  "beyond": [
+   "A free ethyl carbocation would be very unstable. Tertiary alcohols can instead ionise after protonation."
+  ]
+ },
+ "diethyl-ether": {
+  "title": "Two ethanols give one ether",
+  "example": "Ethanol, concentrated H2SO4, 413 K",
+  "height": 1885,
+  "steps": [
+   [
+    "Protonate one ethanol",
+    "Acid converts one OH into OH2⁺. A second molecule of ethanol remains available to attack."
+   ],
+   [
+    "A second ethanol attacks",
+    "Oxygen of neutral ethanol attacks the primary carbon. The C–O pair goes to the departing water oxygen."
+   ],
+   [
+    "Deprotonate the oxonium ion",
+    "Water takes H. The O–H bond pair remains on the ether oxygen."
+   ],
+   [
+    "Overall products",
+    "One oxygen remains in the ether and the other goes into water."
+   ]
+  ],
+  "key": "At 413 K, intermolecular substitution gives diethyl ether.",
+  "beyond": [
+   "At 443 K, elimination to ethene is favoured under the textbook conditions."
+  ]
+ },
+ "tertiary-ether": {
+  "title": "Cleaving a tertiary ether",
+  "example": "Methyl tert-butyl ether + one equivalent of HI",
+  "height": 1949,
+  "steps": [
+   [
+    "Protonate the oxygen",
+    "The ether oxygen takes H from HI and generates iodide."
+   ],
+   [
+    "The tertiary C–O bond breaks",
+    "Oxygen keeps the bond pair. Methanol leaves and a tertiary carbocation forms."
+   ],
+   [
+    "Iodide captures the cation",
+    "Iodide donates a lone pair to the positively charged carbon."
+   ],
+   [
+    "Overall products",
+    "The methyl group leaves attached to oxygen."
+   ]
+  ],
+  "key": "A tertiary group can favour cleavage by ionisation.",
+  "beyond": [
+   "With excess hot HI, methanol can react further to form methyl iodide."
+  ]
+ },
+ "benzene-bromination": {
+  "title": "Brominating benzene",
+  "example": "Benzene + Br2 with FeBr3",
+  "height": 2141,
+  "steps": [
+   [
+    "The Lewis acid polarises the reagent",
+    "A lone pair on Br coordinates to FeBr3. The other end of the reagent becomes more electrophilic."
+   ],
+   [
+    "Make the new ring bond",
+    "The ring π pair attacks the activated halogen. The Br–Br pair goes to the halogen bound to FeBr3."
+   ],
+   [
+    "Restore the aromatic ring",
+    "One resonance form of the σ complex is shown. A halide ligand takes H while the C–H pair restores the missing π bond. The Lewis acid is regenerated."
+   ],
+   [
+    "Bromobenzene",
+    "The incoming group replaces H on the same ring carbon."
+   ]
+  ],
+  "key": "Aromaticity returns when the σ complex loses H⁺.",
+  "beyond": [
+   "Bromine adds to an alkene. In benzene, loss of H restores aromaticity, giving substitution."
+  ]
+ },
+ "benzene-chlorination": {
+  "title": "Chlorinating benzene",
+  "example": "Benzene + Cl2 with FeCl3",
+  "height": 2141,
+  "steps": [
+   [
+    "The Lewis acid polarises the reagent",
+    "A lone pair on Cl coordinates to FeCl3. The other end of the reagent becomes more electrophilic."
+   ],
+   [
+    "Make the new ring bond",
+    "The ring π pair attacks the activated halogen. The Cl–Cl pair goes to the halogen bound to FeCl3."
+   ],
+   [
+    "Restore the aromatic ring",
+    "One resonance form of the σ complex is shown. A halide ligand takes H while the C–H pair restores the missing π bond. The Lewis acid is regenerated."
+   ],
+   [
+    "Chlorobenzene",
+    "The incoming group replaces H on the same ring carbon."
+   ]
+  ],
+  "key": "Aromaticity returns when the σ complex loses H⁺.",
+  "beyond": [
+   "Under UV light, chlorine can instead add to benzene. That is a different reaction."
+  ]
+ },
+ "friedel-methylation": {
+  "title": "Friedel–Crafts methylation",
+  "example": "Benzene + CH3Cl with AlCl3",
+  "height": 2141,
+  "steps": [
+   [
+    "The Lewis acid polarises the reagent",
+    "A lone pair on Cl coordinates to AlCl3. The other end of the reagent becomes more electrophilic."
+   ],
+   [
+    "Make the new ring bond",
+    "The ring π pair attacks the methyl carbon. The C–Cl pair goes to the halogen bound to AlCl3."
+   ],
+   [
+    "Restore the aromatic ring",
+    "One resonance form of the σ complex is shown. A halide ligand takes H while the C–H pair restores the missing π bond. The Lewis acid is regenerated."
+   ],
+   [
+    "Toluene",
+    "The incoming group replaces H on the same ring carbon."
+   ]
+  ],
+  "key": "Aromaticity returns when the σ complex loses H⁺.",
+  "beyond": [
+   "Methyl activates the ring. Further alkylation can therefore give more highly substituted products."
+  ]
  }
 };

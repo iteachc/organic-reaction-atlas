@@ -66,7 +66,7 @@ card('37_anisole-cleavage','Cleaving anisole with HI','Anisole + hot HI',[
  },216),
  result('Phenol and methyl iodide','C6H5OH  +  CH3I','The original ether oxygen stays with the ring.')],'Find the carbon accessible to S_N2 attack.','In the Williamson synthesis of anisole, phenoxide attacks the same methyl carbon in methyl iodide.');
 const acidCards=[
- ['38_phenoxide','Making phenoxide','Phenol + aqueous NaOH','HO','O','C6H5',true,false,'Phenoxide','C6H5O^−  +  H2O','Hydroxide takes the phenolic H. The O–H pair remains on the oxygen bonded to the ring.','The phenoxide charge is shared with the ring.','Ethanol gives very little ethoxide with aqueous NaOH. Its conjugate base lacks this resonance stabilisation.'],
+ ['38_phenoxide','Making phenoxide','Phenol + aqueous NaOH','HO','O','C6H5',true,false,'Phenoxide','C6H5O^−  +  H2O','In aqueous NaOH, OH^− takes the phenolic H to form H2O. The O–H pair stays on the oxygen bonded to the ring. The separate sodium metal route gives phenoxide and H2 gas.','The phenoxide charge is shared with the ring.','Ethanol gives very little ethoxide with aqueous NaOH. Its conjugate base lacks this resonance stabilisation.'],
  ['39_phenol-recovery','Recovering phenol','Sodium phenoxide + dilute acid','C6H5O','OH2','',true,true,'Phenol','C6H5OH  +  H2O','Phenoxide takes a proton from hydronium. The O–H pair returns to the water oxygen.','Acidification regenerates neutral phenol.','The equilibrium depends on pH. At a pH well below the pKa of phenol (about 10), the neutral form predominates.'],
  ['40_amine-salt','Protonating an amine','Ethylamine + dilute hydrochloric acid','C2H5NH2','OH2','',false,true,'Ethylammonium ion','C2H5NH3^+  +  H2O','Nitrogen donates its lone pair to H. The hydronium O–H pair returns to oxygen.','A fourth bond gives N a positive charge. Water surrounds and stabilises the ion.','Ethylamine already dissolves in water. Protonation helps extract less soluble amines into aqueous acid.'],
  ['41_free-amine','Recovering a free amine','Ethylammonium chloride + aqueous NaOH','HO','NH2','C2H5',true,true,'Ethylamine','H2O  +  C2H5NH2','Hydroxide takes one N-bound H. The N–H bond pair returns to nitrogen.','The free amine regains its lone pair.','A quaternary ammonium ion has no N–H bond, so this method cannot regenerate a tertiary amine from it.']
@@ -115,6 +115,7 @@ const acyl=[
 ];
 for(const [id,title,ex,x,donor,attached,product,base,salt,name,key,extra] of acyl){
  const basic=x==='OCH3', methyl=attached==='O'||attached==='NH2',atom=attached[0];
+ const primaryAmine=id==='50_acyl-amine';
  const leaving=x==='Cl'?'Cl^−':basic?'CH3O^−':'CH3COO^−';
  card(id,title,ex,[
  panel('Addition to the carbonyl','The '+atom+' lone pair attacks carbon. The C=O π pair moves to oxygen, forming a tetrahedral intermediate.',g=>{
@@ -125,14 +126,14 @@ for(const [id,title,ex,x,donor,attached,product,base,salt,name,key,extra] of acy
  if(basic)g.ch('−',173,99,nu);
  g.ar(g.lp(n,0,26,nu),[344,130],32);g.ar([m.x+9,m.y],[385,45],-21);
  },265),
- panel('Re-form the carbonyl','The oxygen lone pair restores C=O. The bond to the leaving group breaks, releasing '+leaving+'.',g=>{
+ panel('Re-form the carbonyl','The oxygen lone pair restores C=O. The bond to the leaving group breaks, releasing '+leaving+'.'+(primaryAmine?' With an acid anhydride, a carboxylate (RCOO^−) leaves instead.':''),g=>{
  const c=g.at(364,143,'C'),o=g.at(364,53,'O'),m=g.b(c,o),v=g.b(c,g.at(480,143,x,'f',lg));
  g.b(c,g.at(364,234,'CH3'));g.ch('−',335,38);
  const a=g.at(237,143,methyl?atom:donor,'l',nu);g.b(a,c);if(!basic)g.ch('+',213,113,nu);
  if(methyl){g.b(a,g.at(132,143,'H3C','l'));g.b(a,g.at(237,234,'H'));if(atom==='N')g.b(a,g.at(237,53,'H'));}
  g.ar(g.lp(o,0),[m.x+8,m.y+4],19);g.ar([v.x,138],[477,121],23);
  },273),
- panel('Proton transfer',''+base[0].toUpperCase()+base.slice(1)+' takes a proton from '+(basic?'the acid':'the positively charged '+atom)+'. The bond pair stays on '+atom+'. This is one possible order of proton transfers.',g=>{
+ panel('Proton transfer',''+base[0].toUpperCase()+base.slice(1)+' takes a proton from '+(basic?'the acid':'the positively charged '+atom)+'. The bond pair stays on '+atom+'. '+(primaryAmine?'Excess methylamine traps HCl here. With an acid chloride, pyridine can serve the same role, forming pyridinium chloride.':'This is one possible order of proton transfers.'),g=>{
  const b=({H2O:'H2O',acetate:'CH3COO',methoxide:'CH3O',pyridine:'C5H5N',ammonia:'H3N',methylamine:'N'})[base];
  const a=g.at(191,135,b,'l',nu);if(x!=='Cl')g.ch('−',190,103,nu);
  if(b==='N'){g.b(a,g.at(87,135,'H3C','l'));g.b(a,g.at(191,43,'H'));g.b(a,g.at(191,226,'H'));}

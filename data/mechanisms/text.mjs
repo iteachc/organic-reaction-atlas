@@ -1075,11 +1075,11 @@ export const mechanismText = {
  "phenoxide": {
   "title": "Making phenoxide",
   "example": "Phenol + aqueous NaOH",
-  "height": 1064,
+  "height": 1132,
   "steps": [
    [
     "Follow the proton",
-    "Hydroxide takes the phenolic H. The O–H pair remains on the oxygen bonded to the ring."
+    "In aqueous NaOH, OH⁻ takes the phenolic H to form H2O. The O–H pair stays on the oxygen bonded to the ring. The separate sodium metal route gives phenoxide and H2 gas."
    ],
    [
     "Phenoxide",
@@ -1351,7 +1351,7 @@ export const mechanismText = {
  "acyl-amine": {
   "title": "Acylating a primary amine",
   "example": "Ethanoyl chloride + excess methylamine",
-  "height": 2148,
+  "height": 2250,
   "steps": [
    [
     "Addition to the carbonyl",
@@ -1359,11 +1359,11 @@ export const mechanismText = {
    ],
    [
     "Re-form the carbonyl",
-    "The oxygen lone pair restores C=O. The bond to the leaving group breaks, releasing Cl⁻."
+    "The oxygen lone pair restores C=O. The bond to the leaving group breaks, releasing Cl⁻. With an acid anhydride, a carboxylate (RCOO⁻) leaves instead."
    ],
    [
     "Proton transfer",
-    "Methylamine takes a proton from the positively charged N. The bond pair stays on N. This is one possible order of proton transfers."
+    "Methylamine takes a proton from the positively charged N. The bond pair stays on N. Excess methylamine traps HCl here. With an acid chloride, pyridine can serve the same role, forming pyridinium chloride."
    ],
    [
     "N-methylethanamide",
